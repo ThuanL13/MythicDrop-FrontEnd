@@ -1,0 +1,23 @@
+{{#products}}
+<div class="product">
+    <div>
+        <h4>{{name}}</h4>
+        <div class="photo">
+            <!-- Display the product image or a fallback if unavailable. -->
+            <img src="./images/products/{{imageUrl}}"
+                 alt="{{name}}"
+                 loading="lazy"
+                 onerror="this.onerror=null; this.src='./images/products/placeholder.svg';"
+                 onclick="showImageDetailForm(this.alt, this.src)">
+            <h4 class="price">${{price}}</h4>
+        </div>
+        <div>
+            <p>{{description}}</p>
+        </div>
+
+    </div>
+    <div class="add-button">
+        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+    </div>
+</div>
+{{/products}}
