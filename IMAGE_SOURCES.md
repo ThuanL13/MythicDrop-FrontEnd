@@ -1,8 +1,8 @@
 # Mythic Drop · Product image credits
 
-[Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles) · [Pokémon TCG](#pokémon-tcg)
+[Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles) · [Pokémon TCG](#pokémon-tcg) · [Yu-Gi-Oh!](#yu-gi-oh-tcg) · [Magic](#magic-the-gathering)
 
-**90 images** in `images/products/` · 87 source links · 3 missing credits
+**130 images** in `images/products/` · 127 source links · 3 missing credits
 
 ## Gunpla model kits
 
@@ -197,6 +197,90 @@
 | Surging Sparks | `pokemon-tcg-surging-sparks-etb.jpg` | [View image][89] |
 | Prismatic Evolutions | `pokemon-tcg-prismatic-evolutions-etb.jpg` | [View image][90] |
 
+## Yu-Gi-Oh! TCG
+
+### Booster packs
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Legend of Blue Eyes White Dragon Booster Pack | `yugioh-legend-blue-eyes-pack.jpg` | [View image][91] |
+| Metal Raiders Booster Pack | `yugioh-metal-raiders-pack.jpg` | [View image][92] |
+| Spell Ruler Booster Pack | `yugioh-spell-ruler-pack.jpg` | [View image][93] |
+| Pharaoh's Servant Booster Pack | `yugioh-pharaohs-servant-pack.jpg` | [View image][94] |
+| Invasion of Chaos Booster Pack | `yugioh-invasion-of-chaos-pack.jpg` | [View image][95] |
+| Age of Overlord Booster Pack | `yugioh-age-of-overlord-pack.jpg` | [View image][96] |
+| Phantom Nightmare Booster Pack | `yugioh-phantom-nightmare-pack.jpg` | [View image][97] |
+| Legacy of Destruction Booster Pack | `yugioh-legacy-of-destruction-pack.jpg` | [View image][98] |
+| The Infinite Forbidden Booster Pack | `yugioh-infinite-forbidden-pack.jpg` | [View image][99] |
+| Rage of the Abyss Booster Pack | `yugioh-rage-of-the-abyss-pack.jpg` | [View image][100] |
+| 25th Anniversary Rarity Collection Booster Pack | `yugioh-rarity-collection-pack.jpg` | [View image][101] |
+| Quarter Century Bonanza Booster Pack | `yugioh-quarter-century-bonanza-pack.jpg` | [View image][102] |
+
+### Booster boxes
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Age of Overlord Booster Box | `yugioh-age-of-overlord-box.jpg` | [View image][103] |
+| Legacy of Destruction Booster Box | `yugioh-legacy-of-destruction-box.jpg` | [View image][104] |
+| The Infinite Forbidden Booster Box | `yugioh-infinite-forbidden-box.jpg` | [View image][105] |
+| Rage of the Abyss Booster Box | `yugioh-rage-of-the-abyss-box.jpg` | [View image][106] |
+
+### Structure decks
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Albaz Strike Structure Deck | `yugioh-albaz-strike-deck.jpg` | [View image][107] |
+| Fire Kings Structure Deck | `yugioh-fire-kings-deck.jpg` | [View image][108] |
+| Blue-Eyes White Destiny Structure Deck | `yugioh-blue-eyes-white-destiny-deck.jpg` | [View image][109] |
+
+### Collectible tins
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| 2024 Tin: Dueling Mirrors | `yugioh-2024-dueling-mirrors-tin.jpg` | [View image][110] |
+
+## Magic: The Gathering
+
+### Play boosters
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Murders at Karlov Manor Play Booster | `mtg-karlov-manor-play-booster.jpg` | [View image][111] |
+| Outlaws of Thunder Junction Play Booster | `mtg-thunder-junction-play-booster.jpg` | [View image][112] |
+| Modern Horizons 3 Play Booster | `mtg-modern-horizons-3-play-booster.jpg` | [View image][113] |
+| Bloomburrow Play Booster | `mtg-bloomburrow-play-booster.jpg` | [View image][114] |
+| Duskmourn: House of Horror Play Booster | `mtg-duskmourn-play-booster.jpg` | [View image][115] |
+| Foundations Play Booster | `mtg-foundations-play-booster.jpg` | [View image][116] |
+| Aetherdrift Play Booster | `mtg-aetherdrift-play-booster.jpg` | [View image][117] |
+| Final Fantasy Play Booster | `mtg-final-fantasy-play-booster.jpg` | [View image][118] |
+
+### Collector boosters
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Modern Horizons 3 Collector Booster | `mtg-modern-horizons-3-collector-booster.jpg` | [View image][119] |
+| Bloomburrow Collector Booster | `mtg-bloomburrow-collector-booster.jpg` | [View image][120] |
+| Duskmourn: House of Horror Collector Booster | `mtg-duskmourn-collector-booster.jpg` | [View image][121] |
+| Final Fantasy Collector Booster | `mtg-final-fantasy-collector-booster.jpg` | [View image][122] |
+
+### Play booster boxes
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Bloomburrow Play Booster Box | `mtg-bloomburrow-play-booster-box.jpg` | [View image][123] |
+| Duskmourn: House of Horror Play Booster Box | `mtg-duskmourn-play-booster-box.jpg` | [View image][124] |
+| Foundations Play Booster Box | `mtg-foundations-play-booster-box.jpg` | [View image][125] |
+| Final Fantasy Play Booster Box | `mtg-final-fantasy-play-booster-box.jpg` | [View image][126] |
+
+### Commander decks
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Bloomburrow Family Matters Commander Deck | `mtg-bloomburrow-family-matters-deck.jpg` | [View image][127] |
+| Bloomburrow Peace Offering Commander Deck | `mtg-bloomburrow-peace-offering-deck.jpg` | [View image][128] |
+| Final Fantasy Counter Blitz Commander Deck | `mtg-final-fantasy-counter-blitz-deck.jpg` | [View image][129] |
+| Final Fantasy Revival Trance Commander Deck | `mtg-final-fantasy-revival-trance-deck.jpg` | [View image][130] |
+
 [04]: <https://www.pro-bems.com/IMAGES/images_1/FIGGUN83208/g/FIGGUN83208_1.jpg>
 [05]: <https://down-my.img.susercontent.com/file/sg-11134201-7rbn0-m5cqp2x7o0a3eb>
 [06]: <https://irion.cl/cdn/shop/files/BAN_4573102650962_01.png?v=1781036179>
@@ -284,3 +368,43 @@
 [88]: <https://common-lands.com/cdn/shop/files/PokemonTCG_S_V_PaldeanFates_ETB.webp?v=1743647381&width=1946>
 [89]: <https://www.ripsandtips.com.au/cdn/shop/files/IMG-6454.jpg?v=1760769211>
 [90]: <https://i.ebayimg.com/00/s/MTI2NlgxMjY2/z/8X4AAOSwTctn1Zc2/%24_57.PNG?set_id=880000500F>
+[91]: <https://www.deckboosters.co.uk/cdn/shop/files/yu-gi-oh-legend-of-blue-eyes-white-dragon-booster-pack-U-2023.jpg?v=1751755084>
+[92]: <https://kantocards.com/cdn/shop/products/MRD_25th_550_1c2d8448-68ec-4483-bc5a-47a4c52ec35d.webp?v=1680711464>
+[93]: <https://www.popcultcha.com.au/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/k/o/kon16708a-01.png>
+[94]: <https://totalcards.net/cdn/shop/files/Pharaohs-Servant.jpg?v=1744748552>
+[95]: <https://i.ebayimg.com/images/g/sBkAAeSwHjhoodYG/s-l1200.jpg>
+[96]: <https://nerdbank.de/cdn/shop/files/yu-gi-oh-age-of-overlord-booster-en-sammelkartenspiel-995_1000x1000.webp?v=1739166200>
+[97]: <https://tradingcardmarket.com/cdn/shop/files/NewProductImage-2024-10-02T114521.538.jpg?v=1727887526>
+[98]: <https://cdn11.bigcommerce.com/s-4f9kk0o/images/stencil/1280x1280/products/2198/3599/LEDE-Foil-550x550-1__85843.1712614611__53227.1714145921.png?c=2>
+[99]: <https://static.wixstatic.com/media/2db51f_a248bb0381ac445da696f83636e53fdf~mv2.jpg/v1/fill/w_640%2Ch_640%2Cal_c%2Cq_85%2Cenc_auto/2db51f_a248bb0381ac445da696f83636e53fdf~mv2.jpg>
+[100]: <https://www.jbhifi.com.au/cdn/shop/files/784906-Product-0-I-638616326405041047_1024x1024.jpg>
+[101]: <https://tcgplayer-cdn.tcgplayer.com/product/668523_in_800x800.jpg>
+[102]: <https://static.gamesmen.com.au/media/catalog/product/cache/43c1b9e48526c06c9c8010675100b71d/y/u/yu-gi-oh_tcg_quarter_century_bonanza_collection_booster_pack_1.jpg>
+[103]: <https://topshelfco.ca/cdn/shop/files/Ageofoverlord.png?v=1707788274>
+[104]: <https://www.cardtrader.com/uploads/blueprints/image/279054/legacy-of-destruction-booster-box-legacy-of-destruction.jpg>
+[105]: <https://www.deckboosters.co.uk/cdn/shop/files/yu-gi-oh-the-infinite-forbidden-booster-box-1_bbc1a9fa-f9c1-45a9-91ed-6e1d6af8eba9_1024x.jpg?v=1751754499>
+[106]: <https://multimedia.bbycastatic.ca/multimedia/products/500x500/185/18585/18585333.png>
+[107]: <https://www.yugioh-card.com/en/wp-content/uploads/2021/10/SDAZ_550.png>
+[108]: <https://imgz.ams3.cdn.digitaloceanspaces.com/2024/03/YGO377-1.jpg>
+[109]: <https://images.tcdn.com.br/img/img_prod/493620/yugioh_structure_deck_blues_eyes_white_destiny_ing_6_20250724180917_dabcaa4eb9f4.jpg>
+[110]: <https://kmartau.mo.cloudinary.net/9ee82bf3-228d-4314-baa5-78cc0dd48e9c.jpg?tx=w_3840%2Ch_3840>
+[111]: <https://www.minmaxgames.com/cdn/shop/files/mkm-play-booster-pack__52305_1200x.jpg?v=1724790712>
+[112]: <https://www.popcultcha.com.au/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/w/i/wizd32600000a-1.png>
+[113]: <https://tradingcardmarket.com/cdn/shop/files/NewProductImage-2024-10-01T135702.044.jpg?v=1727809026&width=1946>
+[114]: <https://tradingcardmarket.com/cdn/shop/files/WOCD3424-PACK.jpg?v=1725474575&width=1946>
+[115]: <https://happypiranha.com/cdn/shop/files/duskmourne_play_booster_1_1b197a56-fa5b-47a7-9e5e-401a50cc87a2.png?v=1770655051>
+[116]: <https://thebanditshideout.com/cdn/shop/files/FoundationsPack.png?v=1777232794>
+[117]: <https://cdn.shoplightspeed.com/shops/636231/files/67795933/1652x1652x2/magic-the-gathering-mtg-aetherdrift-play-booster-p.jpg>
+[118]: <https://cdn.shoplightspeed.com/shops/609120/files/70864320/1652x1652x2/wizards-of-the-coast-mtg-universes-beyond-final-fa.jpg>
+[119]: <https://www.popcultcha.com.au/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/w/i/wizd32920000a-01.png>
+[120]: <https://neutralgrounds.online/cdn/shop/files/2_5a0e8651-3e32-48ee-b486-dbb40918d786.jpg?v=1721881017>
+[121]: <https://sw6.elbenwald.de/media/e5/d5/85/1727563401/E1083265_1.jpg>
+[122]: <https://static.thcdn.com/productimg/original/16020201-1265219396030838.jpg>
+[123]: <https://www.miniaturemarket.com/media/17/be/54/1752322604/wocd34240-box.jpg>
+[124]: <https://tradingcardmarket.com/cdn/shop/files/NewProductImage-2024-07-17T155645.110.jpg?v=1721249810&width=1445>
+[125]: <https://pisces.bbystatic.com/image2/BestBuy_US/images/products/c1d985ae-cf49-424b-94e0-45446505d5f2.jpg>
+[126]: <https://eclipsecards.com/cdn/shop/files/Magic__The_Gathering_FINAL_FANTASY_Play_Booster_Box_Closed.png?v=1749304069&width=1946>
+[127]: <https://www.miniaturemarket.com/media/65/85/a9/1722203286/mtg-bloomburrow-commander-deck---family-matters.jpg>
+[128]: <https://bluemistcollectibles.com/cdn/shop/files/2025-02-19_0-29-38.jpg?v=1739953797>
+[129]: <https://media.wizards.com/2025/images/daily/en_IVwqsctPAu.webp>
+[130]: <https://fls-9effcbec-52f0-4aa4-b0bb-a3b4427a0d53.laravel.cloud/img/products/019e0350-bb7d-734b-9dae-cde33f154c49/final-fantasy-fin-revival-trance-commander-deck-universes-beyond.webp>
