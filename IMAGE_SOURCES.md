@@ -1,8 +1,8 @@
 # Mythic Drop · Product image credits
 
-[Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles)
+[Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles) · [Pokémon TCG](#pokémon-tcg)
 
-**70 images** in `images/products/` · 67 source links · 3 missing credits
+**90 images** in `images/products/` · 87 source links · 3 missing credits
 
 ## Gunpla model kits
 
@@ -155,6 +155,48 @@
 | --- | --- | --- |
 | ASUS ROG Ally Z1 Extreme | `asus-rog-ally-z1-extreme.jpg` | [View image][70] |
 
+## Pokémon TCG
+
+### Booster packs
+
+| Set | Filename | Source |
+| --- | --- | --- |
+| Scarlet & Violet | `pokemon-tcg-scarlet-violet-pack.jpg` | [View image][71] |
+| Paldea Evolved | `pokemon-tcg-paldea-evolved-pack.jpg` | [View image][72] |
+| Obsidian Flames | `pokemon-tcg-obsidian-flames-pack.jpg` | [View image][73] |
+| 151 | `pokemon-tcg-151-pack.jpg` | [View image][74] |
+| Paradox Rift | `pokemon-tcg-paradox-rift-pack.jpg` | [View image][75] |
+| Paldean Fates | `pokemon-tcg-paldean-fates-pack.jpg` | [View image][76] |
+| Temporal Forces | `pokemon-tcg-temporal-forces-pack.jpg` | [View image][77] |
+| Twilight Masquerade | `pokemon-tcg-twilight-masquerade-pack.jpg` | [View image][78] |
+| Shrouded Fable | `pokemon-tcg-shrouded-fable-pack.jpg` | [View image][79] |
+| Stellar Crown | `pokemon-tcg-stellar-crown-pack.jpg` | [View image][80] |
+| Surging Sparks | `pokemon-tcg-surging-sparks-pack.jpg` | [View image][81] |
+| Prismatic Evolutions | `pokemon-tcg-prismatic-evolutions-pack.jpg` | [View image][82] |
+
+### Booster boxes
+
+| Set | Filename | Source |
+| --- | --- | --- |
+| Paldea Evolved | `pokemon-tcg-paldea-evolved-box.jpg` | [View image][83] |
+| Twilight Masquerade | `pokemon-tcg-twilight-masquerade-box.jpg` | [View image][84] |
+| Surging Sparks | `pokemon-tcg-surging-sparks-box.jpg` | [View image][85] |
+
+### Booster bundles
+
+| Set | Filename | Source |
+| --- | --- | --- |
+| 151 | `pokemon-tcg-151-bundle.jpg` | [View image][86] |
+| Prismatic Evolutions | `pokemon-tcg-prismatic-evolutions-bundle.jpg` | [View image][87] |
+
+### Elite Trainer Boxes
+
+| Set | Filename | Source |
+| --- | --- | --- |
+| Paldean Fates | `pokemon-tcg-paldean-fates-etb.jpg` | [View image][88] |
+| Surging Sparks | `pokemon-tcg-surging-sparks-etb.jpg` | [View image][89] |
+| Prismatic Evolutions | `pokemon-tcg-prismatic-evolutions-etb.jpg` | [View image][90] |
+
 [04]: <https://www.pro-bems.com/IMAGES/images_1/FIGGUN83208/g/FIGGUN83208_1.jpg>
 [05]: <https://down-my.img.susercontent.com/file/sg-11134201-7rbn0-m5cqp2x7o0a3eb>
 [06]: <https://irion.cl/cdn/shop/files/BAN_4573102650962_01.png?v=1781036179>
@@ -222,3 +264,23 @@
 [68]: <https://www.avxperten.dk/images/product/84205/original/valve-steam-deck-konsol-med-bluetoothwifi-256gb-da-1749686594.jpg>
 [69]: <https://geekd.dk/cdn/shop/files/661f770daa81f212707600.jpg?v=1717515649>
 [70]: <https://samaraonline.com.mx/web/image/product.template/2442/image_1024?unique=9bc28f2>
+[71]: <https://d31wxntiwn0x96.cloudfront.net/wjzajk/productimages/247271_3.jpeg?etag=84VPnC7yFR8CFLusbXOGqA%253D%253D>
+[72]: <https://woodycollectables.co.uk/cdn/shop/files/Untitleddesign_23.png?v=1755003445>
+[73]: <https://www.bigw.com.au/medias/sys_master/images/images/h5c/h7f/140442230423582.jpg>
+[74]: <https://zwqhcea8lmzgposi.public.blob.vercel-storage.com/uploads/b36dc14e-df4b-462e-a657-77ae5e91c60f.png>
+[75]: <https://onyxdawngames.com/cdn/shop/files/Pokemon-TCG-Scarlet-_-Violet-Paradox-Rift-Booster-Pack-2_b3223f42-a1eb-4f17-a8f4-f782d96ff1d0_1000x1000.jpg?v=1692384142>
+[76]: <https://www.astersworld.co.uk/cdn/shop/files/401C7E8B-BD45-4F3A-AAD3-CF4F716587A0.jpg?v=1751120183>
+[77]: <https://zwqhcea8lmzgposi.public.blob.vercel-storage.com/uploads/9ecb80e1-d23d-4a75-a355-1898e039e97e.png>
+[78]: <https://cdn.shopify.com/s/files/1/0579/6957/4020/files/pokemon-tcg-scarlet-and-violet-twilight-masquerade-297.webp>
+[79]: <https://www.chiefcards.co.uk/cdn/shop/files/Shrouded-Fable-Booster-Pack-Pecharunt.jpg?v=1722946102>
+[80]: <https://www.gameology.com.au/cdn/shop/files/POKEMONTCGScarlet_Violet7StellarCrownSingleBoosterPack_01_1200x1200.jpg?v=1768490299>
+[81]: <https://129571150.cdn6.editmysite.com/uploads/1/2/9/5/129571150/2N7JV2OXF6CIBE7SCSVQG6C2.png>
+[82]: <https://tearcollectgo.com/cdn/shop/files/PrismaticEvolutionsBoosterPack.png?v=1768860057&width=990>
+[83]: <https://i.ebayimg.com/images/g/pGoAAeSwVktqWjHQ/s-l1200.jpg>
+[84]: <https://www.pokesingles.de/cdn/shop/files/IMG_0791.jpg?v=1731074056>
+[85]: <https://tcgking.nl/cdn/shop/files/BoosterBoxSurgingSparks.png?v=1784160942&width=1346>
+[86]: <https://sealedandslabbed.co.nz/cdn/shop/files/151BoosterBundle.jpg?v=1750756398>
+[87]: <https://eleishop.com.mx/cdn/shop/files/elei_shop_prismatic_evolutions_booster_bundle_ingles_3.png?v=1751570697&width=1445>
+[88]: <https://common-lands.com/cdn/shop/files/PokemonTCG_S_V_PaldeanFates_ETB.webp?v=1743647381&width=1946>
+[89]: <https://www.ripsandtips.com.au/cdn/shop/files/IMG-6454.jpg?v=1760769211>
+[90]: <https://i.ebayimg.com/00/s/MTI2NlgxMjY2/z/8X4AAOSwTctn1Zc2/%24_57.PNG?set_id=880000500F>
