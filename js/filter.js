@@ -16,18 +16,27 @@ function loadCategories(categories) {
         "Yu-Gi-Oh! TCG": "Yu-Gi-Oh!", "Magic: The Gathering": "Magic"
     };
 
+    const icons = new Map([
+        ["Console Games", "console"],
+        ["PC Games", "pc"],
+        ["Gaming Accessories", "gear"],
+        ["Gunpla Model Kits", "gunpla"],
+        ["Handheld Consoles", "handheld"],
+        ["Pokémon TCG", "pokemon"],
+        ["Yu-Gi-Oh! TCG", "duel"],
+        ["Magic: The Gathering", "magic"]
+    ]);
+
     categories.forEach(category => {
         select.add(new Option(category.name, category.categoryId));
         const tile = document.createElement("button");
         tile.type = "button";
         tile.className = "md-collection";
         tile.addEventListener("click", () => openCollection(category.name));
-        const items = storeCatalog.filter(p => Number(p.categoryId) === Number(category.categoryId));
-        const sample = items.find(p => p.featured && p.imageUrl) || items.find(p => p.imageUrl);
         const img = document.createElement("img");
         img.alt = "";
-        img.src = "images/products/" + (sample?.imageUrl || "placeholder.svg");
-        img.onerror = () => { img.onerror = null; img.src = "images/products/placeholder.svg"; };
+        img.src = "images/realms/" + (icons.get(category.name) || "other") + ".svg";
+        img.onerror = () => img.remove();
         const label = document.createElement("span");
         label.textContent = shortNames[category.name] || category.name;
         tile.append(img, label);

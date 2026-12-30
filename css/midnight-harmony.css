@@ -1,5 +1,5 @@
 /* Mythic Drop — Midnight Harmony. Load after midnight-spirit-realm.css.
-   Color-only finishing layer. Reuses all existing artwork and animations. */
+   Storefront colors and home collection panel. */
 :root {
     --md-paper: #c8c1b8;
     --md-panel: #e5ded3;
@@ -75,5 +75,123 @@ main#main > #catalog-heading[data-realm="magic"] { --realm-color: #b5aa98; --rea
 @media (max-width: 760px) {
     main#main > .md-hero::before {
         background: linear-gradient(90deg, #e5ded3ed, #e5ded3a6 38%, transparent 85%);
+    }
+}
+
+
+/* Home collection panel. Keep the hidden attribute effective on catalog pages. */
+main#main #store-collections {
+    container-type: inline-size;
+    --realm-gold: #f4d392;
+    padding: clamp(12px, 1.5vw, 24px);
+    background: linear-gradient(120deg, #142522, #1d2221 72%, #251c20);
+    border-radius: 20px;
+    border: 1px solid #c5a36a;
+    box-shadow: inset 0 0 0 5px #151c1b, inset 0 0 0 6px #826b44, 0 8px 20px #15151240;
+}
+#store-collections .md-section-heading {
+    margin: 0 0 16px;
+    gap: 16px;
+}
+#store-collections #collections-title {
+    color: var(--realm-gold);
+    font: normal clamp(1.45rem, 2.2vw, 2.15rem)/1.2 Georgia, serif;
+    letter-spacing: -.02em;
+}
+#store-collections .md-section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, #a98752, #a9875240);
+}
+#store-collections .md-section-heading button {
+    order: 1;
+    flex: none;
+    min-height: 44px;
+    padding: 8px 17px;
+    border-radius: 9px;
+    border: 1px solid #d7b47a;
+    background: #941b34;
+    color: #fff6e6;
+    font: bold 1rem/1.25 Georgia, serif;
+}
+#store-collections .md-section-heading button:hover { background: #b12441; }
+#store-collections #collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+@container (min-width: 560px) {
+    #store-collections #collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 1130px) {
+    #store-collections #collection-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+main#main #store-collections .md-collection {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    gap: 8px;
+    padding: 14px 5px 16px;
+    border: 1px solid #a98a58;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at 50% 30%, #30433d, #182624 82%);
+    color: #fff2d9;
+    font: bold .98rem/1.25 Georgia, serif;
+    overflow-wrap: anywhere;
+    transition: transform .18s, border-color .18s;
+}
+main#main #store-collections .md-collection img {
+    width: 68px;
+    height: 68px;
+    max-width: 100%;
+    background: transparent;
+    object-fit: contain;
+}
+#store-collections .md-collection::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    background:
+        linear-gradient(#d7b47a 0 0) left top / 14px 1px,
+        linear-gradient(#d7b47a 0 0) left top / 1px 14px,
+        linear-gradient(#d7b47a 0 0) right bottom / 14px 1px,
+        linear-gradient(#d7b47a 0 0) right bottom / 1px 14px;
+    background-repeat: no-repeat;
+}
+#store-collections .md-collection::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: #a41835;
+    border: 1px solid var(--realm-gold);
+}
+main#main #store-collections .md-collection:is(:hover, :focus-visible) {
+    border-color: var(--realm-gold);
+    background: radial-gradient(ellipse at 50% 30%, #64303a, #2b2024 85%);
+    transform: translateY(-2px);
+}
+main#main #store-collections button:focus-visible {
+    outline: 3px solid #ffda8f;
+    outline-offset: 2px;
+}
+@container (max-width: 400px) {
+    #store-collections .md-section-heading { gap: 6px; }
+    #store-collections .md-section-heading::after { display: none; }
+    #store-collections .md-section-heading button { padding: 6px 9px; font-size: .9rem; }
+    #store-collections #collections-title { font-size: 1.3rem; }
+    main#main #store-collections .md-collection { font-size: .89rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    main#main #store-collections .md-collection:is(:hover, :focus-visible) {
+        transform: none;
+        transition: none;
     }
 }
