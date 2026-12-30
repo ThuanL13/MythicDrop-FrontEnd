@@ -1,3 +1,4 @@
+
 function showLoginForm()
 {
     templateBuilder.build('login-form', {}, 'login');
@@ -29,7 +30,13 @@ function showImageDetailForm(product, imageUrl)
 
 // Render the home template before initializing category and product controls.
 let homeRequest = 0;
-async function loadHome(categoryName = "", searchTerm = "", catalogOnly = false) {
+function loadHome(categoryName = "", searchTerm = "", catalogOnly = false) {
+    return storeRouter.navigate(catalogOnly || categoryName || searchTerm ? "products" : "home",
+        {category:categoryName, search:searchTerm});
+}
+
+// The router calls this renderer without creating a new history entry.
+async function renderHome(categoryName = "", searchTerm = "", catalogOnly = false, filters = {}) {
     const request = ++homeRequest;
     productService.resetFilters();
     productService.searchTerm = searchTerm;
@@ -57,11 +64,27 @@ async function loadHome(categoryName = "", searchTerm = "", catalogOnly = false)
         productService.addCategoryFilter(select.value);
         refreshSubcategories(select.value);
         updateCatalogHeading();
-        if (catalogOnly || category || searchTerm) {
+        // Restore valid values from the URL after the category controls are ready.
+        const type = document.getElementById("subcategory-select");
+        type.value = filters.type || "";
+        if (type.selectedIndex < 0) type.value = "";
+        productService.addSubcategoryFilter(type.value);
+        const min = document.getElementById("min-price");
+        const max = document.getElementById("max-price");
+        min.value = filters.min || "";
+        max.value = filters.max || "";
+        if (!min.validity.valid || !max.validity.valid ||
+            (min.value !== "" && max.value !== "" && Number(min.value) > Number(max.value))) {
+            min.value = "";
+            max.value = "";
+        }
+        productService.addMinPriceFilter(min.value);
+        productService.addMaxPriceFilter(max.value);
+        if (catalogOnly) {
             document.getElementById("store-hero").hidden = true;
             document.getElementById("store-collections").hidden = true;
         }
-        productService.search(category ? undefined : storeCatalog);
+        return productService.search(category || type.value || min.value !== "" || max.value !== "" ? undefined : storeCatalog);
     } catch (error) {
         if (request === homeRequest && main.querySelector(".md-empty")) {
             main.textContent = "The storefront could not be loaded. Check that the API is running.";
@@ -92,8 +115,7 @@ function addProductFromCard(productId) {
 
 function editProfile()
 {
-    ++homeRequest;
-    profileService.loadProfile();
+    return storeRouter.navigate("profile");
 }
 
 function saveProfile()
@@ -123,8 +145,7 @@ function saveProfile()
 
 function showCart()
 {
-    ++homeRequest;
-    cartService.loadCartPage();
+    return storeRouter.navigate("bag");
 }
 
 function clearCart()
@@ -143,58 +164,37 @@ function setSubcategory(control) {
     productService.addSubcategoryFilter(control.value);
     applyPriceFilters();
 }
-function applyPriceFilters() {
-    // Cancel any pending automatic search.
-    clearTimeout(priceFilterTimer);
+let priceFilterTimer;
 
+function applyPriceFilters() {
+    clearTimeout(priceFilterTimer);
     const min = document.getElementById("min-price");
     const max = document.getElementById("max-price");
     const error = document.getElementById("price-error");
-
-    // Stop if the customer has navigated away.
-    if (!min || !max || !error) {
-        return;
-    }
-
-    // Reject negative or invalid prices.
-    if (!min.validity.valid || !max.validity.valid || (min.value !== "" && Number(min.value) < 0) ||
+    if (!min || !max || !error) return;
+    if (!min.validity.valid || !max.validity.valid ||
+        (min.value !== "" && Number(min.value) < 0) ||
         (max.value !== "" && Number(max.value) < 0)) {
         error.textContent = "Enter a valid, non-negative price.";
         return;
     }
-
-    // Ensure the maximum is not below the minimum.
     if (min.value !== "" && max.value !== "" && Number(min.value) > Number(max.value)) {
-        error.textContent =
-            "Maximum price must be at least the minimum price.";
+        error.textContent = "Maximum price must be at least the minimum price.";
         return;
     }
-
     error.textContent = "";
-
     productService.addMinPriceFilter(min.value);
     productService.addMaxPriceFilter(max.value);
+    storeRouter.saveCatalogFilters();
     productService.search();
 }
 
-// Wait until the customer finishes typing before searching.
-let priceFilterTimer;
 function schedulePriceFilters() {
     clearTimeout(priceFilterTimer);
-
-    priceFilterTimer = setTimeout(() => {
-        applyPriceFilters();
-    }, 400);
+    priceFilterTimer = setTimeout(applyPriceFilters, 400);
 }
-function setMinPrice() {
-    schedulePriceFilters();
-}
-
-function setMaxPrice() {
-    schedulePriceFilters();
-}
-
-// Apply immediately when the customer presses Enter.
+function setMinPrice() { schedulePriceFilters(); }
+function setMaxPrice() { schedulePriceFilters(); }
 function handlePriceKey(event) {
     if (event.key === "Enter") {
         event.preventDefault();
@@ -222,6 +222,6 @@ function closeError(control)
 
 document.addEventListener('DOMContentLoaded', () => {
 
-    loadHome();
+    storeRouter.start();
 });
 

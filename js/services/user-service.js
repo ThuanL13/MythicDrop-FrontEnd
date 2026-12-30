@@ -80,6 +80,8 @@ class UserService {
 
         templateBuilder.build('header', user, 'header-user', () => {
             if (typeof cartService !== 'undefined' && cartService) cartService.updateCartDisplay();
+            const search = document.getElementById("store-search");
+            if (search) search.value = storeRouter.getRoute().params.get("search") || "";
         });
     }
 
@@ -123,6 +125,7 @@ class UserService {
                 axios.defaults.headers.common = {'Authorization': `Bearer ${this.currentUser.token}`}
                 productService.enableButtons();
                 cartService.loadCart();
+                storeRouter.afterLogin();
             })
             .catch(error => {
                 const data = {
@@ -139,7 +142,8 @@ class UserService {
         delete axios.defaults.headers.common.Authorization;
         this.currentUser = {};
         cartService.cart = {items: [], total: 0};
-        loadHome();
+        storeRouter.clearReceipts();
+        storeRouter.navigate("home", {}, true);
 
         this.setHeaderLogin();
 

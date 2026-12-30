@@ -417,3 +417,444 @@ main > .content-form { grid-column:1/-1;min-width:0;width:100%;padding:24px;back
     }
 }
 
+/* ==========================================================
+   MYTHIC DROP — CHECKOUT & CRIMSON ORDER SEAL
+   ========================================================== */
+
+.md-checkout-page {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 30px auto 60px;
+}
+
+.md-checkout-eyebrow {
+    color: var(--md-red);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.md-checkout-page h1,
+.md-order-confirmation h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+.md-checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 28px;
+    align-items: start;
+}
+
+.md-checkout-panel {
+    background: var(--md-panel);
+    border: 1px solid var(--md-line);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.md-checkout-panel h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.md-shipping-address {
+    background: var(--md-paper);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.md-shipping-address p {
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.md-checkout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--md-line);
+    font-size: 0.9rem;
+}
+
+.md-checkout-item strong {
+    white-space: nowrap;
+}
+
+.md-checkout-item + .md-bag-summary-row {
+    margin-top: 24px;
+}
+
+.md-checkout-warning,
+.md-checkout-status {
+    color: var(--md-red);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.md-checkout-note {
+    color: var(--md-muted);
+    text-align: center;
+    font-size: 0.8rem;
+    margin: 16px 0 0;
+}
+
+/* Order confirmation inspired by Chinese ink painting. */
+.md-order-confirmation {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 560px;
+    padding: 65px 24px;
+    border: 1px solid var(--md-line);
+    border-radius: 20px;
+    text-align: center;
+    background:
+            linear-gradient(
+                    rgba(245, 241, 232, 0.92),
+                    rgba(245, 241, 232, 0.85)
+            ),
+            url("../images/ink-spirit-hero.webp") center / cover;
+}
+
+.md-order-confirmation h1 {
+    margin: 30px 0 14px;
+}
+
+.md-order-confirmation .md-bag-primary {
+    width: fit-content;
+    margin: 30px auto 0;
+}
+
+.md-order-number {
+    color: var(--md-red);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-top: 24px;
+}
+
+/* Traditional-inspired crimson seal. */
+.md-order-seal {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    justify-items: center;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    padding: 12px;
+    color: var(--md-red);
+    border: 5px double var(--md-red);
+    border-radius: 5px;
+    font-family: "KaiTi", "Noto Serif CJK TC", serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1;
+    transform: rotate(-8deg);
+    animation: md-seal-stamp 750ms ease-out both;
+}
+
+@keyframes md-seal-stamp {
+    0% {
+        opacity: 0;
+        transform: translateY(-90px) scale(1.8) rotate(-18deg);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translateY(5px) scale(0.94) rotate(-8deg);
+    }
+
+    75% {
+        transform: translateY(-3px) scale(1.04) rotate(-8deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-8deg);
+    }
+}
+
+@media (max-width: 900px) {
+    .md-checkout-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .md-checkout-panel {
+        padding: 18px;
+    }
+
+    .md-order-confirmation {
+        min-height: 460px;
+        padding: 45px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .md-order-seal {
+        animation: none;
+        opacity: 1;
+        transform: rotate(-8deg);
+    }
+}
+
+/* ==========================================================
+   CHECKOUT — FULL-WIDTH LAYOUT REFINEMENTS
+   ========================================================== */
+
+/* Remove the catalog columns when displaying checkout. */
+main#main:has(> .md-checkout-page),
+main#main:has(> .md-order-confirmation) {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+/* Remove the catalog columns when displaying checkout. */
+main#main:has(> .md-checkout-page),
+main#main:has(> .md-order-confirmation) {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Give checkout its own full-width page. */
+main#main > .md-checkout-page {
+    width: 100%;
+    max-width: 1280px;
+    margin: 32px auto 64px;
+}
+
+.md-checkout-page h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.md-checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.md-checkout-panel {
+    min-width: 0;
+    padding: 32px;
+    background: var(--md-panel);
+    border: 1px solid var(--md-line);
+    border-radius: 18px;
+}
+
+.md-checkout-panel h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.md-shipping-address {
+    padding: 24px;
+    background: var(--md-paper);
+    border: 1px solid var(--md-line);
+    border-radius: 12px;
+}
+
+.md-shipping-address p {
+    margin: 0 0 8px;
+}
+
+.md-shipping-address p:first-child {
+    font-weight: 650;
+    font-size: 1.1rem;
+}
+
+.md-checkout-panel > .md-bag-link {
+    display: block;
+    margin-top: 18px;
+}
+
+.md-checkout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--md-line);
+}
+
+.md-checkout-item strong {
+    white-space: nowrap;
+}
+
+.md-checkout-panel .md-bag-primary {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 18px;
+}
+
+.md-checkout-note {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--md-muted);
+    font-size: 0.85rem;
+}
+
+/* Responsive checkout layout. */
+@media (max-width: 900px) {
+    .md-checkout-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .md-checkout-panel {
+        padding: 20px;
+    }
+}
+
+/* ==========================================================
+   CHECKOUT — THUMBNAIL AND OVERFLOW CORRECTIONS
+   ========================================================== */
+
+main#main > .md-checkout-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1280px;
+    margin: 32px auto 64px;
+}
+
+.md-checkout-layout,
+.md-checkout-panel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Keep product information inside the order summary. */
+.md-checkout-panel .md-checkout-item {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 18px 0;
+}
+
+/* Prevent oversized product images. */
+.md-checkout-item img.md-checkout-thumbnail {
+    display: block;
+    width: 72px;
+    max-width: 72px;
+    height: 80px;
+    padding: 6px;
+    object-fit: contain;
+    background: var(--md-paper);
+    border-radius: 10px;
+}
+
+/* Separate the product name and quantity. */
+.md-checkout-item .md-checkout-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+.md-checkout-item .md-checkout-details strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.md-checkout-details span {
+    color: var(--md-muted);
+    font-size: 0.8rem;
+}
+
+.md-checkout-price {
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+/* Display the checkout progress indicator. */
+.md-checkout-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-bottom: 32px;
+    padding: 16px 0;
+}
+
+.md-checkout-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--md-muted);
+    font-size: 0.85rem;
+}
+
+.md-step-number {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid var(--md-gold);
+    border-radius: 50%;
+}
+
+.md-checkout-step.completed,
+.md-checkout-step.active {
+    color: var(--md-red);
+}
+
+.md-checkout-step.active {
+    font-weight: 650;
+}
+
+.md-checkout-step.active .md-step-number {
+    background: var(--md-red);
+    border-color: var(--md-red);
+    color: white;
+}
+
+/* Keep checkout usable on smaller screens. */
+@media (max-width: 560px) {
+    .md-checkout-panel .md-checkout-item {
+        grid-template-columns: 48px minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    .md-checkout-item img.md-checkout-thumbnail {
+        width: 48px;
+        max-width: 48px;
+        height: 60px;
+    }
+
+    .md-checkout-progress {
+        gap: 12px;
+    }
+
+    .md-checkout-step {
+        flex-direction: column;
+        text-align: center;
+        font-size: 0.7rem;
+    }
+}
+
+
+
+

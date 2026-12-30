@@ -207,17 +207,7 @@ class ShoppingCartService {
     // Open the shopping bag and refresh its contents.
     loadCartPage()
     {
-        if (!userService.isLoggedIn())
-        {
-            showLoginForm();
-            return;
-        }
-
-        this.renderCartPage();
-
-        window.scrollTo(0, 0);
-
-        return this.loadCart();
+        return storeRouter.navigate("bag");
     }
 
     renderCartPage()
@@ -524,20 +514,19 @@ class ShoppingCartService {
 
         summary.appendChild(total);
 
-        // Checkout will be connected in Step 104.
+        // Open checkout using the current shopping bag.
         summary.appendChild(
             this.createButton(
                 "Proceed to checkout",
                 "md-bag-primary",
-                () => {},
-                true
+                () => checkoutService.loadCheckout()
             )
         );
 
         summary.appendChild(
             this.createElement(
                 "p", "md-bag-muted",
-                "Checkout will be available in the next update."
+                "Review your shipping information before placing your order."
             )
         );
 
