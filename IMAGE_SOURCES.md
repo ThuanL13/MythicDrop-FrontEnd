@@ -1,8 +1,108 @@
 # Mythic Drop · Product image credits
 
+[Console games](#console-games) · [PC games](#pc-games) · [Accessories](#gaming-accessories) · [Category icons](#category-icons)  
 [Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles) · [Pokémon TCG](#pokémon-tcg) · [Yu-Gi-Oh!](#yu-gi-oh-tcg) · [Magic](#magic-the-gathering)
 
-**130 images** in `images/products/` · 127 source links · 3 missing credits
+**190 product image files** in `images/products/` · **9 original icons** in `images/realms/`
+
+This inventory counts filenames, so products sharing a file appear once. It also includes the Valorant artwork stored in the frontend. Source links are recorded for 161 product images. The other 29 have no recorded external credit.
+
+Product artwork belongs to its respective owners. Links document where the images came from. Check reuse rights before publishing. Some replacements use JPEG conversions of search previews.
+
+## Category icons
+
+The homepage uses eight original gold and crimson SVG illustrations. The ninth icon covers new categories without a dedicated illustration.
+
+| Category | Icon |
+| --- | --- |
+| Console games | [`console.svg`](images/realms/console.svg) |
+| PC games | [`pc.svg`](images/realms/pc.svg) |
+| Gaming accessories | [`gear.svg`](images/realms/gear.svg) |
+| Handheld consoles | [`handheld.svg`](images/realms/handheld.svg) |
+| Gunpla model kits | [`gunpla.svg`](images/realms/gunpla.svg) |
+| Pokémon TCG | [`pokemon.svg`](images/realms/pokemon.svg) |
+| Yu-Gi-Oh! TCG | [`duel.svg`](images/realms/duel.svg) |
+| Magic: The Gathering | [`magic.svg`](images/realms/magic.svg) |
+| Other categories | [`other.svg`](images/realms/other.svg) |
+
+## Game and accessory credits
+
+“Converted” marks existing storefront artwork re-encoded from AVIF or WebP to JPEG. “Unrecorded” means the original external source was absent from the available credits. Accessory listings identify representative models where the catalog omits the exact variant.
+
+## Console games
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Animal Crossing: New Horizons | `animal-crossing.jpg` | Unrecorded · Converted |
+| Assassin's Creed Mirage | `ac-mirage.jpg` | Unrecorded |
+| Call of Duty: Modern Warfare III | `cod-mw3.jpg` | Unrecorded · Converted |
+| Elden Ring | `elden-ring.jpg` | Unrecorded · Converted |
+| FIFA 24 | `fifa-24.jpg` | Unrecorded · Converted |
+| Forza Horizon 5 | `forza-horizon-5.jpg` | Unrecorded · Converted |
+| Gears 5 | `gears-5.jpg` | [Source page](<https://www.claroshop.com/producto/17153682/gears-5-xbox-one-standard-edition>) · [View image](<https://resources.claroshop.com/medios-plazavip/mkt/651f4258926e1_1jpg.jpg>) |
+| God of War | `god-of-war.jpg` | [Source page](<https://shamystores.com/products/god-of-war-4014440>) · [View image](<https://shamystores.com/cdn/shop/products/god-of-war-868.jpg?v=1665072939>) |
+| Halo Infinite | `halo-infinite.jpg` | Unrecorded · Converted |
+| Hogwarts Legacy | `hogwarts-legacy.jpg` | Unrecorded · Converted |
+| Horizon Forbidden West | `horizon-forbidden.jpg` | Unrecorded · Converted |
+| Mario Kart World | `mario-kart-8.jpg` | Unrecorded · Converted |
+| Metroid Dread | `metroid-dread.jpg` | Unrecorded · Converted |
+| Resident Evil 4 | `re4-remake.jpg` | [Source page](<https://www.elcorteingles.es/videojuegos/A44473420-resident-evil-4-remake-playstation-5/>) · [View image](<https://cdn.grupoelcorteingles.es/SGFM/dctm/MEDIA03/202210/28/00197581503915____7__1200x1200.jpg>) |
+| Spider-Man: Miles Morales | `spiderman-miles.jpg` | Unrecorded · Converted |
+| Starfield | `starfield.jpg` | Unrecorded · Converted |
+| Street Fighter 6 | `street-fighter-6.jpg` | [Street Fighter 6 standard PS5 • VideoGamesNewYork](<https://videogamesnewyork.com/street-fighter-6-playstation-5/>) · [View image](<https://cdn11.bigcommerce.com/s-kzjsut/images/stencil/1280x1280/products/4054/23815/81lBSgYg9wL._AC_SL1500___96328.1683923918.jpg?c=2>) |
+| Super Mario Odyssey | `mario-odyssey.jpg` | Unrecorded · Converted |
+| The Last of Us Part II | `last-of-us-2.jpg` | [The Last of Us Part II PS4 • Walmart](<https://www.walmart.com/browse/video-games/ps4-pro/2636_5170403_1102672_1482811>) · [View image](<https://i5.walmartimages.com/dfw/4ff9c6c9-2efb/k2-_0790efef-2d45-4e4d-b846-25eaa8b20eb9.v1.jpg>) |
+| The Legend of Zelda: Breath of the Wild | `zelda-botw.jpg` | Unrecorded · Converted |
+
+## PC games
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Age of Empires IV | `age-empires-4.jpg` | [Source page](<https://www.3dmgame.com/gl/3839469.html>) · [View image](<https://img.3dmgame.com/uploads/images/news/20211112/1636712277_777608.jpg>) |
+| Among Us | `among-us.jpg` | [Source page](<https://store.playstation.com/en-us/product/UP7032-PPSA03595_00-AMONGUS5SIEA0001>) · [View image](<https://image.api.playstation.com/vulcan/img/rnd/202107/0115/6EbK5ZBeySns0YO2iIS9w5Ko.jpg>) |
+| Apex Legends | `apex-legends.jpg` | [Source page](<https://www.steamgriddb.com/game/35001/grids>) · [View image](<https://cdn2.steamgriddb.com/grid/222c0fee94f53df24b549c60acf50df4.png>) |
+| Baldur's Gate 3 | `baldurs-gate-3.jpg` | [Source page](<https://www.esquire.com/entertainment/a46092025/esquire-gaming-awards-2023/>) · [View image](<https://hips.hearstapps.com/vader-prod.s3.amazonaws.com/1702329531-baldurs-gate-title-65777c9b61e11.png?crop=1xw%3A1xh%3Bcenter%2Ctop&resize=980%3A%2A>) |
+| Cities: Skylines | `cities-skylines.jpg` | [Source page](<https://www.imdb.com/pt/title/tt5462894/>) · [View image](<https://m.media-amazon.com/images/M/MV5BYWY3YTIxZDItZjNlZS00Y2Q3LTk3Y2MtMjU1M2I2MjZjNDVkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg>) |
+| Counter-Strike 2 | `counter-strike-2.jpg` | Unrecorded |
+| Cyberpunk 2077 | `cyberpunk-2077.jpg` | [Source page](<https://www.playstation.com/de-de/games/cyberpunk-2077/>) · [View image](<https://image.api.playstation.com/vulcan/ap/rnd/202008/0416/zQQg225xOUnIVN8ND2DqEPUE.jpg>) |
+| Diablo IV | `diablo-4.jpg` | [Source page](<https://blog.playstation.com/2024/01/19/blizzard-shares-diablo-iv-construct-build-strategies-for-season-3-live-january-23/>) · [View image](<https://blog.playstation.com/uploads/2024/01/e4ddb26e693ba87f561c7a7cc87da06576c1b015.jpeg>) |
+| Fall Guys | `fall-guys.jpg` | Unrecorded |
+| Fortnite | `fortnite.jpg` | [Source page](<https://store.epicgames.com/p/fortnite>) · [View image](<https://cdn1.epicgames.com/offer/fn/FNBR_40-40_C7S2_Venison_EGS_Launcher_Blade_1200x1600_1200x1600-858fcbb83fb34b6ea6cb558a07fa4b7c>) |
+| Grand Theft Auto V | `gta-5.jpg` | [Source page](<https://www.empik.com/grand-theft-auto-v-pc-rockstar-games%2Cp1098763479%2Cmultimedia-p>) · [View image](<https://ecsmedia.pl/c/15083332867814537-jpg-gallery.big-iext51619931.jpg>) |
+| League of Legends | `league-legends.jpg` | Unrecorded |
+| Minecraft Java Edition | `minecraft.jpg` | [Source page](<https://stash.games/games/minecraft-java-edition>) · [View image](<https://images.igdb.com/igdb/image/upload/t_1080p_2x/co8fu6.jpg>) |
+| Overwatch 2 | `overwatch-2.jpg` | Unrecorded |
+| Red Dead Redemption 2 | `rdr2.jpg` | [Source page](<https://www.steamgriddb.com/game/5249031>) · [View image](<https://cdn2.steamgriddb.com/grid/fbd39fe8c8b3d8bfd2a5211a11f65647.png>) |
+| Stardew Valley | `stardew-valley.jpg` | [Source page](<https://www.steamgriddb.com/grid/89066>) · [View image](<https://cdn2.steamgriddb.com/grid/839622cf5ab7e6616d47062370f53e11.png>) |
+| The Witcher 3: Wild Hunt | `witcher-3.jpg` | [Source page](<https://news.xbox.com/en-us/2022/11/23/the-witcher-3-wild-hunt-next-gen-update-hits-xbox-series-xs-on-december-14/>) · [View image](<https://store-images.s-microsoft.com/image/apps.13986.69531514236615003.534d4f71-03cb-4592-929a-b00a7de28b58.c4152bcf-9088-4e35-98b5-9a2e44b927c5?h=600&w=400>) |
+| Total War: Warhammer III | `total-war-wh3.jpg` | [Source page](<https://www.totalwar.com/fr/games/total-war-warhammer-iii>) · [View image](<https://cdn.sega.co.uk/mhc-tw/public/styles/3840/public/content/media/images/raster/whiii-twwh3_keyart_vertical_cover.jpg.webp?itok=2OF3j11K>) |
+| Valorant | `valorant.jpg` | [Source page](<https://medium.com/%40jakeblominson/valorants-forced-16-9-aspect-ratio-is-antiquated-and-lazy-33e30df159ec>) · [View image](<https://miro.medium.com/1%2ARYpA1wR_Rnybc3MzFWT_jQ.jpeg>) |
+| World of Warcraft | `world-of-warcraft.jpg` | Unrecorded |
+
+## Gaming accessories
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| ASUS ROG Gaming Monitor 27" | `asus-monitor.jpg` | [City Center • ASUS ROG Swift PG278Q, 27-inch 144 Hz G-SYNC](<https://citycenter.jo/asus-27-rog-swift-pg278q-144hz-g-sync-monitor>) |
+| Blue Yeti USB Microphone | `blue-yeti-mic.jpg` | Unrecorded · Converted |
+| Cable Management Kit | `cable-management.jpg` | Unrecorded · Converted |
+| Corsair K95 RGB Mechanical Keyboard | `corsair-keyboard.jpg` | [Taipei For Computers • Corsair K95 RGB, Cherry MX Red](<https://taipeicomputer.jo/corsair-k95-rgb-mechanical-gaming-keyboard-cherry-mx-red>) |
+| Elgato Stream Deck | `elgato-streamdeck.jpg` | [JB Hi-Fi • Elgato Stream Deck MK.2, 15 keys](<https://www.jbhifi.com.au/products/elgato-stream-deck-mk-2-black>) |
+| Gaming Chair RGB | `gaming-chair.jpg` | [ProduceShop • The Horde ergonomic RGB chair](<https://produceshop.fr/fauteuils-de-jeu-gaming/chaise-gaming-ergonomique-avec-coussin-lombaire-et-appui-tete-rgb-led-the-horde>) |
+| Gaming Desk 55" | `gaming-desk.jpg` | [Manuals+ • Eureka ERK-GIP-55B, 55-inch gaming desk](<https://manuals.plus/asin/B0873158GG>) |
+| Gaming Mousepad XL | `xl-mousepad.jpg` | [80 × 40 cm extended mousepad • Falabella](<https://www.falabella.com/falabella-cl/product/141056818/Mouse-Pad-Cubierta-Tapete-Escritorio-Extra-Grande-80x40cm/141056819>) · [View image](<https://media.falabella.com/falabellaCL/141056819_01/w%3D1500%2Ch%3D1500%2Cfit%3Dcover>) |
+| HyperX Cloud II Headset | `hyperx-headset.jpg` | [Cloud II • HyperX](<https://ca.hyperx.com/products/hyperx-cloud-ii>) · [View image](<https://cdn.shopify.com/s/files/1/0588/9527/0048/files/hyperx_cloud_ii_red_2_main_mixer.jpg?v=1764747233>) |
+| LED Strip Lights RGB | `led-strips.jpg` | Unrecorded |
+| Logitech C920 HD Webcam | `logitech-webcam.jpg` | [Logitech C920 • Falabella](<https://www.falabella.com/falabella-cl/product/143836350/Logitech-C920-HD-Pro-Webcam-Full-HD-1080p/143836351>) · [View image](<https://media.falabella.com/falabellaCL/143836351_02/w%3D1500%2Ch%3D1500%2Cfit%3Dcover>) |
+| Nintendo Pro Controller | `switch-pro-controller.jpg` | [Nintendo Switch Pro Controller HAC-013 • eBay UK](<https://www.ebay.co.uk/p/598958951>) · [View image](<https://i.ebayimg.com/images/g/l1oAAOSwfN9mO6na/s-l1200.jpg>) |
+| Nintendo Switch Carrying Case | `switch-case.jpg` | [Nintendo Switch case • Nintendo](<https://www.nintendo.com/my/hardware/switch/accessories/index.html>) · [View image](<https://www.nintendo.com/my/hardware/switch/accessories/img/joy-con/oled_case_image-01.jpg>) |
+| PlayStation 5 Charging Station | `ps5-charging-station.jpg` | Unrecorded |
+| PlayStation 5 DualSense Controller | `ps5-controller.jpg` | Unrecorded · Converted |
+| Razer DeathAdder V3 Gaming Mouse | `razer-mouse.jpg` | [Mwave • Razer DeathAdder V3 wired, RZ01-04640100](<https://www.mwave.com.au/product/razer-deathadder-v3-ergonomic-optical-gaming-mouse-ac60740>) |
+| SteelSeries Arctis 7P Headset | `steelseries-headset.jpg` | [PC Case Gear • SteelSeries Arctis 7P Wireless, white SS-61467](<https://www.pccasegear.com/products/54136/steelseries-arctis-7p-wireless-gaming-headset-white>) |
+| VR Headset Stand | `vr-stand.jpg` | [Access VR Accessories • Quest 3 headset and controller stand](<https://www.accessvraccessories.com.au/products/meta-quest-3-desk-stand>) |
+| Xbox Series X Cooling Stand | `xbox-cooling-stand.jpg` | [Manuals+ • Xbox Series X PG-XBX013 cooling stand](<https://manuals.plus/ae/1005005178614779>) |
+| Xbox Wireless Controller | `xbox-controller.jpg` | Unrecorded · Converted |
 
 ## Gunpla model kits
 
