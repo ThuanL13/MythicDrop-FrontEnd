@@ -1,0 +1,244 @@
+/* Mythic Drop — isolated product quick view */
+
+body.md-quick-view-open {
+    overflow: hidden;
+}
+
+dialog#md-quick-view {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(900px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    overflow: auto;
+    background: #faf8f2;
+    color: #111114;
+    border: 1px solid #d9d1c2;
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(17, 17, 20, .22);
+}
+
+#md-quick-view::backdrop {
+    background: rgba(17, 17, 20, .42);
+    backdrop-filter: blur(4px);
+}
+
+#md-quick-view[open] {
+    animation: md-qv-appear .22s ease-out;
+}
+
+@keyframes md-qv-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#md-quick-view .md-qv-panel {
+    position: relative;
+    display: block;
+    padding: 32px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#md-quick-view .md-qv-title {
+    margin: 0 48px 24px 0;
+    color: #111114;
+    font-family: Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+#md-quick-view .md-qv-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #d9d1c2;
+    border-radius: 50%;
+    background: transparent;
+    color: #111114;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#md-quick-view .md-qv-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+#md-quick-view .md-qv-gallery,
+#md-quick-view .md-qv-details {
+    min-width: 0;
+}
+
+#md-quick-view .md-qv-image-button {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 20px;
+    overflow: hidden;
+    background: #efebe3;
+    border: 1px solid #ded8cd;
+    border-radius: 14px;
+    cursor: zoom-in;
+}
+
+#md-quick-view .md-qv-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform .3s ease;
+}
+
+#md-quick-view .md-qv-image-button.zoomed {
+    cursor: zoom-out;
+}
+
+#md-quick-view .md-qv-image-button.zoomed img {
+    transform: scale(1.8);
+}
+
+#md-quick-view .md-qv-image-hint {
+    margin: 12px 0 0;
+    color: #777570;
+    font-size: .8rem;
+    text-align: center;
+}
+
+#md-quick-view .md-qv-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#md-quick-view .md-qv-details p {
+    margin: 0;
+}
+
+#md-quick-view .md-qv-eyebrow {
+    color: #a71930;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+}
+
+#md-quick-view .md-qv-type {
+    color: #777570;
+    font-size: .85rem;
+}
+
+#md-quick-view .md-qv-description {
+    color: #514d47;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#md-quick-view .md-qv-stock {
+    color: #36734a;
+    font-size: .85rem;
+}
+
+#md-quick-view .md-qv-stock.unavailable {
+    color: #a71930;
+}
+
+#md-quick-view .md-qv-price {
+    display: block;
+    padding: 18px 0;
+    border-top: 1px solid #ded8cd;
+    font-size: 1.8rem;
+    color: #111114;
+}
+
+#md-quick-view .md-qv-primary,
+#md-quick-view .md-qv-secondary {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #a71930;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#md-quick-view .md-qv-primary {
+    background: #a71930;
+    color: white;
+}
+
+#md-quick-view .md-qv-secondary {
+    background: transparent;
+    color: #a71930;
+}
+
+#md-quick-view .md-qv-primary:hover:not(:disabled) {
+    background: #821326;
+}
+
+#md-quick-view .md-qv-secondary:hover {
+    background: #f2e5e5;
+}
+
+#md-quick-view button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#md-quick-view button:focus-visible {
+    outline: 2px solid #c4a05a;
+    outline-offset: 3px;
+}
+
+#md-quick-view .md-qv-muted {
+    color: #777570;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    #md-quick-view .md-qv-panel {
+        padding: 20px;
+    }
+
+    #md-quick-view .md-qv-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #md-quick-view .md-qv-image-button {
+        max-height: 300px;
+    }
+
+    #md-quick-view .md-qv-close {
+        top: 16px;
+        right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #md-quick-view[open] {
+        animation: none;
+    }
+
+    #md-quick-view .md-qv-image {
+        transition: none;
+    }
+}

@@ -1,6 +1,8 @@
 {{#products}}
 <article class="product">
-    <button class="md-product-image" type="button" onclick="showImageDetailForm(this.querySelector('img').alt, this.querySelector('img').src)" aria-label="Enlarge product image">
+    <button class="md-product-image" type="button"
+            onclick="openProductQuickView({{productId}})"
+            aria-label="Quick view {{name}}">
         <img src="images/products/{{imageUrl}}" alt="{{name}}" loading="lazy"
              onerror="this.onerror=null;this.src='images/products/placeholder.svg';">
     </button>
