@@ -20,8 +20,19 @@
     <select id="category-select" class="form-select" onchange="setCategory(this)"><option value="0">All collections</option></select>
     <label>Price range ($)</label>
     <div class="md-price-range">
-        <div><label for="min-price">Min</label><input class="form-control" type="number" id="min-price" min="0" step="0.01" placeholder="0" onchange="applyPriceFilters()"></div>
-        <div><label for="max-price">Max</label><input class="form-control" type="number" id="max-price" min="0" step="0.01" placeholder="Any" onchange="applyPriceFilters()"></div>
+        <div><label for="min-price">
+            Min</label><input class="form-control" type="number"
+                              id="min-price" min="0" step="0.01" placeholder="0"
+                              oninput="setMinPrice()"
+                              onkeydown="handlePriceKey(event)"></div>
+        <div><label for="max-price">
+            Max</label><input class="form-control" type="number"
+                              id="max-price" min="0" step="0.01" placeholder="Any"
+                              oninput="setMaxPrice()"
+                              onkeydown="handlePriceKey(event)"></div>
+        <p class="md-price-hint">
+            Price filters apply automatically.
+        </p>
     </div>
     <p id="price-error" role="status"></p>
     <label for="subcategory-select">Type</label>

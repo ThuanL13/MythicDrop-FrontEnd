@@ -3,217 +3,554 @@ let cartService;
 class ShoppingCartService {
 
     cart = {
-        items:[],
-        total:0
+        items: [],
+        total: 0
     };
 
-    addToCart(productId)
+    busy = false;
+
+    // Format prices consistently throughout the shopping bag.
+    formatMoney(amount)
     {
-        const url = `${config.baseUrl}/cart/products/${productId}`;
-        // const headers = userService.getHeaders();
-
-        axios.post(url, {})// ,{headers})
-            .then(response => {
-                this.setCart(response.data)
-
-                this.updateCartDisplay()
-
-            })
-            .catch(error => {
-
-                const data = {
-                    error: "Add to cart failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
-            })
+        return Number(amount).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
     }
 
+    // Store the latest shopping bag returned by the API.
     setCart(data)
     {
         this.cart = {
-            items: [],
-            total: 0
-        }
-
-        this.cart.total = data.total;
-
-        for (const [key, value] of Object.entries(data.items)) {
-            this.cart.items.push(value);
-        }
-    }
-
-    loadCart()
-    {
-
-        const url = `${config.baseUrl}/cart`;
-
-        axios.get(url)
-            .then(response => {
-                this.setCart(response.data)
-
-                this.updateCartDisplay()
-
-            })
-            .catch(error => {
-
-                const data = {
-                    error: "Load cart failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
-            })
-
-    }
-
-    loadCartPage()
-    {
-        // templateBuilder.build("cart", this.cart, "main");
-
-        const main = document.getElementById("main")
-        main.innerHTML = "";
-
-        let div = document.createElement("div");
-        div.classList="filter-box";
-        main.appendChild(div);
-
-        const contentDiv = document.createElement("div")
-        contentDiv.id = "content";
-        contentDiv.classList.add("content-form");
-
-        const cartHeader = document.createElement("div")
-        cartHeader.classList.add("cart-header")
-
-        const h1 = document.createElement("h1")
-        h1.innerText = "Cart";
-        cartHeader.appendChild(h1);
-
-        const button = document.createElement("button");
-        button.classList.add("btn")
-        button.classList.add("btn-danger")
-        button.innerText = "Clear";
-        button.addEventListener("click", () => this.clearCart());
-        cartHeader.appendChild(button)
-
-        contentDiv.appendChild(cartHeader)
-        main.appendChild(contentDiv);
-
-        // let parent = document.getElementById("cart-item-list");
-        this.cart.items.forEach(item => {
-            this.buildItem(item, contentDiv)
-        });
-    }
-
-    buildItem(item, parent)
-    {
-        let outerDiv = document.createElement("div");
-        outerDiv.classList.add("cart-item");
-
-        let div = document.createElement("div");
-        outerDiv.appendChild(div);
-        let h4 = document.createElement("h4")
-        h4.innerText = item.product.name;
-        div.appendChild(h4);
-
-        // Create a container for the product image.
-        let photoDiv = document.createElement("div");
-        photoDiv.classList.add("photo");
-
-        // Create the product image element.
-        let img = document.createElement("img");
-
-        // Provide alternative text for accessibility.
-        img.alt = item.product.name;
-
-        // Display a placeholder when the product image is unavailable.
-        img.onerror = function () {
-            this.onerror = null;
-            this.src = "./images/products/placeholder.svg";
+            items: Object.values(data.items || {}),
+            total: data.total || 0
         };
-
-        // Load the product image using the database filename.
-        img.src = `./images/products/${item.product.imageUrl}`;
-        // Allow customers to view an enlarged product image.
-        img.addEventListener("click", () => {
-            showImageDetailForm(item.product.name, img.src);
-        });
-
-        // Add the image to the container.
-        photoDiv.appendChild(img);
-        let priceH4 = document.createElement("h4");
-        priceH4.classList.add("price");
-        priceH4.innerText = `$${item.product.price}`;
-        photoDiv.appendChild(priceH4);
-        outerDiv.appendChild(photoDiv);
-
-        let descriptionDiv = document.createElement("div");
-        descriptionDiv.innerText = item.product.description;
-        outerDiv.appendChild(descriptionDiv);
-
-        let quantityDiv = document.createElement("div")
-        quantityDiv.innerText = `Quantity: ${item.quantity}`;
-        outerDiv.appendChild(quantityDiv)
-
-
-        parent.appendChild(outerDiv);
     }
 
-    clearCart()
+    // Count individual units rather than distinct products.
+    getItemCount()
     {
-
-        const url = `${config.baseUrl}/cart`;
-
-        axios.delete(url)
-             .then(response => {
-                 this.cart = {
-                     items: [],
-                     total: 0
-                 }
-
-                 this.cart.total = response.data.total;
-
-                 for (const [key, value] of Object.entries(response.data.items)) {
-                     this.cart.items.push(value);
-                 }
-
-                 this.updateCartDisplay()
-                 this.loadCartPage()
-
-             })
-             .catch(error => {
-
-                 const data = {
-                     error: "Empty cart failed."
-                 };
-
-                 templateBuilder.append("error", data, "errors")
-             })
+        return this.cart.items.reduce(
+            (total, item) => total + Number(item.quantity), 0
+        );
     }
 
     updateCartDisplay()
     {
-        try {
-            const itemCount = this.cart.items.length;
-            const cartControl = document.getElementById("cart-items")
+        const counter = document.getElementById("cart-items");
 
-            cartControl.innerText = itemCount;
+        if (counter)
+        {
+            counter.textContent = this.getItemCount();
         }
-        catch (e) {
+    }
 
+    showError(message)
+    {
+        templateBuilder.append("error", {
+            error: message
+        }, "errors");
+    }
+
+    // Process one shopping bag request at a time.
+    async performRequest(request, errorMessage)
+    {
+        if (this.busy || !userService.isLoggedIn())
+        {
+            return;
         }
+
+        this.busy = true;
+
+        // Remember the authenticated session.
+        const token = userService.getCurrentUser().token;
+
+        this.setControlsDisabled(true);
+
+        try
+        {
+            const response = await request();
+
+            // Ignore responses belonging to a previous session.
+            if (userService.getCurrentUser().token !== token)
+            {
+                return;
+            }
+
+            this.setCart(response.data);
+            this.updateCartDisplay();
+        }
+        catch (error)
+        {
+            if (userService.getCurrentUser().token === token)
+            {
+                this.showError(errorMessage);
+            }
+        }
+        finally
+        {
+            this.busy = false;
+
+            if (document.getElementById("md-shopping-bag") &&
+                userService.getCurrentUser().token === token)
+            {
+                this.renderCartPage();
+            }
+
+            this.setControlsDisabled(false);
+        }
+    }
+
+    // Disable mutation controls while an API request is running.
+    setControlsDisabled(disabled)
+    {
+        document.querySelectorAll("[data-bag-action]")
+            .forEach(button => {
+                button.disabled = disabled ||
+                    button.dataset.unavailable === "true";
+            });
+    }
+
+    addToCart(productId)
+    {
+        const url =
+            `${config.baseUrl}/cart/products/${productId}`;
+
+        return this.performRequest(
+            () => axios.post(url, {}),
+            "Unable to add this product. Check stock availability."
+        );
+    }
+
+    loadCart()
+    {
+        return this.performRequest(
+            () => axios.get(`${config.baseUrl}/cart`),
+            "Unable to load your shopping bag."
+        );
+    }
+
+    updateQuantity(productId, quantity)
+    {
+        if (!Number.isInteger(quantity) || quantity < 0)
+        {
+            return;
+        }
+
+        const item = this.cart.items.find(
+            item => Number(item.product.productId) ===
+                Number(productId)
+        );
+
+        // Prevent customers from exceeding available stock.
+        if (item && quantity > 0 &&
+            quantity > Number(item.product.stock))
+        {
+            this.showError("The requested quantity exceeds available stock.");
+            return;
+        }
+
+        const url =
+            `${config.baseUrl}/cart/products/${productId}`;
+
+        return this.performRequest(
+            () => axios.put(url, { quantity }),
+            "Unable to update the quantity. Check available stock."
+        );
+    }
+
+    removeItem(productId)
+    {
+        // A quantity of zero removes the product.
+        return this.updateQuantity(productId, 0);
+    }
+
+    clearCart()
+    {
+        return this.performRequest(
+            () => axios.delete(`${config.baseUrl}/cart`),
+            "Unable to clear your shopping bag."
+        );
+    }
+
+    // Create elements safely without inserting product data as HTML.
+    createElement(tag, className = "", text = "")
+    {
+        const element = document.createElement(tag);
+
+        if (className)
+        {
+            element.className = className;
+        }
+
+        element.textContent = text;
+
+        return element;
+    }
+
+    createButton(text, className, action, disabled = false)
+    {
+        const button = this.createElement(
+            "button", className, text
+        );
+
+        button.type = "button";
+        button.dataset.bagAction = "true";
+        button.dataset.unavailable = String(disabled);
+        button.disabled = disabled || this.busy;
+
+        button.addEventListener("click", action);
+
+        return button;
+    }
+
+    // Open the shopping bag and refresh its contents.
+    loadCartPage()
+    {
+        if (!userService.isLoggedIn())
+        {
+            showLoginForm();
+            return;
+        }
+
+        this.renderCartPage();
+
+        window.scrollTo(0, 0);
+
+        return this.loadCart();
+    }
+
+    renderCartPage()
+    {
+        const main = document.getElementById("main");
+
+        main.replaceChildren();
+
+        const page = this.createElement(
+            "section", "md-bag-page"
+        );
+
+        page.id = "md-shopping-bag";
+
+        const heading = this.createElement(
+            "div", "md-bag-heading"
+        );
+
+        heading.appendChild(
+            this.createElement("h1", "", "Your shopping bag")
+        );
+
+        const count = this.getItemCount();
+
+        heading.appendChild(
+            this.createElement(
+                "p",
+                "md-bag-muted",
+                `${count} ${count === 1 ? "item" : "items"}`
+            )
+        );
+
+        page.appendChild(heading);
+
+        // Display an empty state when no products remain.
+        if (this.cart.items.length === 0)
+        {
+            const empty = this.createElement(
+                "div", "md-bag-empty"
+            );
+
+            const icon = this.createElement(
+                "i", "fa-solid fa-bag-shopping"
+            );
+
+            icon.setAttribute("aria-hidden", "true");
+
+            empty.appendChild(icon);
+
+            empty.appendChild(
+                this.createElement(
+                    "h2", "", "Your realm awaits."
+                )
+            );
+
+            empty.appendChild(
+                this.createElement(
+                    "p", "md-bag-muted",
+                    "Discover something extraordinary to add to your bag."
+                )
+            );
+
+            empty.appendChild(
+                this.createButton(
+                    "Explore the collection",
+                    "md-bag-primary",
+                    () => loadHome()
+                )
+            );
+
+            page.appendChild(empty);
+            main.appendChild(page);
+
+            return;
+        }
+
+        // Create the item list and order summary.
+        const layout = this.createElement(
+            "div", "md-bag-layout"
+        );
+
+        const items = this.createElement(
+            "div", "md-bag-items"
+        );
+
+        this.cart.items.forEach(item => {
+            this.buildItem(item, items);
+        });
+
+        const actions = this.createElement(
+            "div", "md-bag-actions"
+        );
+
+        actions.appendChild(
+            this.createButton(
+                "Continue exploring",
+                "md-bag-link",
+                () => loadHome()
+            )
+        );
+
+        actions.appendChild(
+            this.createButton(
+                "Clear bag",
+                "md-bag-link",
+                () => {
+                    if (window.confirm("Remove all items from your bag?"))
+                    {
+                        this.clearCart();
+                    }
+                }
+            )
+        );
+
+        items.appendChild(actions);
+
+        layout.appendChild(items);
+        layout.appendChild(this.buildSummary());
+
+        page.appendChild(layout);
+        main.appendChild(page);
+    }
+
+    // Build an individual shopping bag item.
+    buildItem(item, parent)
+    {
+        const product = item.product;
+        const quantity = Number(item.quantity);
+
+        const row = this.createElement(
+            "article", "md-bag-item"
+        );
+
+        const imageButton = this.createElement(
+            "button", "md-bag-image"
+        );
+
+        imageButton.type = "button";
+
+        imageButton.setAttribute(
+            "aria-label", `Enlarge image of ${product.name}`
+        );
+
+        const image = document.createElement("img");
+
+        image.alt = product.name;
+
+        image.onerror = function () {
+            this.onerror = null;
+            this.src = "./images/products/placeholder.svg";
+        };
+
+        image.src = `./images/products/${product.imageUrl}`;
+
+        imageButton.appendChild(image);
+
+        imageButton.addEventListener("click", () => {
+            showImageDetailForm(product.name, image.src);
+        });
+
+        row.appendChild(imageButton);
+
+        const details = this.createElement(
+            "div", "md-bag-details"
+        );
+
+        details.appendChild(
+            this.createElement(
+                "p", "md-bag-muted", product.subCategory || ""
+            )
+        );
+
+        details.appendChild(
+            this.createElement("h3", "", product.name)
+        );
+
+        details.appendChild(
+            this.createElement(
+                "p", "md-bag-muted",
+                `${this.formatMoney(product.price)} each`
+            )
+        );
+
+        const controls = this.createElement(
+            "div", "md-bag-quantity"
+        );
+
+        const minus = this.createButton(
+            "−",
+            "md-quantity-button",
+            () => this.updateQuantity(
+                product.productId, quantity - 1
+            ),
+            quantity <= 1
+        );
+
+        minus.setAttribute(
+            "aria-label", `Decrease quantity of ${product.name}`
+        );
+
+        const plus = this.createButton(
+            "+",
+            "md-quantity-button",
+            () => this.updateQuantity(
+                product.productId, quantity + 1
+            ),
+            quantity >= Number(product.stock)
+        );
+
+        plus.setAttribute(
+            "aria-label", `Increase quantity of ${product.name}`
+        );
+
+        controls.appendChild(minus);
+
+        controls.appendChild(
+            this.createElement(
+                "span", "md-quantity-value", String(quantity)
+            )
+        );
+
+        controls.appendChild(plus);
+
+        details.appendChild(controls);
+
+        details.appendChild(
+            this.createButton(
+                "Remove item",
+                "md-bag-link",
+                () => this.removeItem(product.productId)
+            )
+        );
+
+        row.appendChild(details);
+
+        // Use the line total calculated by the backend.
+        const lineTotal = item.lineTotal ??
+            Number(product.price) * quantity;
+
+        row.appendChild(
+            this.createElement(
+                "strong",
+                "md-bag-line-total",
+                this.formatMoney(lineTotal)
+            )
+        );
+
+        parent.appendChild(row);
+    }
+
+    buildSummary()
+    {
+        const summary = this.createElement(
+            "aside", "md-bag-summary"
+        );
+
+        summary.appendChild(
+            this.createElement("h2", "", "Order summary")
+        );
+
+        const subtotal = this.createElement(
+            "div", "md-bag-summary-row"
+        );
+
+        subtotal.appendChild(
+            this.createElement("span", "", "Subtotal")
+        );
+
+        subtotal.appendChild(
+            this.createElement(
+                "span", "", this.formatMoney(this.cart.total)
+            )
+        );
+
+        summary.appendChild(subtotal);
+
+        const shipping = this.createElement(
+            "div", "md-bag-summary-row"
+        );
+
+        shipping.appendChild(
+            this.createElement("span", "", "Shipping")
+        );
+
+        shipping.appendChild(
+            this.createElement("span", "", "$0.00")
+        );
+
+        summary.appendChild(shipping);
+
+        const total = this.createElement(
+            "div", "md-bag-summary-row md-bag-total"
+        );
+
+        total.appendChild(
+            this.createElement("strong", "", "Total")
+        );
+
+        total.appendChild(
+            this.createElement(
+                "strong", "", this.formatMoney(this.cart.total)
+            )
+        );
+
+        summary.appendChild(total);
+
+        // Checkout will be connected in Step 104.
+        summary.appendChild(
+            this.createButton(
+                "Proceed to checkout",
+                "md-bag-primary",
+                () => {},
+                true
+            )
+        );
+
+        summary.appendChild(
+            this.createElement(
+                "p", "md-bag-muted",
+                "Checkout will be available in the next update."
+            )
+        );
+
+        return summary;
     }
 }
 
-
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
+// Initialize the shopping bag when the website loads.
+document.addEventListener("DOMContentLoaded", () => {
     cartService = new ShoppingCartService();
 
-    if(userService.isLoggedIn())
+    if (userService.isLoggedIn())
     {
         cartService.loadCart();
     }
-
 });

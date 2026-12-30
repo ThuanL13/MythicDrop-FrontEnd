@@ -1,4 +1,3 @@
-
 function showLoginForm()
 {
     templateBuilder.build('login-form', {}, 'login');
@@ -131,7 +130,6 @@ function showCart()
 function clearCart()
 {
     cartService.clearCart();
-    cartService.loadCartPage();
 }
 
 function setCategory(control) {
@@ -146,21 +144,63 @@ function setSubcategory(control) {
     applyPriceFilters();
 }
 function applyPriceFilters() {
+    // Cancel any pending automatic search.
+    clearTimeout(priceFilterTimer);
+
     const min = document.getElementById("min-price");
     const max = document.getElementById("max-price");
     const error = document.getElementById("price-error");
-    if (!min.validity.valid || !max.validity.valid ||
-        (min.value !== "" && max.value !== "" && Number(min.value) > Number(max.value))) {
-        error.textContent = "Enter a valid price range.";
+
+    // Stop if the customer has navigated away.
+    if (!min || !max || !error) {
         return;
     }
+
+    // Reject negative or invalid prices.
+    if (!min.validity.valid || !max.validity.valid || (min.value !== "" && Number(min.value) < 0) ||
+        (max.value !== "" && Number(max.value) < 0)) {
+        error.textContent = "Enter a valid, non-negative price.";
+        return;
+    }
+
+    // Ensure the maximum is not below the minimum.
+    if (min.value !== "" && max.value !== "" && Number(min.value) > Number(max.value)) {
+        error.textContent =
+            "Maximum price must be at least the minimum price.";
+        return;
+    }
+
     error.textContent = "";
+
     productService.addMinPriceFilter(min.value);
     productService.addMaxPriceFilter(max.value);
     productService.search();
 }
-function setMinPrice() { applyPriceFilters(); }
-function setMaxPrice() { applyPriceFilters(); }
+
+// Wait until the customer finishes typing before searching.
+let priceFilterTimer;
+function schedulePriceFilters() {
+    clearTimeout(priceFilterTimer);
+
+    priceFilterTimer = setTimeout(() => {
+        applyPriceFilters();
+    }, 400);
+}
+function setMinPrice() {
+    schedulePriceFilters();
+}
+
+function setMaxPrice() {
+    schedulePriceFilters();
+}
+
+// Apply immediately when the customer presses Enter.
+function handlePriceKey(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        applyPriceFilters();
+    }
+}
 function resetStoreFilters() {
     productService.resetFilters();
     const search = document.getElementById("store-search");
