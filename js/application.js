@@ -27,21 +27,73 @@ function showImageDetailForm(product, imageUrl)
 
     templateBuilder.build('image-detail',imageDetail,'login')
 }
-function loadHome()
-{
-    // Render the storefront before loading its content.
-    templateBuilder.build("home", {}, "main", () => {
 
-        // Retrieve and display available products.
-        productService.search();
+// Render the home template before initializing category and product controls.
+let homeRequest = 0;
+async function loadHome(categoryName = "", searchTerm = "", catalogOnly = false) {
+    const request = ++homeRequest;
+    productService.resetFilters();
+    productService.searchTerm = searchTerm;
+    const search = document.getElementById("store-search");
+    if (search) search.value = searchTerm;
+    const main = document.getElementById("main");
+    main.innerHTML = '<p class="md-empty" role="status">Loading the storefront…</p>';
+    window.scrollTo(0, 0);
+    try {
+        const [template, categories, inventory] = await Promise.all([
+            axios.get("templates/home.html"),
+            axios.get(config.baseUrl + "/categories"),
+            axios.get(config.baseUrl + "/products")
+        ]);
+        if (request !== homeRequest || !main.querySelector(".md-empty")) return;
+        main.innerHTML = Mustache.render(template.data, {});
+        storeCatalog = inventory.data;
+        loadCategories(categories.data);
+        const category = storeCategories.find(c => c.name === categoryName);
+        if (categoryName && !category) {
+            templateBuilder.append("error", {error:"This collection is unavailable."}, "errors");
+        }
+        const select = document.getElementById("category-select");
+        select.value = category ? String(category.categoryId) : "0";
+        productService.addCategoryFilter(select.value);
+        refreshSubcategories(select.value);
+        updateCatalogHeading();
+        if (catalogOnly || category || searchTerm) {
+            document.getElementById("store-hero").hidden = true;
+            document.getElementById("store-collections").hidden = true;
+        }
+        productService.search(category ? undefined : storeCatalog);
+    } catch (error) {
+        if (request === homeRequest && main.querySelector(".md-empty")) {
+            main.textContent = "The storefront could not be loaded. Check that the API is running.";
+            templateBuilder.append("error", {error:"Loading the catalog failed."}, "errors");
+        }
+    }
+}
 
-        // Populate the category dropdown after it exists.
-        categoryService.getAllCategories(loadCategories);
-    });
+function openCollection(name) { loadHome(name, "", true); }
+function submitStoreSearch(event) {
+    event.preventDefault();
+    loadHome("", document.getElementById("store-search").value.trim(), true);
+}
+function scrollToCatalog() {
+    document.getElementById("catalog-heading")?.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function updateCatalogHeading() {
+    const select = document.getElementById("category-select");
+    if (!select) return;
+    document.getElementById("catalog-title").textContent = productService.searchTerm
+        ? 'Results for "' + productService.searchTerm + '"'
+        : select.value === "0" ? "Explore all products" : select.selectedOptions[0].text;
+}
+function addProductFromCard(productId) {
+    if (!userService.isLoggedIn()) { showLoginForm(); return; }
+    cartService.addToCart(productId);
 }
 
 function editProfile()
 {
+    ++homeRequest;
     profileService.loadProfile();
 }
 
@@ -72,6 +124,7 @@ function saveProfile()
 
 function showCart()
 {
+    ++homeRequest;
     cartService.loadCartPage();
 }
 
@@ -81,42 +134,43 @@ function clearCart()
     cartService.loadCartPage();
 }
 
-function setCategory(control)
-{
+function setCategory(control) {
     productService.addCategoryFilter(control.value);
-    productService.search();
-
+    productService.clearSubcategoryFilter();
+    refreshSubcategories(control.value);
+    updateCatalogHeading();
+    applyPriceFilters();
 }
-
-function setSubcategory(control)
-{
+function setSubcategory(control) {
     productService.addSubcategoryFilter(control.value);
-    productService.search();
-
+    applyPriceFilters();
 }
-
-function setMinPrice(control)
-{
-    // const slider = document.getElementById("min-price");
-    const label = document.getElementById("min-price-display")
-    label.innerText = control.value;
-
-    const value = control.value != 0 ? control.value : "";
-    productService.addMinPriceFilter(value)
+function applyPriceFilters() {
+    const min = document.getElementById("min-price");
+    const max = document.getElementById("max-price");
+    const error = document.getElementById("price-error");
+    if (!min.validity.valid || !max.validity.valid ||
+        (min.value !== "" && max.value !== "" && Number(min.value) > Number(max.value))) {
+        error.textContent = "Enter a valid price range.";
+        return;
+    }
+    error.textContent = "";
+    productService.addMinPriceFilter(min.value);
+    productService.addMaxPriceFilter(max.value);
     productService.search();
-
 }
-
-function setMaxPrice(control)
-{
-    // const slider = document.getElementById("min-price");
-    const label = document.getElementById("max-price-display")
-    label.innerText = control.value;
-
-    const value = control.value != 200 ? control.value : "";
-    productService.addMaxPriceFilter(value)
-    productService.search();
-
+function setMinPrice() { applyPriceFilters(); }
+function setMaxPrice() { applyPriceFilters(); }
+function resetStoreFilters() {
+    productService.resetFilters();
+    const search = document.getElementById("store-search");
+    if (search) search.value = "";
+    document.getElementById("category-select").value = "0";
+    document.getElementById("min-price").value = "";
+    document.getElementById("max-price").value = "";
+    refreshSubcategories("0");
+    updateCatalogHeading();
+    applyPriceFilters();
 }
 
 function closeError(control)
@@ -130,3 +184,4 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loadHome();
 });
+

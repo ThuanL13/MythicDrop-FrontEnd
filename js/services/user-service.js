@@ -78,7 +78,9 @@ class UserService {
                 loggedout: !this.isLoggedIn()
             };
 
-        templateBuilder.build('header', user, 'header-user');
+        templateBuilder.build('header', user, 'header-user', () => {
+            if (typeof cartService !== 'undefined' && cartService) cartService.updateCartDisplay();
+        });
     }
 
     register (username, password, confirm)
@@ -134,8 +136,10 @@ class UserService {
     logout()
     {
         localStorage.removeItem('user');
-        axios.defaults.headers.common = {'Authorization': `bearer ${this.currentUser.token}`}
+        delete axios.defaults.headers.common.Authorization;
         this.currentUser = {};
+        cartService.cart = {items: [], total: 0};
+        loadHome();
 
         this.setHeaderLogin();
 
@@ -148,3 +152,4 @@ document.addEventListener('DOMContentLoaded', () => {
     userService = new UserService();
     userService.setHeaderLogin();
 });
+

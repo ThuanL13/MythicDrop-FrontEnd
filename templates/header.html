@@ -1,27 +1,37 @@
-
-{{#loggedin}}
-<div id="links">
-    <img src="./images/mythic-drop.png" alt="Mythic Drop">
-    <a href="#" onclick="loadHome()">Home</a>
-    <a href="#" onclick="editProfile()">Profile</a>
-    <a href="#" onclick="showCart()">View Cart</a>
-</div>
-
-<div>
-    Welcome&nbsp;<span style="font-weight: bold">{{username}}</span>&nbsp;|&nbsp;<a href="#" onclick="userService.logout();return false;">logout</a>
-    <div class="cart" onclick="showCart()">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <div id="cart-items">0</div>
+<div class="md-header-inner">
+    <button type="button" class="md-brand" onclick="loadHome()" aria-label="Mythic Drop home">
+        <img src="images/favicon.png" alt="">
+        <span><strong>MYTHIC DROP</strong><small>GAMES &amp; COLLECTIBLES</small></span>
+    </button>
+    <form class="md-search" onsubmit="submitStoreSearch(event)" role="search">
+        <span class="md-search-icon" aria-hidden="true"></span>
+        <input id="store-search" type="search" placeholder="Search games, kits, cards..." aria-label="Search products">
+        <button type="submit">Search</button>
+    </form>
+    <div class="md-account">
+        {{#loggedin}}
+        <button type="button" onclick="editProfile()" title="Profile">{{username}}</button>
+        <button type="button" onclick="userService.logout()">Sign out</button>
+        <button class="md-header-bag" type="button" onclick="showCart()" aria-label="View shopping bag">
+            <span class="md-bag-icon" aria-hidden="true"></span><span id="cart-items">0</span>
+        </button>
+        {{/loggedin}}
+        {{#loggedout}}
+        <button type="button" onclick="showLoginForm()">Sign in</button>
+        <button class="md-header-bag" type="button" onclick="showLoginForm()" aria-label="Sign in to view shopping bag">
+            <span class="md-bag-icon" aria-hidden="true"></span>
+        </button>
+        {{/loggedout}}
     </div>
 </div>
-{{/loggedin}}
-{{#loggedout}}
-<div id="links">
-    <img src="./images/logo.svg" alt="videogamestore logo">
-    <a href="#" onclick="loadHome()">Home</a>
-</div>
-
-<div>
-    <a href="#"  onclick="showLoginForm();return false;">login</a>
-</div>
-{{/loggedout}}
+<nav class="md-collection-nav" aria-label="Collections">
+    <button type="button" onclick="loadHome('', '', true)">All products</button>
+    <button type="button" onclick="openCollection('Console Games')">Console games</button>
+    <button type="button" onclick="openCollection('PC Games')">PC games</button>
+    <button type="button" onclick="openCollection('Gaming Accessories')">Accessories</button>
+    <button type="button" onclick="openCollection('Gunpla Model Kits')">Gunpla</button>
+    <button type="button" onclick="openCollection('Handheld Consoles')">Handhelds</button>
+    <button type="button" onclick="openCollection('Pokémon TCG')">Pokémon TCG</button>
+    <button type="button" onclick="openCollection('Yu-Gi-Oh! TCG')">Yu-Gi-Oh!</button>
+    <button type="button" onclick="openCollection('Magic: The Gathering')">Magic</button>
+</nav>

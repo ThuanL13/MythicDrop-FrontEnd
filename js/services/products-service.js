@@ -1,123 +1,55 @@
 let productService;
 
 class ProductService {
+    filter = {};
+    searchTerm = "";
+    requestVersion = 0;
 
-    filter = {
-        cat: undefined,
-        minPrice: undefined,
-        maxPrice: undefined,
-        subCategory: undefined,
-        queryString: () => {
-            let qs = "";
-            if(this.filter.cat){ qs = `cat=${this.filter.cat}`; }
-            if(this.filter.minPrice)
-            {
-                const minP = `minPrice=${this.filter.minPrice}`;
-                if(qs.length>0) {   qs += `&${minP}`; }
-                else { qs = minP; }
-            }
-            if(this.filter.maxPrice)
-            {
-                const maxP = `maxPrice=${this.filter.maxPrice}`;
-                if(qs.length>0) {   qs += `&${maxP}`; }
-                else { qs = maxP; }
-            }
-            if(this.filter.subCategory)
-            {
-                const sub = `subCategory=${this.filter.subCategory}`;
-                if(qs.length>0) {   qs += `&${sub}`; }
-                else { qs = sub; }
-            }
+    resetFilters() {
+        this.filter = {};
+        this.searchTerm = "";
+        ++this.requestVersion;
+    }
+    addCategoryFilter(cat) { if (String(cat) === "0") this.clearCategoryFilter(); else this.filter.cat = cat; }
+    addMinPriceFilter(price) { if (price === "" || price == null) this.clearMinPriceFilter(); else this.filter.minPrice = price; }
+    addMaxPriceFilter(price) { if (price === "" || price == null) this.clearMaxPriceFilter(); else this.filter.maxPrice = price; }
+    addSubcategoryFilter(type) { if (!type) this.clearSubcategoryFilter(); else this.filter.subCategory = type; }
+    clearCategoryFilter() { delete this.filter.cat; }
+    clearMinPriceFilter() { delete this.filter.minPrice; }
+    clearMaxPriceFilter() { delete this.filter.maxPrice; }
+    clearSubcategoryFilter() { delete this.filter.subCategory; }
 
-            return qs.length > 0 ? `?${qs}` : "";
+    async search(preloadedProducts) {
+        const target = document.getElementById("content");
+        const count = document.getElementById("catalog-count");
+        if (!target || !count) return;
+        const version = ++this.requestVersion;
+        count.textContent = "Loading products…";
+        try {
+            const query = new URLSearchParams(this.filter).toString();
+            const products = preloadedProducts ?? (await axios.get(config.baseUrl + "/products" + (query ? "?" + query : ""))).data;
+            const term = this.searchTerm.trim().toLowerCase();
+            const filtered = products.filter(p => !term || [p.name, p.description, p.subCategory].some(v => String(v ?? "").toLowerCase().includes(term)));
+            const data = {noResults: filtered.length === 0, products: filtered.map(p => ({
+                ...p, formattedPrice: Number(p.price).toFixed(2),
+                unavailable: Number(p.stock) <= 0,
+                stockLabel: Number(p.stock) <= 0 ? "Out of stock" : "In stock",
+                stockClass: Number(p.stock) <= 0 ? "md-out-of-stock" : ""
+            }))};
+            const response = await axios.get("templates/product.html");
+            // Ignore late responses when a newer filter or another page wins.
+            if (version !== this.requestVersion || target !== document.getElementById("content")) return;
+            target.innerHTML = Mustache.render(response.data, data);
+            count.textContent = filtered.length + (filtered.length === 1 ? " product" : " products");
+        } catch (error) {
+            if (version !== this.requestVersion || target !== document.getElementById("content")) return;
+            count.textContent = "Products could not be loaded.";
+            templateBuilder.append("error", {error: "Searching products failed."}, "errors");
         }
     }
 
-    addCategoryFilter(cat)
-    {
-        if(cat == 0) this.clearCategoryFilter();
-        else this.filter.cat = cat;
-    }
-    addMinPriceFilter(price)
-    {
-        if(price == 0 || price == "") this.clearMinPriceFilter();
-        else this.filter.minPrice = price;
-    }
-    addMaxPriceFilter(price)
-    {
-        if(price == 0 || price == "") this.clearMaxPriceFilter();
-        else this.filter.maxPrice = price;
-    }
-    addSubcategoryFilter(subCategory)
-    {
-        if(subCategory == "") this.clearSubcategoryFilter();
-        else this.filter.subCategory = subCategory;
-    }
-
-    clearCategoryFilter()
-    {
-        this.filter.cat = undefined;
-    }
-    clearMinPriceFilter()
-    {
-        this.filter.minPrice = undefined;
-    }
-    clearMaxPriceFilter()
-    {
-        this.filter.maxPrice = undefined;
-    }
-    clearSubcategoryFilter()
-    {
-        this.filter.subCategory = undefined;
-    }
-
-    search()
-    {
-        const url = `${config.baseUrl}/products${this.filter.queryString()}`;
-
-        axios.get(url)
-             .then(response => {
-                 let data = {};
-                 data.products = response.data;
-
-                 templateBuilder.build('product', data, 'content', this.enableButtons);
-
-             })
-            .catch(error => {
-
-                const data = {
-                    error: "Searching products failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
-            });
-    }
-
-    enableButtons()
-    {
-        const buttons = [...document.querySelectorAll(".add-button")];
-
-        if(userService.isLoggedIn())
-        {
-            buttons.forEach(button => {
-                button.classList.remove("invisible")
-            });
-        }
-        else
-        {
-            buttons.forEach(button => {
-                button.classList.add("invisible")
-            });
-        }
-    }
-
+    // Existing login code calls this method. Buttons now invite guests to sign in.
+    enableButtons() {}
 }
 
-
-
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    productService = new ProductService();
-
-});
+document.addEventListener("DOMContentLoaded", () => { productService = new ProductService(); });

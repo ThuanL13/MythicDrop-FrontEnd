@@ -1,23 +1,23 @@
 {{#products}}
-<div class="product">
-    <div>
-        <h4>{{name}}</h4>
-        <div class="photo">
-            <!-- Display the product image or a fallback if unavailable. -->
-            <img src="./images/products/{{imageUrl}}"
-                 alt="{{name}}"
-                 loading="lazy"
-                 onerror="this.onerror=null; this.src='./images/products/placeholder.svg';"
-                 onclick="showImageDetailForm(this.alt, this.src)">
-            <h4 class="price">${{price}}</h4>
-        </div>
-        <div>
-            <p>{{description}}</p>
-        </div>
-
+<article class="product">
+    <button class="md-product-image" type="button" onclick="showImageDetailForm(this.querySelector('img').alt, this.querySelector('img').src)" aria-label="Enlarge product image">
+        <img src="images/products/{{imageUrl}}" alt="{{name}}" loading="lazy"
+             onerror="this.onerror=null;this.src='images/products/placeholder.svg';">
+    </button>
+    <div class="md-product-body">
+        <p class="md-product-type">{{subCategory}}</p>
+        <h3>{{name}}</h3>
+        <p class="md-product-description">{{description}}</p>
+        <p class="md-stock {{stockClass}}">{{stockLabel}}</p>
     </div>
-    <div class="add-button">
-        <button class="btn btn-success" onclick="cartService.addToCart({{productId}})">Add to Cart</button>
+    <div class="md-card-bottom">
+        <strong class="price">${{formattedPrice}}</strong>
+        <div class="add-button">
+            <button type="button" class="md-add-bag" aria-label="Add {{name}} to bag" onclick="addProductFromCard({{productId}})" {{#unavailable}}disabled{{/unavailable}}>
+                <span class="md-bag-icon" aria-hidden="true"></span><span class="md-bag-label">Add to bag</span>
+            </button>
+        </div>
     </div>
-</div>
+</article>
 {{/products}}
+{{#noResults}}<p class="md-empty">No products match your filters. Try a different search or reset your filters.</p>{{/noResults}}
