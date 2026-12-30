@@ -121,12 +121,22 @@ class StoreRouter {
         }
 
         if (page === "home" || page === "products") {
-            return renderHome(params.get("category") || "", params.get("search") || "",
-                page === "products", {
+            const result = await renderHome(
+                params.get("category") || "",
+                params.get("search") || "",
+                page === "products",
+                {
                     min: params.get("min") || "",
                     max: params.get("max") || "",
                     type: params.get("type") || ""
-                });
+                }
+            );
+
+            if (this.isCurrent(version)) {
+                storefrontMotion.animatePage();
+            }
+
+            return result;
         }
 
         const token = userService.getCurrentUser().token;
@@ -142,6 +152,8 @@ class StoreRouter {
                 if (!this.isCurrent(version, token)) return;
                 document.getElementById("main").innerHTML =
                     Mustache.render(template.data, profile.data);
+                storefrontMotion.animatePage();
+
                 return;
             }
 
@@ -151,7 +163,11 @@ class StoreRouter {
                 // Verify the saved login before showing a cached receipt.
                 await axios.get(config.baseUrl + "/profile");
                 if (!this.isCurrent(version, token)) return;
-                checkoutService.showConfirmation({orderId:receipt.orderId}, receipt.total);
+                checkoutService.showConfirmation(
+                    {orderId: receipt.orderId},
+                    receipt.total);
+                storefrontMotion.animatePage();
+
                 return;
             }
 
@@ -179,8 +195,12 @@ class StoreRouter {
             if (page === "checkout" && cartService.cart.items.length === 0) {
                 return this.navigate("bag", {}, true);
             }
-            if (page === "checkout") checkoutService.renderCheckout(profile.data);
-            else cartService.renderCartPage();
+            if (page === "checkout") {
+                checkoutService.renderCheckout(profile.data);
+            } else {
+                cartService.renderCartPage();
+            }
+            storefrontMotion.animatePage();
         } catch (error) {
             if (!this.isCurrent(version, token)) return;
             if (error.response?.status === 401) {

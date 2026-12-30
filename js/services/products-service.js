@@ -25,6 +25,7 @@ class ProductService {
         if (!target || !count) return;
         const version = ++this.requestVersion;
         count.textContent = "Loading products…";
+        storefrontMotion.showSkeletons(target);
         try {
             const query = new URLSearchParams(this.filter).toString();
             const products = preloadedProducts ?? (await axios.get(config.baseUrl + "/products" + (query ? "?" + query : ""))).data;
@@ -40,9 +41,13 @@ class ProductService {
             // Ignore late responses when a newer filter or another page wins.
             if (version !== this.requestVersion || target !== document.getElementById("content")) return;
             target.innerHTML = Mustache.render(response.data, data);
+            storefrontMotion.finishLoading(target);
+
             count.textContent = filtered.length + (filtered.length === 1 ? " product" : " products");
         } catch (error) {
             if (version !== this.requestVersion || target !== document.getElementById("content")) return;
+            storefrontMotion.failLoading(target);
+
             count.textContent = "Products could not be loaded.";
             templateBuilder.append("error", {error: "Searching products failed."}, "errors");
         }

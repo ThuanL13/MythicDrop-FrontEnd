@@ -35,21 +35,28 @@ class ShoppingCartService {
         );
     }
 
-    updateCartDisplay()
-    {
+    updateCartDisplay() {
         const counter = document.getElementById("cart-items");
+        if (counter) {
+            const previousCount = Number(counter.textContent);
+            const nextCount = this.getItemCount();
 
-        if (counter)
-        {
-            counter.textContent = this.getItemCount();
+            counter.textContent = nextCount;
+
+            storefrontMotion.animateCounter(
+                counter,
+                previousCount,
+                nextCount
+            );
         }
     }
 
-    showError(message)
-    {
-        templateBuilder.append("error", {
-            error: message
-        }, "errors");
+    showError(message) {
+        storefrontMotion.notify(
+            "Shopping bag",
+            message,
+            "error"
+        );
     }
 
     // Process one shopping bag request at a time.
@@ -111,16 +118,47 @@ class ShoppingCartService {
             });
     }
 
-    addToCart(productId)
+
+    async addToCart(productId)
     {
+        if (this.busy || !userService.isLoggedIn())
+        {
+            return;
+        }
+
+        const token = userService.getCurrentUser().token;
+        const previousCount = this.getItemCount();
+
         const url =
             `${config.baseUrl}/cart/products/${productId}`;
 
-        return this.performRequest(
+        const result = await this.performRequest(
             () => axios.post(url, {}),
             "Unable to add this product. Check stock availability."
         );
+
+        // Only celebrate a confirmed increase in the shopping bag.
+        if (userService.getCurrentUser().token === token &&
+            this.getItemCount() > previousCount)
+        {
+            // Allow the existing shopping bag drawer to open first.
+            requestAnimationFrame(() => {
+
+                if (userService.getCurrentUser().token !== token)
+                {
+                    return;
+                }
+
+                storefrontMotion.notify(
+                    "Treasure added",
+                    "Your shopping bag has been updated."
+                );
+            });
+        }
+
+        return result;
     }
+
 
     loadCart()
     {

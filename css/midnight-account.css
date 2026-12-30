@@ -1,0 +1,65 @@
+/* Mythic Drop — Midnight account, bag and checkout. Load last. */
+:root { --md-night-surface:#202422; --md-night-text:#f0e5d8; --md-night-muted:#cfc3b4; --md-night-gold:#d9bc80; --md-night-line:#9d8252; }
+/* Scope palette to customer screens, not the landscape or catalog. */
+main#main > .content-form,
+main#main .md-bag-page,
+main#main .md-checkout-page,
+main#main .md-order-confirmation,
+dialog#md-bag-drawer {
+ --md-panel:var(--md-night-surface); --md-ink:var(--md-night-text); --md-muted:var(--md-night-muted); --md-line:var(--md-night-line); --md-divider:#65563e; --md-input:#303532; --md-hover:#3b403a; --md-paper:#292d29; --md-mist:#eee7dc;
+ color:var(--md-night-text); color-scheme:dark;
+}
+/* Hide the empty legacy profile sidebar only. */
+main#main:has(> .content-form #firstName) > .filter-box { display:none; }
+main#main > .content-form,
+main#main .md-bag-items, main#main .md-bag-summary, main#main .md-bag-empty,
+main#main .md-checkout-panel, main#main .md-order-confirmation {
+ background: linear-gradient(135deg,#202422f5,#202422e8),url('../images/midnight/lacquer-landscape.png') center/cover;
+ color:var(--md-night-text); border:1px solid var(--md-night-line); border-radius:16px;
+ box-shadow:inset 0 0 0 3px #202422,inset 0 0 0 4px #b89a604d,0 5px 18px #18161226;
+}
+main#main > .content-form h1,
+main#main .md-bag-heading h1,main#main .md-checkout-page h1 {
+ color:var(--md-night-gold); font-family:Georgia,serif;
+}
+main#main .md-bag-heading, main#main .md-checkout-page > h1 {
+ background: url('../images/midnight/plum-blossoms.png') right 12px center/150px auto no-repeat,linear-gradient(100deg,#202422,#292d29);
+ border:1px solid var(--md-night-line); border-radius:12px; padding:20px 24px;
+}
+main#main .md-bag-heading h1 { margin-top:0; }
+main#main > .content-form .form-control { background:#eee7dc; color:#252422; border-color:var(--md-night-line); color-scheme:light; }
+main#main > .content-form .form-floating > label { color:#50483f; }
+main#main > .content-form .form-floating > label::after { background:#eee7dc; }
+main#main > .content-form .form-control:focus { border-color:#d9bc80; box-shadow:0 0 0 3px #d9bc8040; }
+main#main > .content-form .btn-outline-danger { background:#971c30; color:#fff4e8; border-color:#b89a60; }
+main#main .md-bag-muted,main#main .md-bag-details p,main#main .md-bag-summary > p,main#main .md-checkout-note,main#main .md-checkout-details span { color:var(--md-night-muted); }
+main#main .md-bag-line-total,main#main .md-bag-total,main#main .md-checkout-price,main#main .md-order-number { color:var(--md-night-gold); }
+main#main .md-bag-link,main#main .md-checkout-eyebrow { color:#efb0b7; }
+main#main .md-quantity-button { color:var(--md-night-text); background:#303532; border-color:var(--md-night-line); }
+main#main .md-bag-primary { background:#971c30; color:#fff4e8; border-color:#b89a60; }
+main#main .md-bag-image,main#main .md-checkout-thumbnail { background:#eee7dc; }
+main#main .md-shipping-address { background:#303532; color:var(--md-night-text); border-color:var(--md-night-line); }
+main#main .md-checkout-step { color:#e5d6bf; background:#292d29; border-color:var(--md-night-line); }
+main#main .md-checkout-step.active,main#main .md-checkout-step.completed { color:var(--md-night-gold); }
+main#main .md-checkout-warning,main#main .md-checkout-status { color:#f4b9bf; }
+/* Drawer: preserve fixed positioning, scrolling, and native dialog behavior. */
+dialog#md-bag-drawer { background:#202422; border-left:2px solid var(--md-night-line); }
+#md-bag-drawer .md-drawer-header { background:url('../images/midnight/plum-blossoms.png') right 48px top 4px/105px auto no-repeat,linear-gradient(110deg,#202422,#303532); border-bottom-color:var(--md-night-line); color:var(--md-night-text); }
+#md-bag-drawer .md-drawer-header h2,#md-bag-drawer .md-drawer-price,#md-bag-drawer .md-drawer-subtotal strong { color:var(--md-night-gold); }
+#md-bag-drawer .md-drawer-muted { color:var(--md-night-muted); }
+#md-bag-drawer .md-drawer-footer { background:#292d29; color:var(--md-night-text); border-top-color:var(--md-night-line); }
+#md-bag-drawer .md-drawer-close,#md-bag-drawer .md-drawer-quantity-button { color:var(--md-night-text); background:#303532; border-color:var(--md-night-line); }
+#md-bag-drawer .md-drawer-eyebrow,#md-bag-drawer .md-drawer-remove,#md-bag-drawer .md-drawer-empty i { color:#efb0b7; }
+#md-bag-drawer .md-drawer-image { background:#eee7dc; }
+#md-bag-drawer .md-drawer-item { border-bottom-color:#65563e; }
+#md-bag-drawer .md-drawer-primary { background:#971c30; color:#fff4e8; border-color:#b89a60; }
+#md-bag-drawer .md-drawer-secondary { color:var(--md-night-gold); border-color:var(--md-night-line); }
+#md-bag-drawer .md-drawer-secondary:hover:not(:disabled) { background:#393a30; }
+/* Compact companion only; retain all animation and layout rules. */
+#md-spirit-companion:not([data-scene="catalog"]) { background:radial-gradient(ellipse at 15% 50%,#65563e55,transparent 65%),#202422; color:var(--md-night-text); border-color:var(--md-night-line); }
+#md-spirit-companion:not([data-scene="catalog"]) .md-spirit-title { color:var(--md-night-gold); }
+#md-spirit-companion:not([data-scene="catalog"]) .md-spirit-message { color:var(--md-night-muted); }
+#md-spirit-companion:not([data-scene="catalog"]) .md-spirit-control { color:var(--md-night-text); background:#303532; border-color:var(--md-night-line); }
+#md-spirit-companion:not([data-scene="catalog"]) .md-spirit-control:hover:not(:disabled) { background:#971c30; color:white; }
+#md-bag-drawer button:focus-visible,main#main .md-bag-page button:focus-visible,main#main .md-checkout-page button:focus-visible { outline-color:#d9bc80; }
+@media(max-width:480px){#md-bag-drawer .md-drawer-header {background-size:70px auto,auto;} main#main .md-bag-heading,main#main .md-checkout-page > h1 {background-size:85px auto,auto;}}

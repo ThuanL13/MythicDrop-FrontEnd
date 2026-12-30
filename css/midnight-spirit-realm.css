@@ -1,0 +1,459 @@
+/* ==============================================================
+   MYTHIC DROP — MIDNIGHT SPIRIT REALM
+   Step 111.12 | Header, catalog filter panel and footer only.
+   Load LAST. Existing Smoky Ink & Jade palette and scenery stay.
+   ============================================================== */
+
+/* Local tokens: never override the global storefront colors. */
+#header-user,
+main#main .filter-box:has(#category-select),
+footer.md-footer {
+    --msr-ink: #202422;
+    --msr-charcoal: #2c3531;
+    --msr-crimson: #971c30;
+    --msr-gold: #b89a60;
+    --msr-bright-gold: #edc787;
+    --msr-ivory: #f0dfd6;
+
+    /* Gold lattice corners, like an engraved lacquer frame. */
+    --msr-lattice-h: linear-gradient(to bottom,
+        var(--msr-bright-gold) 0 2px, transparent 2px 8px,
+        var(--msr-gold) 8px 10px, transparent 10px 16px,
+        var(--msr-bright-gold) 16px 18px, transparent 18px);
+    --msr-lattice-v: linear-gradient(to right,
+        var(--msr-bright-gold) 0 2px, transparent 2px 8px,
+        var(--msr-gold) 8px 10px, transparent 10px 16px,
+        var(--msr-bright-gold) 16px 18px, transparent 18px);
+
+    color: var(--msr-ivory);
+    border: 3px double var(--msr-bright-gold);
+    border-radius: 13px;
+    box-shadow: 0 0 0 1px #403424, 0 5px 14px #0006,
+                inset 0 0 12px #0008;
+    background-color: var(--msr-ink);
+    background-image: url("../images/midnight/lacquer-landscape.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Four gilded lattice corners. Decorative only, never block clicks. */
+#header-user::before,
+main#main .filter-box:has(#category-select)::before,
+footer.md-footer::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    pointer-events: none;
+    border: 1px solid #b89a6050;
+    border-radius: 8px;
+    background:
+        var(--msr-lattice-h) left top / 42px 18px no-repeat,
+        var(--msr-lattice-v) left top / 18px 42px no-repeat,
+        var(--msr-lattice-h) right top / 42px 18px no-repeat,
+        linear-gradient(to left, #edc787 0 2px, transparent 2px 8px,
+            #b89a60 8px 10px, transparent 10px 16px,
+            #edc787 16px 18px, transparent 18px) right top / 18px 42px no-repeat,
+        linear-gradient(to top, #edc787 0 2px, transparent 2px 8px,
+            #b89a60 8px 10px, transparent 10px 16px,
+            #edc787 16px 18px, transparent 18px) left bottom / 42px 18px no-repeat,
+        var(--msr-lattice-v) left bottom / 18px 42px no-repeat,
+        linear-gradient(to top, #edc787 0 2px, transparent 2px 8px,
+            #b89a60 8px 10px, transparent 10px 16px,
+            #edc787 16px 18px, transparent 18px) right bottom / 42px 18px no-repeat,
+        linear-gradient(to left, #edc787 0 2px, transparent 2px 8px,
+            #b89a60 8px 10px, transparent 10px 16px,
+            #edc787 16px 18px, transparent 18px) right bottom / 18px 42px no-repeat;
+}
+
+/* HEADER — original layout and controls, dressed in dark lacquer. */
+#header-user {
+    position: sticky;
+    top: 6px;
+    margin: 8px 12px 0;
+    backdrop-filter: none;
+    overflow: visible; /* Live search must be able to extend below the bar. */
+    background-image:
+        linear-gradient(90deg, #20242255, #202422e0 20%, #20242200 34%,
+                        #20242200 76%, #202422d0 88%, #20242277),
+        url("../images/midnight/lacquer-landscape.png");
+    background-position: center, center calc(100% - 49px);
+    background-size: 100% 100%, 100% 265px;
+}
+
+/* Small crimson seal at the center of the lower gold frame. */
+#header-user::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    transform: translateX(-50%) rotate(45deg);
+    background: var(--msr-crimson);
+    border: 2px solid var(--msr-bright-gold);
+    box-shadow: 0 0 0 1px #3b2922;
+    pointer-events: none;
+}
+#header-user .md-header-inner {
+    position: relative;
+    padding: 12px 4.5%;
+    gap: clamp(12px, 2vw, 28px);
+}
+
+/* Plum blossoms on the outer sides, behind the working controls. */
+#header-user .md-header-inner::before,
+#header-user .md-header-inner::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 78px;
+    bottom: -46px;
+    background: url("../images/midnight/plum-blossoms.png") center / contain no-repeat;
+    pointer-events: none;
+}
+#header-user .md-header-inner::before {
+    left: 6px;
+    transform: scaleX(-1) rotate(-20deg);
+}
+#header-user .md-header-inner::after {
+    right: 6px;
+    transform: rotate(-20deg);
+}
+#header-user .md-brand,
+#header-user .md-search,
+#header-user .md-account {
+    position: relative;
+}
+#header-user .md-brand img {
+    background: none;
+    padding: 0;
+    border-radius: 50%;
+    filter: drop-shadow(0 1px 4px #0008);
+}
+#header-user .md-brand strong {
+    color: var(--msr-bright-gold);
+    font-size: clamp(1.02rem, 1.65vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: .055em;
+}
+#header-user .md-brand small {
+    color: var(--msr-ivory);
+    text-transform: uppercase;
+    letter-spacing: .18em;
+}
+
+/* Search field and search button; do NOT recolor suggestion items. */
+#header-user .md-search {
+    background: linear-gradient(110deg, #202422, #2c3531);
+    border: 1px solid var(--msr-bright-gold);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px #0006;
+    z-index: 2;
+    padding: 4px 5px 4px 12px;
+}
+#header-user .md-search > input {
+    color: var(--msr-ivory);
+    caret-color: var(--msr-bright-gold);
+    color-scheme: dark;
+}
+#header-user .md-search > input::placeholder {
+    color: #e1d5cc;
+    opacity: 1;
+}
+#header-user .md-search-icon {
+    border-color: var(--msr-bright-gold);
+}
+#header-user .md-search-icon::after {
+    background: var(--msr-bright-gold);
+}
+#header-user .md-search > button[type="submit"] {
+    padding: 7px 13px;
+    border: 1px solid var(--msr-gold);
+    border-radius: 7px;
+    background: linear-gradient(#a52339, #791323);
+    color: #fff4e5;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+}
+#header-user .md-search > button[type="submit"]:hover {
+    background: #bb2840;
+    color: #fff;
+}
+#header-user .md-account > button {
+    color: var(--msr-ivory);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+}
+#header-user .md-account > button:hover {
+    color: var(--msr-bright-gold);
+}
+#header-user .md-header-bag {
+    color: var(--msr-bright-gold);
+    border-left: 1px solid #b89a6085;
+    padding-left: 12px;
+}
+#header-user #cart-items {
+    display: grid;
+    place-items: center;
+    min-width: 25px;
+    height: 25px;
+    padding: 0 5px;
+    border: 1px solid #d25968;
+    border-radius: 50%;
+    background: linear-gradient(#ac2339, #71121f);
+    color: #fff3e4;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Gilded nav dividers and crimson light for the current collection. */
+#header-user .md-collection-nav {
+    position: relative;
+    border-top: 1px solid var(--msr-gold);
+    padding: 8px 4.5% 10px;
+    gap: 0;
+}
+#header-user .md-collection-nav button {
+    position: relative;
+    color: var(--msr-ivory);
+    font: 600 clamp(.83rem, 1.03vw, 1rem)/1.4 Georgia, "Times New Roman", serif;
+    padding: 6px clamp(9px, 1.4vw, 21px);
+    flex: 0 0 auto;
+}
+#header-user .md-collection-nav button + button::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 30%;
+    height: 40%;
+    width: 1px;
+    background: var(--msr-gold);
+    pointer-events: none;
+}
+#header-user .md-collection-nav button:hover,
+body:has(#catalog-heading[data-realm="all"]) #header-user .md-collection-nav button:nth-child(1),
+body:has(#catalog-heading[data-realm="console"]) #header-user .md-collection-nav button:nth-child(2),
+body:has(#catalog-heading[data-realm="pc"]) #header-user .md-collection-nav button:nth-child(3),
+body:has(#catalog-heading[data-realm="accessories"]) #header-user .md-collection-nav button:nth-child(4),
+body:has(#catalog-heading[data-realm="gunpla"]) #header-user .md-collection-nav button:nth-child(5),
+body:has(#catalog-heading[data-realm="handheld"]) #header-user .md-collection-nav button:nth-child(6),
+body:has(#catalog-heading[data-realm="pokemon"]) #header-user .md-collection-nav button:nth-child(7),
+body:has(#catalog-heading[data-realm="yugioh"]) #header-user .md-collection-nav button:nth-child(8),
+body:has(#catalog-heading[data-realm="magic"]) #header-user .md-collection-nav button:nth-child(9) {
+    color: var(--msr-bright-gold);
+    box-shadow: 0 2px 0 #e14a5c, 0 7px 9px -7px #ed354f;
+}
+
+/* FILTER — match the preview without changing the sidebar or companion. */
+main#main .filter-box:has(#category-select) {
+    position: relative;
+    padding: 34px 17px 34px;
+    background-position: center, 18% calc(100% + 30px);
+    background-size: auto 100%;
+    background-image:
+        linear-gradient(#161b1960, #161b1970),
+        url("../images/midnight/lacquer-landscape.png");
+}
+main#main .filter-box:has(#category-select)::before {
+    background-size: 30px 18px, 18px 29px, 30px 18px, 18px 29px,
+                     30px 18px, 18px 29px, 30px 18px, 18px 29px;
+}
+main#main .filter-box:has(#category-select)::after {
+    content: "";
+    position: absolute;
+    width: 67px;
+    height: 36px;
+    right: -1px;
+    top: 1px;
+    background: url("../images/midnight/plum-blossoms.png") center / contain no-repeat;
+    transform: rotate(77deg);
+    pointer-events: none;
+}
+main#main .filter-box:has(#category-select) .md-section-heading {
+    position: relative;
+    border-bottom: 1px solid var(--msr-gold);
+    padding-bottom: 13px;
+    margin-bottom: 15px;
+    gap: 6px;
+}
+main#main .filter-box:has(#category-select) .md-section-heading::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateX(-50%) rotate(45deg);
+    border: 1px solid var(--msr-bright-gold);
+    background: var(--msr-crimson);
+    pointer-events: none;
+}
+main#main .filter-box:has(#category-select) h3 {
+    margin: 0;
+    color: var(--msr-ivory);
+    font: 600 1.55rem/1.15 Georgia, "Times New Roman", serif;
+}
+main#main .filter-box:has(#category-select) .md-section-heading button {
+    position: relative;
+    border: 1px solid var(--msr-bright-gold);
+    border-radius: 7px;
+    padding: 5px 10px;
+    background: linear-gradient(#a52339, #731422);
+    color: #fff3e3;
+    font: 600 .84rem/1.4 Georgia, "Times New Roman", serif;
+}
+main#main .filter-box:has(#category-select) .md-section-heading button:hover {
+    background: #b82b41;
+}
+main#main .filter-box:has(#category-select) label {
+    color: var(--msr-ivory);
+    font-family: Georgia, "Times New Roman", serif;
+}
+main#main .filter-box:has(#category-select) > label {
+    font-size: .95rem;
+}
+main#main .filter-box:has(#category-select) .md-price-range label {
+    color: #decbb8;
+    font-size: .82rem;
+}
+main#main .filter-box:has(#category-select) .form-control,
+main#main .filter-box:has(#category-select) .form-select {
+    color-scheme: dark;
+    color: var(--msr-ivory);
+    background-color: #202824;
+    border: 1px solid var(--msr-bright-gold);
+    border-radius: 7px;
+    box-shadow: inset 0 1px 4px #0005;
+}
+main#main .filter-box:has(#category-select) .form-select {
+    /* Keep a single native select arrow, readable with dark color-scheme. */
+    appearance: auto;
+    background-image: none;
+    padding-right: 7px;
+}
+main#main .filter-box:has(#category-select) .form-control::placeholder {
+    color: #d9cdbd;
+    opacity: 1;
+}
+main#main .filter-box:has(#category-select) .md-price-hint {
+    margin: 5px 0 2px;
+    color: #e3d4be;
+    font: italic .78rem/1.5 Georgia, "Times New Roman", serif;
+}
+main#main .filter-box:has(#category-select) #price-error {
+    color: #ffc0bd;
+}
+
+/* FOOTER — same engraved frame, using the ORIGINAL fox emblem. */
+footer.md-footer {
+    position: relative;
+    margin: 0 12px 12px;
+    padding: 22px 7%;
+    background-image:
+        linear-gradient(90deg, #20242255, #202422f0 22%, #20242200 36%,
+                        #20242200 80%, #202422c0 88%, #20242255),
+        url("../images/midnight/lacquer-landscape.png");
+    background-position: center, center bottom;
+    background-size: 100% 100%, 100% 220px;
+    gap: 12px;
+}
+footer.md-footer > div {
+    position: relative;
+    padding-left: 62px;
+    min-height: 47px;
+}
+footer.md-footer > div::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 49px;
+    height: 49px;
+    background: url("../images/favicon.png") center / contain no-repeat;
+}
+footer.md-footer strong {
+    color: var(--msr-bright-gold);
+    font: 700 1.3rem/1.2 Georgia, "Times New Roman", serif;
+    letter-spacing: .07em;
+}
+footer.md-footer p {
+    color: var(--msr-ivory);
+    font-size: .67rem;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+footer.md-footer > button {
+    position: relative;
+    color: var(--msr-ivory);
+    font: 600 .95rem/1.4 Georgia, "Times New Roman", serif;
+}
+footer.md-footer > button:hover {
+    color: var(--msr-bright-gold);
+    text-shadow: 0 0 12px #dc3a50;
+}
+footer.md-footer::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 78px;
+    right: 2px;
+    bottom: 1px;
+    background: url("../images/midnight/plum-blossoms.png") center / contain no-repeat;
+    pointer-events: none;
+}
+footer.md-footer > button {
+    margin-right: 48px;
+}
+
+/* Accessible gold focus ring, excluding the existing suggestion layout. */
+#header-user .md-brand:focus-visible,
+#header-user .md-search > input:focus-visible,
+#header-user .md-search > button:focus-visible,
+#header-user .md-account > button:focus-visible,
+#header-user .md-collection-nav button:focus-visible,
+main#main .filter-box:has(#category-select) :is(button,input,select):focus-visible,
+footer.md-footer button:focus-visible {
+    outline: 2px solid var(--msr-bright-gold);
+    outline-offset: 3px;
+}
+
+@media (min-width: 1101px) {
+    #header-user .md-header-inner {
+        grid-template-columns: minmax(220px,1fr) minmax(200px,490px) minmax(160px,1fr);
+    }
+    #header-user .md-brand img { width: 62px; height: 62px; }
+    #header-user .md-account > button { font-size: .92rem; }
+}
+
+/* Keep existing mobile navigation and search usable. */
+@media (max-width: 1100px) {
+    #header-user .md-collection-nav { justify-content: flex-start; }
+    #header-user .md-header-inner::before,
+    #header-user .md-header-inner::after { width: 42px; opacity: .6; }
+}
+@media (max-width: 760px) {
+    #header-user { margin: 5px 5px 0; top: 0; border-radius: 10px; background-size: cover; background-position: center; }
+    #header-user::before, footer.md-footer::before { opacity: .7; background-size: 20px 18px, 18px 20px, 20px 18px, 18px 20px, 20px 18px, 18px 20px, 20px 18px, 18px 20px; }
+    #header-user .md-header-inner { padding: 10px 12px; gap: 8px; }
+    #header-user .md-header-inner::before,
+    #header-user .md-header-inner::after { display: none; }
+    #header-user .md-brand strong { font-size: .95rem; }
+    #header-user .md-account > button { font-size: .76rem; }
+    #header-user .md-header-bag { padding-left: 5px; gap: 4px; }
+    #header-user .md-collection-nav { padding: 7px 23px 9px; }
+    footer.md-footer { margin: 0 5px 8px; padding: 18px 16px; }
+    footer.md-footer > div { padding-left: 43px; }
+    footer.md-footer > div::before { width: 34px; height: 34px; }
+    footer.md-footer strong { font-size: 1rem; }
+    footer.md-footer p { font-size: .54rem; letter-spacing: .1em; }
+    footer.md-footer > button { margin-right: 0; flex: 0 0 auto; font-size: .78rem; }
+    footer.md-footer::after { display: none; }
+}
+@media (max-width: 380px) {
+    #header-user .md-brand strong { font-size: .82rem; }
+    #header-user .md-account > button { font-size: .69rem; }
+    footer.md-footer { flex-wrap: wrap; }
+}
+
+/* No new motion: honor the user's reduced-motion preference naturally. */

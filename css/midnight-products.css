@@ -1,0 +1,76 @@
+/* Mythic Drop — Midnight Spirit Realm catalog finishing layer.
+   Load after midnight-harmony.css. No layout or animation changes. */
+
+/* Preserve the existing collection artwork and individual realm tints. */
+main#main > #catalog-heading {
+    background-color: #202422;
+    background-image:
+        linear-gradient(90deg, #202422 0%, rgba(32,36,34,.91) 38%, rgba(32,36,34,.52) 100%),
+        linear-gradient(var(--realm-mist), var(--realm-mist)),
+        url('../images/ink-spirit-hero.webp');
+    background-size: cover;
+    background-position: center, center, center 45%;
+    border: 1px solid #b89a60;
+    box-shadow: inset 0 0 0 3px #202422, inset 0 0 0 4px #b89a6055, 0 4px 12px #20242222;
+}
+main#main > #catalog-heading h2 { color: #f0dfd6; }
+main#main > #catalog-heading #catalog-count {
+    background: #2c3531;
+    border-color: #b89a60;
+    color: #e8ce97;
+}
+
+/* Dark lacquer cards, with local variables for readable inherited colors. */
+main#main .product {
+    --md-ink: #f0dfd6;
+    --md-muted: #d2c8bc;
+    --md-line: #b89a60;
+    --md-divider: #b89a6055;
+    --md-panel: #202422;
+    background: linear-gradient(145deg, #2c3531, #202422 65%);
+    color: #f0dfd6;
+    border: 1px solid #b89a60;
+    box-shadow: inset 0 0 0 3px #202422, inset 0 0 0 4px #b89a6033;
+}
+main#main .product:hover { border-color: #e8ce97; box-shadow: inset 0 0 0 3px #202422, inset 0 0 0 4px #b89a6066, 0 5px 15px #20242233; }
+main#main .product .md-product-image { background: #e9e2d7; border: 1px solid #b89a6080; }
+main#main .product .md-product-image img { mix-blend-mode: normal; }
+main#main .product h3 { color: #f0dfd6; }
+main#main .product .md-product-type { color: #e8ce97; }
+main#main .product .md-product-description { color: #d2c8bc; }
+main#main .product .md-stock { color: #b8d7b8; }
+main#main .product .md-out-of-stock { color: #f0b0b7; }
+main#main .product .md-card-bottom { border-top-color: #b89a6055; }
+main#main .product .price { color: #e8ce97; }
+main#main .product .md-add-bag { background: #971c30; color: #fff4e8; border-color: #b89a60; }
+main#main .product .md-add-bag:hover:not(:disabled),
+main#main .product .md-add-bag:focus-visible:not(:disabled) { background: #741325; color: #fff4e8; border-color: #e8ce97; }
+main#main .product button:focus-visible { outline: 2px solid #e8ce97; outline-offset: 2px; }
+
+/* Reuse the existing crimson plum artwork as decorative background layers.
+   Backgrounds never intercept clicks or cover the merchandise or text. */
+main#main > #catalog-heading {
+    background-image:
+        linear-gradient(90deg, #202422 0%, #202422e8 38%, #20242255 100%),
+        url('../images/midnight/plum-blossoms.png'),
+        linear-gradient(var(--realm-mist), var(--realm-mist)),
+        url('../images/ink-spirit-hero.webp');
+    background-size: cover, clamp(120px, 20vw, 280px) auto, cover, cover;
+    background-position: center, right 12px bottom 8px, center, center 45%;
+    background-repeat: no-repeat;
+}
+main#main .product {
+    background-image:
+        linear-gradient(145deg, #2c3531ee, #20242299 65%),
+        url('../images/midnight/plum-blossoms.png'),
+        linear-gradient(145deg, #2c3531, #202422 65%);
+    background-size: cover, 112px auto, cover;
+    background-position: center, right 7px bottom 62px, center;
+    background-repeat: no-repeat;
+}
+@media (max-width: 760px) {
+    main#main > #catalog-heading {
+        background-size: cover, 125px auto, cover, cover;
+    }
+    main#main .product { background-size: cover, 80px auto, cover; }
+}

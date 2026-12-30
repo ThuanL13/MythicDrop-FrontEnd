@@ -1,0 +1,79 @@
+/* Mythic Drop — Midnight Harmony. Load after midnight-spirit-realm.css.
+   Color-only finishing layer. Reuses all existing artwork and animations. */
+:root {
+    --md-paper: #c8c1b8;
+    --md-panel: #e5ded3;
+    --md-ink: #292725;
+    --md-muted: #62584f;
+    --md-line: #b9a78d;
+    --md-mist: #d5cec3;
+    --md-input: #f0eae0;
+    --md-hover: #d8cdbd;
+    --md-divider: #c8baa7;
+}
+/* Tint the original landscape, not the page contents or falling petals.
+   The second selector also covers existing collection-specific body tints. */
+body,
+body:has(#catalog-heading[data-realm]) {
+    background-color: var(--md-paper);
+    background-image: linear-gradient(#c5b5a580, #c5b5a580),
+        url("../images/backgrounds/smoky-jade-landscape.webp");
+    background-blend-mode: color, normal;
+}
+/* Light, warm product surfaces balance the dark navigation. */
+main#main .product,
+main#main .md-collection {
+    background: var(--md-panel);
+    color: var(--md-ink);
+    border-color: #b89a60;
+}
+main#main .product:hover,
+main#main .md-collection:hover { border-color: #971c30; }
+main#main .md-product-image,
+main#main .md-collection img,
+#md-quick-view .md-qv-image-button,
+#md-bag-drawer .md-drawer-image,
+main#main .md-bag-image,
+main#main .md-checkout-thumbnail {
+    background-color: #eee8de;
+}
+main#main .product .price { color: #741325; }
+main#main .md-card-bottom { border-top-color: var(--md-divider); }
+/* Keep stock status green for meaning, not as a decorative theme color. */
+/* Warm the existing hero and collection artwork without replacing it. */
+main#main > .md-hero {
+    background-color: var(--md-mist);
+    background-image: linear-gradient(90deg, #e5ded3ed, #d5cec366 45%, #c5b5a51a),
+        url("../images/ink-spirit-hero.webp");
+}
+main#main > #catalog-heading { --realm-color: #c8bfb2; --realm-mist: #c8bfb2ad; }
+main#main > #catalog-heading[data-realm="handheld"] { --realm-color: #c2b9aa; --realm-mist: #c2b9aaad; }
+main#main > #catalog-heading[data-realm="magic"] { --realm-color: #b5aa98; --realm-mist: #b5aa98ad; }
+/* Companion uses the existing lacquer art. No changes to fox frames,
+   controls, positioning, movement, sound, or visibility settings. */
+#md-spirit-companion:not([data-scene="drawer"]) {
+    background: linear-gradient(#20242244, #20242266),
+        url("../images/midnight/lacquer-landscape.png") center / cover no-repeat;
+    color: #f0dfd6;
+    border: 3px double #edc787;
+    box-shadow: inset 0 0 0 3px #b89a6026, 0 4px 12px #29272533;
+}
+#md-spirit-companion:not([data-scene="drawer"]) .md-spirit-stage {
+    background: radial-gradient(ellipse at 50% 62%, #d8c4a8a6, #a88a7155 50%, transparent 76%);
+}
+#md-spirit-companion:not([data-scene="drawer"]) .md-spirit-title { color: #edc787; }
+#md-spirit-companion:not([data-scene="drawer"]) .md-spirit-message { color: #f0dfd6; }
+#md-spirit-companion:not([data-scene="drawer"]) .md-spirit-control {
+    background: #2c2926;
+    color: #f0dfd6;
+    border-color: #b89a60;
+}
+#md-spirit-companion:not([data-scene="drawer"]) .md-spirit-control:hover:not(:disabled) {
+    background: #971c30; color: #fff; border-color: #edc787;
+}
+#md-spirit-companion:not([data-scene="drawer"]) button:focus-visible { outline-color: #edc787; }
+@media (max-width: 760px) {
+    main#main > .md-hero::before {
+        background: linear-gradient(90deg, #e5ded3ed, #e5ded3a6 38%, transparent 85%);
+    }
+}

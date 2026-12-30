@@ -1,0 +1,152 @@
+/* ==========================================================
+   MYTHIC DROP — IMMERSIVE STOREFRONT BACKGROUND
+   Smoky Ink & Jade
+   ========================================================== */
+
+/* Fixed ink-wash landscape behind the storefront. */
+body {
+    background-color: var(--md-paper);
+
+    background-image:
+            linear-gradient(
+                    rgba(191, 195, 186, .15),
+                    rgba(191, 195, 186, .15)
+            ),
+            url("../images/backgrounds/smoky-jade-landscape.webp");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Allow the scenery to show between product cards. */
+main#main,
+main#main > .content,
+main#main > .md-spirit-sidebar {
+    background: transparent;
+}
+
+/* Keep shopping panels readable against the landscape. */
+main#main .product,
+main#main .md-collection,
+main#main .filter-box,
+main#main .md-skeleton-card,
+#md-spirit-companion {
+    background-color: var(--md-panel);
+}
+
+/* Collection-specific atmospheric tint. */
+body:has(#catalog-heading[data-realm="console"]) {
+    --md-realm-tint: rgba(151, 28, 48, .07);
+}
+
+body:has(#catalog-heading[data-realm="pc"]) {
+    --md-realm-tint: rgba(65, 82, 112, .09);
+}
+
+body:has(#catalog-heading[data-realm="accessories"]) {
+    --md-realm-tint: rgba(120, 125, 125, .08);
+}
+
+body:has(#catalog-heading[data-realm="handheld"]) {
+    --md-realm-tint: rgba(58, 111, 82, .09);
+}
+
+body:has(#catalog-heading[data-realm="gunpla"]) {
+    --md-realm-tint: rgba(74, 91, 116, .09);
+}
+
+body:has(#catalog-heading[data-realm="pokemon"]) {
+    --md-realm-tint: rgba(184, 154, 96, .12);
+}
+
+body:has(#catalog-heading[data-realm="yugioh"]) {
+    --md-realm-tint: rgba(112, 79, 132, .10);
+}
+
+body:has(#catalog-heading[data-realm="magic"]) {
+    --md-realm-tint: rgba(45, 94, 59, .10);
+}
+
+body:has(#catalog-heading) {
+    background-image:
+            linear-gradient(
+                    var(--md-realm-tint, rgba(191, 195, 186, .15)),
+                    var(--md-realm-tint, rgba(191, 195, 186, .15))
+            ),
+            url("../images/backgrounds/smoky-jade-landscape.webp");
+}
+
+/* Decorative petals confined to the viewport margins. */
+#md-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.md-atmosphere-petal {
+    position: absolute;
+    top: -25px;
+    left: var(--petal-left);
+    width: var(--petal-size);
+    height: calc(var(--petal-size) * .55);
+    border-radius: 90% 0 90% 0;
+    background: linear-gradient(
+            135deg,
+            #bd5261,
+            #971c30
+    );
+    opacity: .45;
+
+    animation: md-petal-drift
+    var(--petal-duration)
+    linear
+    infinite;
+
+    animation-delay: var(--petal-delay);
+}
+
+@keyframes md-petal-drift {
+    0% {
+        transform: translate(0, -30px) rotate(0deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: .45;
+    }
+
+    50% {
+        transform: translate(14px, 50vh) rotate(180deg);
+    }
+
+    88% {
+        opacity: .45;
+    }
+
+    100% {
+        transform: translate(-10px, 105vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Simplify the scenery on smaller screens. */
+@media (max-width: 760px) {
+    body {
+        background-position: left center;
+    }
+
+    #md-atmosphere {
+        display: none;
+    }
+}
+
+/* Respect reduced-motion accessibility preferences. */
+@media (prefers-reduced-motion: reduce) {
+    #md-atmosphere {
+        display: none;
+    }
+}
