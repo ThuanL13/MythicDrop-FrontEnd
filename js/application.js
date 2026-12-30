@@ -30,10 +30,15 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
-    templateBuilder.build('home',{},'main')
+    // Render the storefront before loading its content.
+    templateBuilder.build("home", {}, "main", () => {
 
-    productService.search();
-    categoryService.getAllCategories(loadCategories);
+        // Retrieve and display available products.
+        productService.search();
+
+        // Populate the category dropdown after it exists.
+        categoryService.getAllCategories(loadCategories);
+    });
 }
 
 function editProfile()
