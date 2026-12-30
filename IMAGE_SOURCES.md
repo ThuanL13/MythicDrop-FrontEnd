@@ -1,0 +1,224 @@
+# Mythic Drop · Product image credits
+
+[Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles)
+
+**70 images** in `images/products/` · 67 source links · 3 missing credits
+
+## Gunpla model kits
+
+### Entry Grade
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| EG RX-78-2 Gundam 1/144 | `gunpla-eg-rx-78-2.jpg` | Unrecorded |
+| EG Strike Gundam 1/144 | `gunpla-eg-strike.jpg` | Unrecorded |
+| EG Nu Gundam 1/144 | `gunpla-eg-nu.jpg` | Unrecorded |
+
+### High Grade
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| HG RX-78-2 Gundam Revive 1/144 | `gunpla-hg-rx-78-2-revive.jpg` | [View image][04] |
+| HG Gundam Aerial 1/144 | `gunpla-hg-aerial.jpg` | [View image][05] |
+| HG Gundam Aerial Rebuild 1/144 | `gunpla-hg-aerial-rebuild.jpg` | [View image][06] |
+| HG Gundam Calibarn 1/144 | `gunpla-hg-calibarn.jpg` | [View image][07] |
+| HG Gundam Barbatos 1/144 | `gunpla-hg-barbatos.jpg` | [View image][08] |
+| HG Gundam Barbatos Lupus Rex 1/144 | `gunpla-hg-barbatos-lupus-rex.jpg` | [View image][09] |
+| HG Gundam Lfrith 1/144 | `gunpla-hg-lfrith.jpg` | [View image][10] |
+| HG Unicorn Gundam Destroy Mode 1/144 | `gunpla-hg-unicorn-destroy.jpg` | [View image][11] |
+| HG Sinanju 1/144 | `gunpla-hg-sinanju.jpg` | [View image][12] |
+
+### Real Grade
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| RG RX-78-2 Gundam 2.0 1/144 | `gunpla-rg-rx-78-2-20.jpg` | [View image][13] |
+| RG Nu Gundam 1/144 | `gunpla-rg-nu.jpg` | [View image][14] |
+| RG Hi-Nu Gundam 1/144 | `gunpla-rg-hi-nu.jpg` | [View image][15] |
+| RG Sazabi 1/144 | `gunpla-rg-sazabi.jpg` | [View image][16] |
+| RG Unicorn Gundam 1/144 | `gunpla-rg-unicorn.jpg` | [View image][17] |
+| RG Wing Gundam Zero EW 1/144 | `gunpla-rg-wing-zero-ew.jpg` | [View image][18] |
+
+### Master Grade
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| MG RX-78-2 Gundam 3.0 1/100 | `gunpla-mg-rx-78-2-30.jpg` | [View image][19] |
+| MG Gundam Barbatos 1/100 | `gunpla-mg-barbatos.jpg` | [View image][20] |
+| MG Freedom Gundam 2.0 1/100 | `gunpla-mg-freedom-20.jpg` | [View image][21] |
+| MG Wing Gundam Zero EW Ver.Ka 1/100 | `gunpla-mg-wing-zero-ver-ka.jpg` | [View image][22] |
+| MG Nu Gundam Ver.Ka 1/100 | `gunpla-mg-nu-ver-ka.jpg` | [View image][23] |
+| MG Sazabi Ver.Ka 1/100 | `gunpla-mg-sazabi-ver-ka.jpg` | [View image][24] |
+
+### Perfect Grade
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| PG Unleashed RX-78-2 Gundam 1/60 | `gunpla-pg-unleashed-rx-78-2.jpg` | [View image][25] |
+| PG Unicorn Gundam 1/60 | `gunpla-pg-unicorn.jpg` | [View image][26] |
+| PG Strike Gundam 1/60 | `gunpla-pg-strike.jpg` | [View image][27] |
+
+### Super Deformed
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| SD RX-78-2 Gundam EX Standard | `gunpla-sd-rx-78-2.jpg` | [View image][28] |
+| SD Gundam Aerial EX Standard | `gunpla-sd-aerial.jpg` | [View image][29] |
+| SD Gundam Barbatos EX Standard | `gunpla-sd-barbatos.jpg` | [View image][30] |
+
+## Pokémon video games
+
+### Game Boy & Game Boy Color
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Pokémon Red Version | `pokemon-red.jpg` | [View image][31] |
+| Pokémon Blue Version | `pokemon-blue.jpg` | [View image][32] |
+| Pokémon Yellow Version | `pokemon-yellow.jpg` | [View image][33] |
+| Pokémon Crystal Version | `pokemon-crystal.jpg` | [View image][34] |
+
+### Game Boy Advance
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Pokémon Ruby Version | `pokemon-ruby.jpg` | [View image][35] |
+| Pokémon Sapphire Version | `pokemon-sapphire.jpg` | [View image][36] |
+| Pokémon Emerald Version | `pokemon-emerald.jpg` | [View image][37] |
+| Pokémon FireRed Version | `pokemon-firered.jpg` | [View image][38] |
+
+### Nintendo DS
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Pokémon Platinum Version | `pokemon-platinum.jpg` | [View image][39] |
+| Pokémon HeartGold Version | `pokemon-heartgold.jpg` | [View image][40] |
+| Pokémon SoulSilver Version | `pokemon-soulsilver.jpg` | [View image][41] |
+| Pokémon Black Version | `pokemon-black.jpg` | [View image][42] |
+| Pokémon White Version | `pokemon-white.jpg` | [View image][43] |
+| Pokémon Black 2 Version | `pokemon-black-2.jpg` | [View image][44] |
+
+### Nintendo 3DS
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Pokémon X | `pokemon-x.jpg` | [View image][45] |
+| Pokémon Y | `pokemon-y.jpg` | [View image][46] |
+| Pokémon Omega Ruby | `pokemon-omega-ruby.jpg` | [View image][47] |
+| Pokémon Alpha Sapphire | `pokemon-alpha-sapphire.jpg` | [View image][48] |
+| Pokémon Ultra Sun | `pokemon-ultra-sun.jpg` | [View image][49] |
+
+### Nintendo Switch
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Pokémon Sword | `pokemon-sword.jpg` | [View image][50] |
+| Pokémon Shield | `pokemon-shield.jpg` | [View image][51] |
+| Pokémon Scarlet | `pokemon-scarlet.jpg` | [View image][52] |
+| Pokémon Violet | `pokemon-violet.jpg` | [View image][53] |
+| Pokémon Legends: Arceus | `pokemon-legends-arceus.jpg` | [View image][54] |
+| Pokémon Legends: Z-A | `pokemon-legends-za.jpg` | [View image][55] |
+
+## Handheld consoles
+
+### Nintendo
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Nintendo Game Boy | `nintendo-game-boy.jpg` | [View image][56] |
+| Nintendo Game Boy Color | `nintendo-game-boy-color.jpg` | [View image][57] |
+| Nintendo Game Boy Advance | `nintendo-game-boy-advance.jpg` | [View image][58] |
+| Nintendo Game Boy Advance SP | `nintendo-game-boy-advance-sp.jpg` | [View image][59] |
+| Nintendo DS Lite | `nintendo-ds-lite.jpg` | [View image][60] |
+| Nintendo DSi | `nintendo-dsi.jpg` | [View image][61] |
+| Nintendo 3DS | `nintendo-3ds.jpg` | [View image][62] |
+| New Nintendo 3DS XL | `new-nintendo-3ds-xl.jpg` | [View image][63] |
+| Nintendo Switch Lite | `nintendo-switch-lite.jpg` | [View image][64] |
+| Nintendo Switch OLED | `nintendo-switch-oled.jpg` | [View image][65] |
+
+### Sony
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Sony PSP 3000 | `sony-psp-3000.jpg` | [View image][66] |
+| Sony PlayStation Vita | `sony-playstation-vita.jpg` | [View image][67] |
+
+### Valve
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| Valve Steam Deck LCD 256GB | `valve-steam-deck-lcd.jpg` | [View image][68] |
+| Valve Steam Deck OLED 512GB | `valve-steam-deck-oled.jpg` | [View image][69] |
+
+### ASUS
+
+| Product | Filename | Source |
+| --- | --- | --- |
+| ASUS ROG Ally Z1 Extreme | `asus-rog-ally-z1-extreme.jpg` | [View image][70] |
+
+[04]: <https://www.pro-bems.com/IMAGES/images_1/FIGGUN83208/g/FIGGUN83208_1.jpg>
+[05]: <https://down-my.img.susercontent.com/file/sg-11134201-7rbn0-m5cqp2x7o0a3eb>
+[06]: <https://irion.cl/cdn/shop/files/BAN_4573102650962_01.png?v=1781036179>
+[07]: <https://irion.cl/cdn/shop/files/BAN_4573102653222_01.jpg?v=1781037083>
+[08]: <https://dojiw2m9tvv09.cloudfront.net/68889/product/F_gundam-barbatos4383.png?261=&time=1719906125>
+[09]: <https://www.pro-bems.com/IMAGES/images_1/FIG83380P/g/FIG83380P_1.png>
+[10]: <https://www.pro-bems.com/IMAGES/images_1/FIGMK62944/g/FIGMK62944_1.png>
+[11]: <https://www.radartoys.com/cdn/shop/products/model-kits-bandai-gundam-hg-rx-0-unicorn-destroy-mode-model-kit-1.jpg?v=1568731754>
+[12]: <https://gunnzo.com/cdn/shop/products/GundamHGUC116_Sinanju_2_1024x.jpg?v=1762901992>
+[13]: <https://131444256.cdn6.editmysite.com/uploads/1/3/1/4/131444256/WGMZYX6QS2ZVHNQ72JHLXIIP.jpeg>
+[14]: <https://gaudenhobby.com/watermark/product/600x600x2/upload/product/rx-93-nu-gundam-2463.jpg>
+[15]: <https://shokuningunpla.com/cdn/shop/files/196_4475_s_o3b7s58tcpaz9uz41vhh15aalqr4copy.png?v=1755127751>
+[16]: <https://shokuningunpla.com/cdn/shop/files/RGSazabicopy.png?v=1754510128&width=1946>
+[17]: <https://shokuningunpla.com/cdn/shop/files/RGUnicorncopy.png?v=1754509383&width=1946>
+[18]: <https://hobbygundamusa.com/cdn/shop/files/RG-Gundam-Wing-Wing-Gundam-Zero-EW-Box.png?v=1726426676>
+[19]: <https://www.radartoys.com/cdn/shop/products/8148xxJ54wL._AC_SL1500.jpg?v=1676575099>
+[20]: <https://www.pro-bems.com/IMAGES/images_1/FIGGUN68506/g/FIGGUN68506_1.png>
+[21]: <https://www.blasterchile.cl/cdn/shop/products/Sintitulo-13.jpg?v=1654726223>
+[22]: <https://anigen.fi/cdn/shop/files/Mg-Gundam-Wing-Zero-Ew-Ver-Ka_gunpla_rakennussarja_animekauppa_anigen1.jpg?v=1774709833>
+[23]: <https://www.hearnshobbies.com/cdn/shop/products/4573102554543-00-1500x1500.jpg?v=1735045070>
+[24]: <https://d3nt9em9l1urz8.cloudfront.net/media/catalog/product/cache/3/image/1100x/040ec09b1e35df139433887a97daa66f/b/i/bi2204932-1s-b1.jpg>
+[25]: <https://d817fw12ute41.cloudfront.net/media/catalog/product/cache/6/image/1100x/040ec09b1e35df139433887a97daa66f/b/i/bi2530615-b1.jpg>
+[26]: <https://shokuningunpla.com/cdn/shop/files/PGUnicorncopy.png?v=1754510390&width=1946>
+[27]: <https://www.pro-bems.com/IMAGES/images_1/FIG83331P/m/FIG83331P_1.png>
+[28]: <https://www.madinjapan.fr/36624-large_default/gundam-sd-rx-78-2-gundam-ex-standard-bandai-gunpla.jpg>
+[29]: <https://detoyz.com/cdn/shop/files/SD_Ex_Standard_Gundam_Aerial_0.jpg?v=1763978533&width=4284>
+[30]: <https://cdn.shoplightspeed.com/shops/660520/files/73762686/1652x1652x2/bandai-ban2688282-bandai-sd-gundam-barbatos-gundam.jpg>
+[31]: <https://retroislandny.com/cdn/shop/files/pokemon-red-gameboy-763539.jpg?v=1770006534&width=1780>
+[32]: <https://cdn.nintendo-online.de/9302164995724aee6ceb0a4-58140347.webp>
+[33]: <https://www.jnlgame.com/cdn/shop/products/6186_front_eeb3d772-26a3-47df-82eb-7378d5c22e1b.jpg?v=1648513159&width=5760>
+[34]: <https://www.arcadeartwork.org/action.php?download=&id=81341&part=e>
+[35]: <https://cdn.wikimg.net/en/strategywiki/images/thumb/d/dd/Pokemon_Ruby_Box_Art.jpg/1200px-Pokemon_Ruby_Box_Art.jpg>
+[36]: <https://static.kakigames.com/images/cqcdrwB5xLXNOJSbmZzZY.webp>
+[37]: <https://pokedexgenerator.com/game-box-art/11-pokemon-emerald-version.jpg>
+[38]: <https://cdn.thegamesdb.net/images/original/boxart/front/3490-1.jpg>
+[39]: <https://www.powerupgaming.ca/cdn/shop/products/71C28eEEaML._SL1114.jpg?v=1729723925>
+[40]: <https://archives.bulbagarden.net/media/upload/6/6e/HeartGold_EN_boxart.jpg>
+[41]: <https://i5.walmartimages.com/asr/3d106d14-b7be-46ec-98c2-cde8a791cb93.9758775eafc85d87c27e133937ce5dda.jpeg>
+[42]: <https://images.launchbox-app.com/e5f57368-d334-40ce-953d-14dbd60d40e9.png>
+[43]: <https://m.media-amazon.com/images/M/MV5BNDU2NjFkYTEtNTE4Yy00ODM1LTkwMmEtZWNlMzI4Y2RmNDRjXkEyXkFqcGc%40._V1_.jpg>
+[44]: <https://i5.walmartimages.com/asr/3e471426-4364-4921-984c-aaac6bdb40d8.fb3b9752d4c53c8659f94cc583bf3525.jpeg>
+[45]: <https://www.powerupgaming.ca/cdn/shop/products/81QOS6lhb2L._AC_SL1500.jpg?v=1735737611>
+[46]: <https://retrofam.com/cdn/shop/files/Pokemon-Y.jpg?v=1756865669>
+[47]: <https://media.gamestop.com/i/gamestop/11003355/Pokemon-Omega-Ruby?fmt=auto&h=768&w=768>
+[48]: <https://i5.walmartimages.com/seo/Nintendo-3D-Pokemon-Alpha-Sapphire_e0881e3a-e37d-4402-b01f-f3286a2ea608_1.8a846934b123d68eca484f653dcf54eb.jpeg>
+[49]: <https://cdn.thegamesdb.net/images/original/boxart/front/50896-1.jpg>
+[50]: <https://cdn.mos.cms.futurecdn.net/FvMgCHon5nxqasbGovJecX.jpg>
+[51]: <https://resources.sears.com.mx/medios-plazavip/s2/10697/2305005/605b762e519b1-5ee174d64b22b_shieldjpg-1600x1600.jpg>
+[52]: <https://i5.walmartimages.com/asr/4fd64d7f-02ea-4e6d-b1da-e10180cec59c.4485befc92c1326006e355d7248576d8.jpeg>
+[53]: <https://product.hstatic.net/1000154920/product/pokemon_violet_e089d917a4e54718a037a9e82961bc1c.png>
+[54]: <https://product.hstatic.net/1000154920/product/pokemon_legends_arceus_9a3b9eacf62848e48451d4d8f0534391.png>
+[55]: <https://assets.nintendo.com/image/upload/c_fill%2Cw_1200/q_auto%3Abest/f_auto/dpr_2.0/ncom/My%20Nintendo%20Store/EN-US/Nintendo%20Switch%20Software/Pok%C3%A9mon%E2%84%A2%20Legends%3A%20Z-A%20%E2%80%93%20Nintendo%20Switch%20Edition/121293-nintendo-pokemon-legends-z-a-switch-box-art-2000x2000>
+[56]: <https://media.gamestop.com/i/gamestop/10129729?fmt=auto&h=768&w=768>
+[57]: <https://gamewizard.be/cdn/shop/files/IMG-0587.jpg?v=1727527761&width=1445>
+[58]: <https://retrospillkongen.no/cdn/shop/files/DSC_4844_result_df694557-1d6f-4901-8e45-43d0fe6b6e26.webp?v=1779957280&width=1000>
+[59]: <https://d2j6dbq0eux0bg.cloudfront.net/images/17412255/2244201435.jpg>
+[60]: <https://images2.lojasparaguai.com.br/produtos/ds-lite1.png>
+[61]: <https://media.pokemoncentral.it/wiki/thumb/e/ea/DSi.jpg/1200px-DSi.jpg>
+[62]: <https://cdn.consolevariations.com/21145/nintendo-3ds-aqua-blue-console-br-front-1652534388-61.webp>
+[63]: <https://static.gamesmen.com.au/media/catalog/product/cache/43c1b9e48526c06c9c8010675100b71d/n/e/new-nintendo-3ds-xl-metallic-black.jpg>
+[64]: <https://www.gamers-stop.com/cdn/shop/products/PhotoGrid_Plus_1607217444019_1200x.jpg?v=1671056883>
+[65]: <https://www.pbtech.co.nz/imgprod/G/A/GAMNTD1012__2.jpg?h=1107414667>
+[66]: <https://fr.shopping.rakuten.com/pictures/01999d81-fb22-7411-a347-1cfa1eb3465e_L.jpg>
+[67]: <https://s.pacn.ws/1/p/ia/psvita-playstation-vita-wifi-model-pch2000-white-329399.3.jpg?v=mufswh&width=1200>
+[68]: <https://www.avxperten.dk/images/product/84205/original/valve-steam-deck-konsol-med-bluetoothwifi-256gb-da-1749686594.jpg>
+[69]: <https://geekd.dk/cdn/shop/files/661f770daa81f212707600.jpg?v=1717515649>
+[70]: <https://samaraonline.com.mx/web/image/product.template/2442/image_1024?unique=9bc28f2>
