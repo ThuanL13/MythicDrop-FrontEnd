@@ -1,0 +1,364 @@
+/* Mythic Drop — sliding shopping bag */
+
+body.md-drawer-open {
+    overflow: hidden;
+}
+
+dialog.md-bag-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    padding: 0;
+    width: min(480px, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-left: 1px solid #d9d1c2;
+    background: #faf8f2;
+    color: #111114;
+    box-shadow: -16px 0 60px rgba(17, 17, 20, .15);
+    overflow: hidden;
+}
+
+dialog.md-bag-drawer[open] {
+    animation: md-drawer-slide-in .3s ease-out;
+}
+
+dialog.md-bag-drawer::backdrop {
+    background: rgba(17, 17, 20, .38);
+    backdrop-filter: blur(3px);
+}
+
+@keyframes md-drawer-slide-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+    .md-drawer-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.md-drawer-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px;
+    border-bottom: 1px solid #ded8cd;
+}
+
+.md-drawer-eyebrow {
+    color: #a71930;
+    font-size: .68rem;
+    letter-spacing: .16em;
+    margin: 0 0 10px;
+}
+
+.md-drawer-header h2 {
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.md-drawer-muted {
+    color: #777570;
+    font-size: .82rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.md-drawer-close {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ded8cd;
+    border-radius: 50%;
+    background: transparent;
+    color: #111114;
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.md-drawer-close:hover {
+    color: #a71930;
+    border-color: #a71930;
+}
+
+.md-drawer-items {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 28px;
+}
+
+.md-drawer-item {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 14px;
+    padding: 24px 0;
+    border-bottom: 1px solid #ded8cd;
+}
+
+.md-drawer-image {
+    display: block;
+    width: 76px;
+    height: 100px;
+    padding: 6px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #efebe3;
+}
+
+.md-drawer-details {
+    min-width: 0;
+}
+
+.md-drawer-details h3 {
+    font-size: .92rem;
+    line-height: 1.5;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.md-drawer-price {
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+.md-drawer-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.md-drawer-quantity-button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #d9d1c2;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.md-drawer-quantity-button:hover:not(:disabled) {
+    border-color: #a71930;
+    color: #a71930;
+}
+
+.md-drawer-remove {
+    padding: 0;
+    margin-top: 12px;
+    border: none;
+    background: transparent;
+    color: #a71930;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.md-drawer-remove:hover {
+    text-decoration: underline;
+}
+
+.md-drawer-footer {
+    flex-shrink: 0;
+    padding: 24px 28px;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    border-top: 1px solid #ded8cd;
+    background: #faf8f2;
+}
+
+.md-drawer-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.md-drawer-primary,
+.md-drawer-secondary {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    margin-top: 12px;
+    border: 1px solid #a71930;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.md-drawer-primary {
+    color: #fff;
+    background: #a71930;
+}
+
+.md-drawer-primary:hover:not(:disabled) {
+    background: #821326;
+}
+
+.md-drawer-secondary {
+    color: #a71930;
+    background: transparent;
+}
+
+.md-drawer-secondary:hover:not(:disabled) {
+    background: #f2e5e5;
+}
+
+.md-bag-drawer button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.md-bag-drawer button:focus-visible {
+    outline: 2px solid #c4a05a;
+    outline-offset: 3px;
+}
+
+.md-drawer-empty {
+    padding: 60px 12px;
+    text-align: center;
+}
+
+.md-drawer-empty i {
+    color: #a71930;
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+.md-drawer-empty h3 {
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.md-drawer-empty .md-drawer-primary {
+    margin-top: 24px;
+}
+
+@media (max-width: 480px) {
+.md-drawer-header,
+.md-drawer-footer {
+        padding: 20px;
+    }
+
+.md-drawer-items {
+        padding: 0 20px;
+    }
+
+.md-drawer-item {
+        grid-template-columns: 60px minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+.md-drawer-image {
+        width: 60px;
+        height: 80px;
+    }
+
+.md-drawer-price {
+        font-size: .8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    dialog.md-bag-drawer[open] {
+        animation: none;
+    }
+
+.md-drawer-primary,
+.md-drawer-secondary {
+        transition: none;
+    }
+}
+
+/* Override legacy header and footer styles inside the drawer. */
+
+#md-bag-drawer .md-drawer-header {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex-shrink: 0;
+    padding: 28px;
+    background: #faf8f2;
+    color: #111114;
+    border: none;
+    border-bottom: 1px solid #ded8cd;
+    box-shadow: none;
+}
+
+#md-bag-drawer .md-drawer-header > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+}
+
+#md-bag-drawer .md-drawer-header h2 {
+    color: #111114;
+    font-family: Georgia, serif;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin: 0;
+}
+
+#md-bag-drawer .md-drawer-eyebrow {
+    color: #a71930;
+    margin: 0;
+}
+
+#md-bag-drawer .md-drawer-close {
+    position: static;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    line-height: 1;
+    color: #111114;
+    background: transparent;
+    border: 1px solid #ded8cd;
+    border-radius: 50%;
+}
+
+#md-bag-drawer .md-drawer-footer {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    color: #111114;
+    background: #faf8f2;
+    border: none;
+    border-top: 1px solid #ded8cd;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    #md-bag-drawer .md-drawer-header,
+    #md-bag-drawer .md-drawer-footer {
+        padding: 20px;
+    }
+}
+

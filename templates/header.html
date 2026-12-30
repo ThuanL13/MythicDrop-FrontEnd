@@ -12,7 +12,7 @@
         {{#loggedin}}
         <button type="button" onclick="editProfile()" title="Profile">{{username}}</button>
         <button type="button" onclick="userService.logout()">Sign out</button>
-        <button class="md-header-bag" type="button" onclick="showCart()" aria-label="View shopping bag">
+        <button class="md-header-bag" type="button" onclick="openShoppingBag()" aria-label="View shopping bag">
             <span class="md-bag-icon" aria-hidden="true"></span><span id="cart-items">0</span>
         </button>
         {{/loggedin}}
