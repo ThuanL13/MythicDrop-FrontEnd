@@ -1,0 +1,120 @@
+/* ==========================================================
+   MYTHIC DROP — COLLECTION ATMOSPHERES
+   Smoky Ink & Jade edition
+   ========================================================== */
+
+/* Default collection atmosphere. */
+main#main > #catalog-heading {
+    --realm-color: #aeb5aa;
+    --realm-mist: rgba(174, 181, 170, .68);
+}
+
+/* Console Games — Crimson Dusk */
+main#main > #catalog-heading[data-realm="console"] {
+    --realm-color: #b5a39c;
+    --realm-mist: rgba(181, 163, 156, .68);
+}
+
+/* PC Games — Midnight Mist */
+main#main > #catalog-heading[data-realm="pc"] {
+    --realm-color: #929fab;
+    --realm-mist: rgba(146, 159, 171, .68);
+}
+
+/* Gaming Accessories — Silver Ink */
+main#main > #catalog-heading[data-realm="accessories"] {
+    --realm-color: #a3a7a5;
+    --realm-mist: rgba(163, 167, 165, .68);
+}
+
+/* Handheld Consoles — Jade Valley */
+main#main > #catalog-heading[data-realm="handheld"] {
+    --realm-color: #94aa9b;
+    --realm-mist: rgba(148, 170, 155, .68);
+}
+
+/* Gunpla — Steel Mountain */
+main#main > #catalog-heading[data-realm="gunpla"] {
+    --realm-color: #969fa8;
+    --realm-mist: rgba(150, 159, 168, .68);
+}
+
+/* Pokémon TCG — Golden Spirit */
+main#main > #catalog-heading[data-realm="pokemon"] {
+    --realm-color: #c3b58b;
+    --realm-mist: rgba(195, 181, 139, .68);
+}
+
+/* Yu-Gi-Oh! TCG — Amethyst Twilight */
+main#main > #catalog-heading[data-realm="yugioh"] {
+    --realm-color: #ada0b5;
+    --realm-mist: rgba(173, 160, 181, .68);
+}
+
+/* Magic: The Gathering — Ancient Forest */
+main#main > #catalog-heading[data-realm="magic"] {
+    --realm-color: #8fa18b;
+    --realm-mist: rgba(143, 161, 139, .68);
+}
+
+/* Collection banner layout. */
+main#main > #catalog-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    min-height: 170px;
+    padding: 32px;
+
+    border: 1px solid var(--md-line);
+    border-radius: 18px;
+
+    background-color: var(--realm-color);
+
+    background-image:
+            linear-gradient(
+                    90deg,
+                    var(--md-panel) 0%,
+                    var(--realm-mist) 65%,
+                    var(--realm-mist) 100%
+            ),
+            url("../images/ink-spirit-hero.webp");
+
+    background-size: cover;
+    background-position: center, center 45%;
+    background-repeat: no-repeat;
+}
+
+/* Collection title. */
+main#main > #catalog-heading h2 {
+    color: var(--md-ink);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    overflow-wrap: anywhere;
+}
+
+/* Product count indicator. */
+main#main > #catalog-heading #catalog-count {
+    padding: 8px 14px;
+
+    border: 1px solid var(--md-line);
+    border-radius: 30px;
+
+    background: var(--md-panel);
+    color: var(--md-ink);
+
+    white-space: normal;
+}
+
+/* Responsive collection banners. */
+@media (max-width: 760px) {
+    main#main > #catalog-heading {
+        min-height: 120px;
+        padding: 22px;
+    }
+
+    main#main > #catalog-heading h2 {
+        width: 100%;
+    }
+}

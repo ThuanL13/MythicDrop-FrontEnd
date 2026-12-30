@@ -1,0 +1,323 @@
+/* ==========================================================
+   MYTHIC DROP — SMOKY INK & JADE
+   ========================================================== */
+
+/* Shared storefront color palette. */
+:root {
+    --md-paper: #bfc3ba;
+    --md-panel: #d9ddd3;
+    --md-ink: #252c29;
+    --md-muted: #4e5951;
+    --md-line: #a2aa9e;
+    --md-red: #971c30;
+    --md-red-hover: #741325;
+    --md-gold: #b89a60;
+
+    --md-mist: #aeb5aa;
+    --md-input: #e2e6dd;
+    --md-hover: #c4ccc0;
+    --md-divider: #b0b8ac;
+}
+
+/* Page background and navigation. */
+body {
+    background-color: var(--md-paper);
+    color: var(--md-ink);
+}
+
+#header-user {
+    background: rgba(217, 221, 211, .97);
+    color: var(--md-ink);
+    border-bottom-color: var(--md-line);
+}
+
+#header-user .md-collection-nav {
+    border-top-color: var(--md-divider);
+}
+
+#header-user .md-search {
+    background: var(--md-input);
+    border-color: var(--md-line);
+}
+
+/* Preserve the original hero artwork with a jade overlay. */
+main#main > .md-hero {
+    background-color: var(--md-mist);
+
+    background-image:
+            linear-gradient(
+                    90deg,
+                    rgba(217, 221, 211, .94) 0%,
+                    rgba(191, 195, 186, .45) 45%,
+                    rgba(174, 181, 170, .10) 100%
+            ),
+            url("../images/ink-spirit-hero.webp");
+}
+
+.md-hero-copy > p:not(.md-eyebrow) {
+    color: var(--md-ink);
+}
+
+/* Collection tiles, product cards and filters. */
+main#main .md-collection,
+main#main .product,
+main#main > .filter-box {
+    background: var(--md-panel);
+    border-color: var(--md-line);
+}
+
+main#main .product:hover,
+main#main .md-collection:hover {
+    border-color: var(--md-gold);
+}
+
+main#main .md-product-image {
+    background: var(--md-mist);
+}
+
+/* Preserve the original product image colors. */
+main#main .md-product-image img,
+main#main .md-collection img {
+    mix-blend-mode: normal;
+}
+
+main#main .md-card-bottom {
+    border-top-color: var(--md-divider);
+}
+
+main#main .filter-box .form-select,
+main#main .filter-box .form-control {
+    background-color: var(--md-input);
+    border-color: var(--md-line);
+    color: var(--md-ink);
+}
+
+main#main .md-stock {
+    color: #31543d;
+}
+
+main#main .md-out-of-stock {
+    color: var(--md-muted);
+}
+
+/* Live search suggestions. */
+#header-user .md-search-suggestions {
+    background: var(--md-panel);
+    color: var(--md-ink);
+    border-color: var(--md-line);
+}
+
+#header-user .md-suggestion-option:hover,
+#header-user .md-suggestion-option.active {
+    background: var(--md-hover);
+}
+
+#header-user .md-suggestion-option.active {
+    box-shadow: inset 3px 0 var(--md-red);
+}
+
+#header-user .md-suggestion-image {
+    background: var(--md-mist);
+}
+
+#header-user .md-suggestion-heading,
+#header-user .md-suggestion-price,
+#header-user .md-search .md-suggestion-all {
+    color: var(--md-red);
+}
+
+#header-user .md-suggestion-details small,
+#header-user .md-suggestion-empty {
+    color: var(--md-muted);
+}
+
+#header-user .md-search .md-suggestion-all {
+    border-top-color: var(--md-divider);
+}
+
+#header-user .md-search .md-suggestion-all:hover {
+    background: var(--md-hover);
+}
+
+/* Product quick view. */
+dialog#md-quick-view {
+    background: var(--md-panel);
+    color: var(--md-ink);
+    border-color: var(--md-line);
+}
+
+#md-quick-view .md-qv-title,
+#md-quick-view .md-qv-price,
+#md-quick-view .md-qv-close {
+    color: var(--md-ink);
+}
+
+#md-quick-view .md-qv-image-button {
+    background: var(--md-mist);
+    border-color: var(--md-line);
+}
+
+#md-quick-view .md-qv-description {
+    color: var(--md-ink);
+}
+
+#md-quick-view .md-qv-image-hint,
+#md-quick-view .md-qv-type,
+#md-quick-view .md-qv-muted {
+    color: var(--md-muted);
+}
+
+#md-quick-view .md-qv-price {
+    border-top-color: var(--md-divider);
+}
+
+#md-quick-view .md-qv-close {
+    border-color: var(--md-line);
+}
+
+#md-quick-view .md-qv-eyebrow,
+#md-quick-view .md-qv-secondary,
+#md-quick-view .md-qv-stock.unavailable {
+    color: var(--md-red);
+}
+
+#md-quick-view .md-qv-stock {
+    color: #31543d;
+}
+
+#md-quick-view .md-qv-primary {
+    background: var(--md-red);
+    border-color: var(--md-red);
+    color: white;
+}
+
+#md-quick-view .md-qv-secondary {
+    border-color: var(--md-red);
+}
+
+#md-quick-view .md-qv-primary:hover:not(:disabled) {
+    background: var(--md-red-hover);
+}
+
+#md-quick-view .md-qv-secondary:hover {
+    background: var(--md-hover);
+}
+
+/* Sliding shopping bag drawer. */
+dialog#md-bag-drawer,
+#md-bag-drawer .md-drawer-header,
+#md-bag-drawer .md-drawer-footer {
+    background: var(--md-panel);
+    color: var(--md-ink);
+    border-color: var(--md-line);
+}
+
+#md-bag-drawer .md-drawer-header h2,
+#md-bag-drawer .md-drawer-close {
+    color: var(--md-ink);
+}
+
+#md-bag-drawer .md-drawer-muted {
+    color: var(--md-muted);
+}
+
+#md-bag-drawer .md-drawer-image {
+    background: var(--md-mist);
+}
+
+#md-bag-drawer .md-drawer-item {
+    border-bottom-color: var(--md-divider);
+}
+
+#md-bag-drawer .md-drawer-close,
+#md-bag-drawer .md-drawer-quantity-button {
+    border-color: var(--md-line);
+}
+
+#md-bag-drawer .md-drawer-eyebrow,
+#md-bag-drawer .md-drawer-remove,
+#md-bag-drawer .md-drawer-secondary,
+#md-bag-drawer .md-drawer-empty i {
+    color: var(--md-red);
+}
+
+#md-bag-drawer .md-drawer-primary {
+    background: var(--md-red);
+    border-color: var(--md-red);
+    color: white;
+}
+
+#md-bag-drawer .md-drawer-secondary {
+    border-color: var(--md-red);
+}
+
+#md-bag-drawer .md-drawer-primary:hover:not(:disabled) {
+    background: var(--md-red-hover);
+}
+
+#md-bag-drawer .md-drawer-secondary:hover:not(:disabled) {
+    background: var(--md-hover);
+}
+
+/* Shopping bag page and checkout. */
+main#main .md-bag-image,
+main#main .md-checkout-thumbnail {
+    background: var(--md-mist);
+}
+
+main#main .md-shipping-address {
+    background: var(--md-paper);
+}
+
+main#main .md-quantity-button:hover:not(:disabled) {
+    background: var(--md-hover);
+}
+
+main#main .md-order-confirmation {
+    background:
+            linear-gradient(
+                    rgba(217, 221, 211, .92),
+                    rgba(191, 195, 186, .85)
+            ),
+            url("../images/ink-spirit-hero.webp") center / cover;
+}
+
+/* Profile, registration and sign-in forms. */
+main#main .content-form,
+#login .modal-content {
+    background: var(--md-panel);
+    color: var(--md-ink);
+    border-color: var(--md-line);
+}
+
+main#main .content-form .form-control,
+#login .modal-content .form-control {
+    background: var(--md-input);
+    color: var(--md-ink);
+    border-color: var(--md-line);
+}
+
+/* Footer. */
+footer.md-footer {
+    background: var(--md-mist);
+    color: var(--md-muted);
+    border-top-color: var(--md-line);
+}
+
+/* Preserve readable keyboard focus indicators. */
+#md-quick-view button:focus-visible,
+#md-bag-drawer button:focus-visible {
+    outline-color: var(--md-red);
+}
+
+/* Match the mobile hero overlay to the new palette. */
+@media (max-width: 760px) {
+    main#main > .md-hero::before {
+        background: linear-gradient(
+                90deg,
+                rgba(217, 221, 211, .94) 0%,
+                rgba(217, 221, 211, .65) 38%,
+                transparent 85%
+        );
+    }
+}

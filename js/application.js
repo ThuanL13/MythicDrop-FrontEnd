@@ -101,13 +101,42 @@ function submitStoreSearch(event) {
 function scrollToCatalog() {
     document.getElementById("catalog-heading")?.scrollIntoView({block:"start",behavior:"smooth"});
 }
+
 function updateCatalogHeading() {
     const select = document.getElementById("category-select");
-    if (!select) return;
-    document.getElementById("catalog-title").textContent = productService.searchTerm
+    const heading = document.getElementById("catalog-heading");
+    const title = document.getElementById("catalog-title");
+
+    if (!select || !heading || !title) return;
+
+    // Display the current collection or search title.
+    title.textContent = productService.searchTerm
         ? 'Results for "' + productService.searchTerm + '"'
-        : select.value === "0" ? "Explore all products" : select.selectedOptions[0].text;
+        : select.value === "0"
+            ? "Explore all products"
+            : select.selectedOptions[0].text;
+
+    // Assign a visual atmosphere to each collection.
+    const themes = {
+        "Console Games": "console",
+        "PC Games": "pc",
+        "Gaming Accessories": "accessories",
+        "Handheld Consoles": "handheld",
+        "Gunpla Model Kits": "gunpla",
+        "Pokémon TCG": "pokemon",
+        "Yu-Gi-Oh! TCG": "yugioh",
+        "Magic: The Gathering": "magic"
+    };
+
+    // Find the selected category using actual API data.
+    const category = storeCategories.find(
+        item => String(item.categoryId) === select.value
+    );
+
+    // Apply the corresponding collection theme.
+    heading.dataset.realm = themes[category?.name] || "all";
 }
+
 function addProductFromCard(productId) {
     if (!userService.isLoggedIn()) { showLoginForm(); return; }
     cartService.addToCart(productId);
