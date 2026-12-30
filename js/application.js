@@ -27,7 +27,6 @@ function showImageDetailForm(product, imageUrl)
 
     templateBuilder.build('image-detail',imageDetail,'login')
 }
-
 function loadHome()
 {
     // Render the storefront before loading its content.
