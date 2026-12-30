@@ -1,0 +1,233 @@
+/* Mythic Drop — live search suggestions */
+
+.md-search {
+    position: relative;
+    overflow: visible;
+}
+
+.md-search-suggestions {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 12px;
+    background: #faf8f2;
+    color: #111114;
+    border: 1px solid #d9d1c2;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(17, 17, 20, .14);
+    text-align: left;
+    animation: md-search-appear .18s ease-out;
+}
+
+@keyframes md-search-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.md-suggestion-heading {
+    padding: 8px 10px;
+    margin: 0;
+    color: #a71930;
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+}
+
+.md-suggestion-list {
+    max-height: min(440px, 55vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.md-suggestion-option {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.md-suggestion-option:hover,
+.md-suggestion-option.active {
+    background: #eee7db;
+}
+
+.md-suggestion-option.active {
+    box-shadow: inset 3px 0 #a71930;
+}
+
+.md-suggestion-option .md-suggestion-image {
+    display: block;
+    width: 48px;
+    height: 58px;
+    object-fit: contain;
+    padding: 4px;
+    border-radius: 6px;
+    background: #efebe3;
+}
+
+.md-suggestion-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.md-suggestion-details strong {
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.md-suggestion-details small {
+    color: #777570;
+    font-size: .73rem;
+}
+
+.md-suggestion-price {
+    color: #a71930;
+    font-size: .85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.md-search .md-suggestion-all {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 10px;
+    border: none;
+    border-top: 1px solid #ded8cd;
+    background: transparent;
+    color: #a71930;
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+.md-search .md-suggestion-all:hover {
+    background: #eee7db;
+    border-radius: 6px;
+}
+
+.md-suggestion-empty {
+    padding: 24px 10px;
+    color: #777570;
+    text-align: center;
+    font-size: .85rem;
+}
+
+@media (max-width: 560px) {
+    .md-search-suggestions {
+        padding: 8px;
+    }
+
+    .md-suggestion-option {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .md-suggestion-option .md-suggestion-image {
+        width: 36px;
+        height: 48px;
+    }
+
+    .md-suggestion-details strong,
+    .md-suggestion-price {
+        font-size: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .md-search-suggestions {
+        animation: none;
+    }
+
+    .md-suggestion-option {
+        transition: none;
+    }
+}
+
+/* Isolate live search from legacy header layout rules. */
+
+#header-user .md-search-suggestions,
+#header-user .md-search-suggestions div {
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+    align-items: initial;
+}
+
+#header-user .md-search-suggestions {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: none;
+    overflow: hidden;
+}
+
+#header-user .md-suggestion-list {
+    display: block;
+    width: 100%;
+    max-height: min(440px, 50vh);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+#header-user .md-suggestion-option {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#header-user .md-suggestion-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+#header-user .md-suggestion-option img {
+    width: 48px;
+    height: 58px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+#header-user .md-search .md-suggestion-all {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    border-top: 1px solid #ded8cd;
+    white-space: normal;
+}
+
+@media (max-width: 560px) {
+    #header-user .md-suggestion-option {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+    }
+
+    #header-user .md-suggestion-option img {
+        width: 36px;
+        height: 48px;
+    }
+}
+
