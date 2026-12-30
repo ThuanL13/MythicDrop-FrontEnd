@@ -1,0 +1,241 @@
+/* Mythic Drop — animated spirit fox. Load last, after collection themes. */
+main#main > .md-spirit-sidebar {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 16px;
+    align-self: start;
+}
+
+/* Retain the existing filter appearance after nesting it inside the sidebar. */
+main#main .md-spirit-sidebar > .filter-box {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    background: var(--md-panel);
+    border: 1px solid var(--md-line);
+    border-radius: var(--md-radius);
+}
+
+#md-spirit-companion {
+    --fox-size: 142px;
+    --fox-track: min(100%, 208px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 12px 8px 15px;
+    border: 1px solid var(--md-line);
+    border-radius: var(--md-radius);
+    background: radial-gradient(ellipse at 50% 70%, var(--md-input, #e2e6dd), transparent 74%), var(--md-panel);
+    color: var(--md-ink);
+    text-align: center;
+}
+#md-spirit-companion [hidden] { display: none !important; }
+.md-spirit-stage {
+    position: relative;
+    isolation: isolate;
+    width: var(--fox-track);
+    height: var(--fox-size);
+    flex: none;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 96%, #47584b27, transparent 64%);
+}
+.md-spirit-fox-button {
+    position: absolute;
+    inset: auto auto 0 0;
+    display: block;
+    width: var(--fox-size);
+    max-width: 100%;
+    height: var(--fox-size);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: left 1.05s linear;
+    touch-action: manipulation;
+}
+#md-spirit-companion[data-position="1"] .md-spirit-fox-button {
+    left: max(0px, calc(100% - var(--fox-size)));
+}
+.md-spirit-fox-button:focus-visible { outline-offset: -3px; border-radius: 8px; }
+.md-spirit-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: url("../images/spirit-fox.png") center / contain no-repeat;
+    transform-origin: 50% 95%;
+    filter: drop-shadow(0 4px 4px #1d292139);
+}
+#md-spirit-companion[data-state="idle"] .md-spirit-art {
+    animation: md-spirit-breathe 4s ease-in-out infinite;
+}
+#md-spirit-companion[data-state="curious"] .md-spirit-art,
+#md-spirit-companion[data-state="happy"] .md-spirit-art,
+#md-spirit-companion[data-state="sleeping"] .md-spirit-art,
+#md-spirit-companion[data-state="celebrate"] .md-spirit-art {
+    background-image: url("../images/spirit/poses.png");
+    background-size: 200% 200%;
+}
+#md-spirit-companion[data-state="curious"] .md-spirit-art { background-position: 0 0; animation: md-spirit-tilt .7s ease both; }
+#md-spirit-companion[data-state="happy"] .md-spirit-art { background-position: 100% 0; animation: md-spirit-nuzzle .7s ease both; }
+#md-spirit-companion[data-state="sleeping"] .md-spirit-art { background-position: 0 100%; animation: md-spirit-breathe 5s ease-in-out infinite; }
+#md-spirit-companion[data-state="celebrate"] .md-spirit-art { background-position: 100% 100%; animation: md-spirit-leap .8s ease both; }
+#md-spirit-companion[data-state="walking"] .md-spirit-art {
+    background-image: url("../images/spirit/walk.gif");
+    background-position: center;
+    background-size: contain;
+}
+#md-spirit-companion[data-state="walking"][data-direction="left"] .md-spirit-art { transform: scaleX(-1); }
+.md-spirit-details { min-width: 0; }
+.md-spirit-title {
+    color: var(--md-ink);
+    font: 500 1.05rem/1.2 Georgia, serif;
+    margin: 8px 0 4px;
+}
+.md-spirit-message {
+    color: var(--md-muted);
+    font-size: .75rem;
+    line-height: 1.4;
+    min-height: 2.8em;
+    margin: 0 0 8px;
+}
+.md-spirit-controls { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.md-spirit-control {
+    color: var(--md-ink);
+    background: transparent;
+    border: 1px solid var(--md-line);
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: .68rem;
+    cursor: pointer;
+    line-height: 1.3;
+}
+.md-spirit-control:hover:not(:disabled) { color: var(--md-red); border-color: var(--md-red); }
+.md-spirit-control:disabled { opacity: .72; cursor: default; }
+#md-spirit-companion[data-hidden="true"] { padding: 8px; min-height: 0; }
+.md-spirit-spark {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    color: var(--spark-color);
+    font-size: .9rem;
+    pointer-events: none;
+    animation: md-spirit-spark .9s ease-out both;
+}
+@keyframes md-spirit-breathe { 50% { transform: scale(1.025, 1.035); } }
+@keyframes md-spirit-tilt { 50% { transform: rotate(3deg) translateY(-3px); } }
+@keyframes md-spirit-nuzzle { 35% { transform: translateY(-5px) rotate(-3deg); } 70% { transform: translateY(1px); } }
+@keyframes md-spirit-leap { 40% { transform: translateY(-13px) scale(1.03); } 75% { transform: translateY(1px); } }
+@keyframes md-spirit-spark {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(.7); }
+    to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.25); }
+}
+
+/* Compact, in-flow companion on account, bag and checkout screens. */
+#md-spirit-companion:not([data-scene="catalog"]) {
+    --fox-size: 80px;
+    --fox-track: 120px;
+    flex-direction: row;
+    text-align: left;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 14px;
+    margin: 0 0 18px;
+}
+#md-spirit-companion:not([data-scene="catalog"]) .md-spirit-message { min-height: 0; }
+#md-spirit-companion:not([data-scene="catalog"]) .md-spirit-controls { justify-content: flex-start; }
+#md-spirit-companion[data-scene="confirmation"] { max-width: 400px; margin: 20px auto 0; }
+#md-spirit-companion[data-scene="drawer"] {
+    --fox-size: 66px;
+    --fox-track: 100px;
+    flex-shrink: 0;
+    width: auto;
+    margin: 0 10px;
+    padding: 6px 8px;
+    border: 0;
+    border-bottom: 1px solid var(--md-line);
+    border-radius: 0;
+    background: transparent;
+}
+#md-spirit-companion[data-scene="drawer"] .md-spirit-title { margin-top: 2px; font-size: .95rem; }
+#md-spirit-companion[data-scene="drawer"] .md-spirit-message { margin-bottom: 5px; }
+
+@media (max-width: 760px) {
+    main#main > .md-spirit-sidebar { grid-column: 1/-1; gap: 10px; }
+    #md-spirit-companion[data-scene="catalog"] {
+        --fox-size: 90px;
+        --fox-track: 125px;
+        flex-direction: row;
+        text-align: left;
+        gap: 12px;
+        padding: 8px 12px;
+    }
+    #md-spirit-companion[data-scene="catalog"] .md-spirit-controls { justify-content: flex-start; }
+    #md-spirit-companion[data-scene="catalog"] .md-spirit-message { min-height: 0; }
+}
+@media (max-width: 350px) {
+    #md-spirit-companion:not([data-hidden="true"]) { --fox-size: 65px; --fox-track: 85px; gap: 6px; padding-inline: 5px; }
+}
+#md-spirit-companion[data-motion="false"] *,
+#md-spirit-companion[data-motion="false"] *::before,
+#md-spirit-companion[data-motion="false"] *::after { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    #md-spirit-companion *, #md-spirit-companion *::before, #md-spirit-companion *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Real frame animations, with still-art alternatives for motion-off users. */
+#md-spirit-companion[data-motion="true"][data-state="idle"] .md-spirit-art {
+    background: url("../images/spirit/idle.gif") center / contain no-repeat;
+    animation: none;
+}
+#md-spirit-companion[data-motion="true"][data-state="happy"] .md-spirit-art {
+    background: url("../images/spirit/pet.gif") center / contain no-repeat;
+    animation: none;
+}
+#md-spirit-companion[data-motion="true"][data-state="sleeping"] .md-spirit-art {
+    background: url("../images/spirit/sleep.gif") center / contain no-repeat;
+    animation: none;
+}
+#md-spirit-companion[data-motion="true"][data-state="celebrate"] .md-spirit-art {
+    background: url("../images/spirit/celebrate.gif") center / contain no-repeat;
+    animation: none;
+}
+/* Also honor the media query immediately, before the JS change event fires. */
+@media (prefers-reduced-motion: reduce) {
+    #md-spirit-companion[data-motion="true"][data-state="idle"] .md-spirit-art,
+    #md-spirit-companion[data-motion="true"][data-state="walking"] .md-spirit-art {
+        background: url("../images/spirit-fox.png") center / contain no-repeat;
+    }
+    #md-spirit-companion[data-motion="true"][data-state="happy"] .md-spirit-art {
+        background: url("../images/spirit/poses.png") 100% 0 / 200% 200% no-repeat;
+    }
+    #md-spirit-companion[data-motion="true"][data-state="sleeping"] .md-spirit-art {
+        background: url("../images/spirit/poses.png") 0 100% / 200% 200% no-repeat;
+    }
+    #md-spirit-companion[data-motion="true"][data-state="celebrate"] .md-spirit-art {
+        background: url("../images/spirit/poses.png") 100% 100% / 200% 200% no-repeat;
+    }
+}
+
+/* Keep the price help text across both inputs in the nested filter sidebar. */
+.md-spirit-sidebar .md-price-hint { grid-column: 1 / -1; }
+#md-spirit-companion[data-scene="confirmation"] {
+    --fox-size: 108px;
+    --fox-track: 138px;
+    max-width: 450px;
+}
+@media (max-width: 480px) {
+    #md-spirit-companion[data-scene="confirmation"] {
+        --fox-size: 82px;
+        --fox-track: 100px;
+    }
+}
