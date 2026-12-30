@@ -1,0 +1,178 @@
+/* Mythic Drop storefront. Load after main.css. */
+:root {
+    --md-ink: #0b0b10;
+    --md-panel: #181820;
+    --md-line: #343442;
+    --md-text: #f5f5f7;
+    --md-muted: #c4c4cf;
+    --md-gold: #eac575;
+    --md-red: #c61339;
+}
+
+body {
+    background: var(--md-ink);
+    color: var(--md-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#header-user {
+    height: auto;
+    min-height: 76px;
+    padding: 12px 3%;
+    background: #121217;
+    border-bottom: 2px solid var(--md-red);
+    box-shadow: none;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+#header-user div { height: auto; align-items: center; }
+#header-user #links { flex-wrap: wrap; gap: 16px; padding: 0; }
+#header-user img { width: 148px; height: auto; }
+#header-user a:hover, #header-user #cart-items { color: var(--md-gold); }
+
+main#main {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 24px;
+    height: auto;
+    margin: 24px auto;
+    padding: 0 3%;
+    max-width: 1660px;
+    align-items: start;
+}
+main > .filter-box {
+    width: auto;
+    padding: 20px;
+    background: #121218;
+    border: 1px solid var(--md-line);
+    border-radius: 14px;
+}
+main > .filter-box:empty { visibility: hidden; }
+.filter-box h3 { font-size: 1.25rem; margin-bottom: 20px; }
+.filter-box .form-select {
+    background-color: #24242e;
+    color: var(--md-text);
+    border-color: #494954;
+    background-image: none;
+    appearance: auto;
+    color-scheme: dark;
+}
+.filter-box .form-floating > label { color: var(--md-muted); }
+.filter-box .form-floating > label::after { background: transparent; }
+.filter-box .form-range { margin-bottom: 16px; }
+.filter-box .form-range::-webkit-slider-thumb { background: var(--md-red); }
+.filter-box .form-range::-moz-range-thumb { background: var(--md-red); }
+.filter-box .form-label span { color: var(--md-gold); }
+
+main > .content {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 20px;
+    height: auto;
+    overflow: visible;
+    min-width: 0;
+}
+.product {
+    background: var(--md-panel);
+    border: 1px solid var(--md-line);
+    border-radius: 16px;
+    margin: 0;
+    padding: 18px;
+    min-width: 0;
+    transition: border-color .2s;
+}
+.product:hover { border-color: var(--md-gold); }
+.product > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 10px;
+    align-items: baseline;
+}
+.product .photo { display: contents; }
+.product .photo > img {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: 200px;
+    padding: 12px;
+    object-fit: contain;
+    background: white;
+    border: 0;
+    border-radius: 10px;
+}
+.product h4 { font-size: 1.08rem; line-height: 1.35; margin: 0; font-weight: 650; }
+.product .price { color: var(--md-gold); font-weight: 700; }
+.product > div:first-child > div:last-child { grid-column: 1 / -1; }
+.product p { font-size: .94rem; color: var(--md-muted); line-height: 1.5; }
+.product .add-button button {
+    width: 100%;
+    background: var(--md-red);
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    padding: 12px;
+}
+.product .add-button button:hover { background: #a80d30; }
+.modal-content { color: #212129; }
+.content-form .cart-total { color: var(--md-gold); }
+
+@media (max-width: 820px) {
+    main#main { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    main > .filter-box:empty { display: none; }
+    #header-user #links { gap: 10px; }
+    #header-user img { width: 110px; }
+
+}
+/* ==========================================================
+   STOREFRONT LAYOUT
+   ========================================================== */
+
+/* Align navigation and account controls horizontally. */
+#header-user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--md-text);
+}
+
+#header-user div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#header-user a {
+    color: var(--md-text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Position filters beside the product catalog. */
+main#main {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+}
+
+/* Display products in a responsive grid. */
+main > .content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+/* Keep product buttons aligned at the bottom. */
+.product {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Support smaller screens. */
+@media (max-width: 820px) {
+    main#main {
+        grid-template-columns: 1fr;
+    }
+
+    main > .content {
+        grid-template-columns: 1fr;
+    }
+}
