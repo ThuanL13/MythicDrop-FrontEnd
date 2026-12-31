@@ -540,3 +540,23 @@ footer.md-footer .md-footer-navigation button:focus-visible {
         transform: none;
     }
 }
+/* Prevent the sticky header from covering the About Me heading. */
+.md-about {
+    scroll-margin-top: 180px;
+}
+
+@media (max-width: 760px) {
+    .md-about {
+        scroll-margin-top: 220px;
+    }
+}
+/* Keep the developer section clear of the sticky header. */
+.md-about {
+    scroll-margin-top: 190px;
+}
+
+@media (max-width: 760px) {
+    .md-about {
+        scroll-margin-top: 240px;
+    }
+}

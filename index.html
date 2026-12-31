@@ -77,89 +77,149 @@
     <main id="main">
     </main>
     <!-- About the developer of Mythic Drop. -->
-    <section id="about-me" class="md-about"
-             aria-labelledby="about-title" tabindex="-1">
+
+    <!-- Developer portfolio. -->
+    <section id="about-me"
+             class="md-about"
+             aria-labelledby="about-title"
+             tabindex="-1">
 
         <div class="md-about-heading">
+            <p class="md-about-eyebrow">
+                BEHIND MYTHIC DROP
+            </p>
+
             <h2 id="about-title">About Me</h2>
+
+            <span class="md-about-divider"
+                  aria-hidden="true"></span>
         </div>
 
-        <div class="md-about-profile">
+        <div class="md-about-layout">
 
-            <div class="md-about-avatar">
-                <img src="images/about/thuan-luu.webp"
-                     alt="Thuan Luu, creator of Mythic Drop"
-                     width="160"
-                     height="160"
-                     loading="lazy">
-            </div>
+            <!-- Developer portrait and identity. -->
+            <div class="md-about-identity">
 
-            <div>
+                <div class="md-about-avatar">
+                    <img src="images/about/thuan-luu.webp"
+                         alt="Thuan Luu, creator of Mythic Drop"
+                         width="180"
+                         height="180"
+                         loading="lazy">
+                </div>
+
                 <h3>Thuan Luu</h3>
+
                 <p class="md-about-role">
-                    Aspiring Software Developer |
-                    Software Testing Enthusiast
+                    Aspiring Software Developer
                 </p>
+
+                <p class="md-about-specialty">
+                    Software Development &amp; Testing
+                </p>
+
+                <!-- Professional profile links. -->
+                <div class="md-about-socials">
+
+                    <a href="https://github.com/ThuanL13"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Visit GitHub profile (opens in a new tab)">
+
+                        <i class="fa-brands fa-github"
+                           aria-hidden="true"></i>
+
+                        GitHub
+
+                        <i class="fa-solid fa-arrow-up-right-from-square md-social-arrow"
+                           aria-hidden="true"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/thuan-luu13"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Visit LinkedIn profile (opens in a new tab)">
+
+                        <i class="fa-brands fa-linkedin"
+                           aria-hidden="true"></i>
+
+                        LinkedIn
+
+                        <i class="fa-solid fa-arrow-up-right-from-square md-social-arrow"
+                           aria-hidden="true"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Personal introduction and learning journey. -->
+            <div class="md-about-content">
+
+                <h3>My Learning Journey</h3>
+
+                <p>
+                    Hi! My name is Thuan Luu. I'm an aspiring
+                    software developer currently learning
+                    full-stack development, software testing,
+                    and quality assurance.
+                </p>
+
+                <p>
+                    I enjoy solving problems, exploring new
+                    technologies, and improving my understanding
+                    of how software is designed, developed,
+                    and tested.
+                </p>
+
+                <h3>The Story Behind Mythic Drop</h3>
+
+                <p>
+                    Mythic Drop is my capstone project, inspired
+                    by my passion for gaming, Gunpla, trading
+                    cards, and collectibles.
+                </p>
+
+                <p>
+                    Through this project, I have been gaining
+                    hands-on experience with frontend development,
+                    backend development, database management,
+                    REST APIs, software testing, debugging,
+                    and version control.
+                </p>
+
+                <h3>Technologies I'm Learning and Using</h3>
+
+                <ul class="md-about-skills">
+                    <li>Java</li>
+                    <li>Spring Boot</li>
+                    <li>MySQL</li>
+                    <li>JavaScript</li>
+                    <li>HTML &amp; CSS</li>
+                    <li>REST APIs</li>
+                    <li>JUnit 6</li>
+                    <li>Mockito</li>
+                    <li>Git &amp; GitHub</li>
+                    <li>Insomnia</li>
+                    <li>IntelliJ IDEA</li>
+                    <li>Software Testing</li>
+                </ul>
+
             </div>
 
         </div>
 
-        <div class="md-about-bio">
-            <p>
-                I'm an aspiring software developer currently learning
-                full-stack development, software testing, and quality
-                assurance. I enjoy solving problems, learning new
-                technologies, and building applications that are
-                both functional and engaging.
-            </p>
+        <!-- Developer signature. -->
+        <div class="md-about-signature">
+            <span aria-hidden="true"></span>
 
-            <p>
-                Mythic Drop is my capstone project, combining my
-                passion for gaming and collectibles with my growing
-                skills in software development and testing.
-            </p>
-        </div>
+            <p>Always learning. Always improving.</p>
 
-        <h4>Technologies I'm Learning and Using</h4>
-
-        <ul class="md-about-skills">
-            <li>Java</li>
-            <li>Spring Boot</li>
-            <li>MySQL</li>
-            <li>JavaScript</li>
-            <li>HTML &amp; CSS</li>
-            <li>REST APIs</li>
-            <li>JUnit 6</li>
-            <li>Mockito</li>
-            <li>Git &amp; GitHub</li>
-            <li>Insomnia</li>
-        </ul>
-
-        <div class="md-about-socials">
-
-            <a href="https://github.com/ThuanL13"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <i class="fa-brands fa-github"
-                   aria-hidden="true"></i>
-
-                GitHub
-            </a>
-
-            <a href="https://www.linkedin.com/in/thuan-luu13"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <i class="fa-brands fa-linkedin"
-                   aria-hidden="true"></i>
-
-                LinkedIn
-            </a>
-
+            <span aria-hidden="true"></span>
         </div>
 
     </section>
+
 
     <footer class="md-footer">
 
@@ -168,9 +228,10 @@
 
             <p>Games &amp; collectibles</p>
 
-            <button class="md-footer-about"
-                    type="button"
-                    onclick="document.getElementById('about-me').focus()">
+            <button type="button"
+                    onclick="document.getElementById('about-me')
+                    .scrollIntoView({block:'start'}); document.getElementById('about-me')
+                    .focus({preventScroll:true});">
                 About Me
             </button>
         </div>
