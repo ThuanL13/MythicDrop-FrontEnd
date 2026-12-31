@@ -3,15 +3,15 @@
 [Console games](#console-games) · [PC games](#pc-games) · [Accessories](#gaming-accessories) · [Category icons](#category-icons)  
 [Gunpla](#gunpla-model-kits) · [Pokémon](#pokémon-video-games) · [Handhelds](#handheld-consoles) · [Pokémon TCG](#pokémon-tcg) · [Yu-Gi-Oh!](#yu-gi-oh-tcg) · [Magic](#magic-the-gathering)
 
-**190 product image files** in `images/products/` · **9 original icons** in `images/realms/`
+**265 product image files** in `images/products/` · **10 original icons** in `images/realms/`
 
-This inventory counts filenames, so products sharing a file appear once. It also includes the Valorant artwork stored in the frontend. Source links are recorded for 161 product images. The other 29 have no recorded external credit.
+The 264 seeded listings use distinct image filenames. It also includes the Valorant artwork stored in the frontend. Source links are recorded for 236 product images. The other 29 have no recorded external credit.
 
 Product artwork belongs to its respective owners. Links document where the images came from. Check reuse rights before publishing. Some replacements use JPEG conversions of search previews.
 
 ## Category icons
 
-The homepage uses eight original gold and crimson SVG illustrations. The ninth icon covers new categories without a dedicated illustration.
+The homepage uses nine original gold and crimson SVG illustrations. The tenth icon covers new categories without a dedicated illustration.
 
 | Category | Icon |
 | --- | --- |
@@ -23,6 +23,7 @@ The homepage uses eight original gold and crimson SVG illustrations. The ninth i
 | Pokémon TCG | [`pokemon.svg`](images/realms/pokemon.svg) |
 | Yu-Gi-Oh! TCG | [`duel.svg`](images/realms/duel.svg) |
 | Magic: The Gathering | [`magic.svg`](images/realms/magic.svg) |
+| Collectibles | [`collectibles.svg`](images/realms/collectibles.svg) |
 | Other categories | [`other.svg`](images/realms/other.svg) |
 
 ## Game and accessory credits
@@ -90,7 +91,8 @@ The homepage uses eight original gold and crimson SVG illustrations. The ninth i
 | Elgato Stream Deck | `elgato-streamdeck.jpg` | [JB Hi-Fi • Elgato Stream Deck MK.2, 15 keys](<https://www.jbhifi.com.au/products/elgato-stream-deck-mk-2-black>) |
 | Gaming Chair RGB | `gaming-chair.jpg` | [ProduceShop • The Horde ergonomic RGB chair](<https://produceshop.fr/fauteuils-de-jeu-gaming/chaise-gaming-ergonomique-avec-coussin-lombaire-et-appui-tete-rgb-led-the-horde>) |
 | Gaming Desk 55" | `gaming-desk.jpg` | [Manuals+ • Eureka ERK-GIP-55B, 55-inch gaming desk](<https://manuals.plus/asin/B0873158GG>) |
-| Gaming Mousepad XL | `xl-mousepad.jpg` | [80 × 40 cm extended mousepad • Falabella](<https://www.falabella.com/falabella-cl/product/141056818/Mouse-Pad-Cubierta-Tapete-Escritorio-Extra-Grande-80x40cm/141056819>) · [View image](<https://media.falabella.com/falabellaCL/141056819_01/w%3D1500%2Ch%3D1500%2Cfit%3Dcover>) |
+| Gaming Mousepad XL - Classic Black | `xl-mousepad.jpg` | [80 × 40 cm extended mousepad • Falabella](<https://www.falabella.com/falabella-cl/product/141056818/Mouse-Pad-Cubierta-Tapete-Escritorio-Extra-Grande-80x40cm/141056819>) · [View image](<https://media.falabella.com/falabellaCL/141056819_01/w%3D1500%2Ch%3D1500%2Cfit%3Dcover>) |
+| Gaming Mousepad XXL - World Map | `mousepad-xxl-world-map.jpg` | [Listing](<https://technology-store.easy-orders.net/products/Mouse-Mat>) · [View image](<https://files.easy-orders.net/1763581214757311189.png>) |
 | HyperX Cloud II Headset | `hyperx-headset.jpg` | [Cloud II • HyperX](<https://ca.hyperx.com/products/hyperx-cloud-ii>) · [View image](<https://cdn.shopify.com/s/files/1/0588/9527/0048/files/hyperx_cloud_ii_red_2_main_mixer.jpg?v=1764747233>) |
 | LED Strip Lights RGB | `led-strips.jpg` | Unrecorded |
 | Logitech C920 HD Webcam | `logitech-webcam.jpg` | [Logitech C920 • Falabella](<https://www.falabella.com/falabella-cl/product/143836350/Logitech-C920-HD-Pro-Webcam-Full-HD-1080p/143836351>) · [View image](<https://media.falabella.com/falabellaCL/143836351_02/w%3D1500%2Ch%3D1500%2Cfit%3Dcover>) |
@@ -102,7 +104,9 @@ The homepage uses eight original gold and crimson SVG illustrations. The ninth i
 | SteelSeries Arctis 7P Headset | `steelseries-headset.jpg` | [PC Case Gear • SteelSeries Arctis 7P Wireless, white SS-61467](<https://www.pccasegear.com/products/54136/steelseries-arctis-7p-wireless-gaming-headset-white>) |
 | VR Headset Stand | `vr-stand.jpg` | [Access VR Accessories • Quest 3 headset and controller stand](<https://www.accessvraccessories.com.au/products/meta-quest-3-desk-stand>) |
 | Xbox Series X Cooling Stand | `xbox-cooling-stand.jpg` | [Manuals+ • Xbox Series X PG-XBX013 cooling stand](<https://manuals.plus/ae/1005005178614779>) |
-| Xbox Wireless Controller | `xbox-controller.jpg` | Unrecorded · Converted |
+| Xbox Wireless Controller - Robot White | `xbox-controller.jpg` | Unrecorded · Converted |
+| Xbox Wireless Controller - Pulse Red | `xbox-controller-pulse-red.jpg` | [Listing](<https://www.play-asia.com/en/xbox-wireless-controller-pulse-red/13/70e2px>) · [View image](<https://s.pacn.ws/1/p/10h/xbox-wireless-controller-pulse-red-656709.2.jpg?v=qmuwm5&width=1000>) |
+| Xbox Wireless Controller - Shock Blue | `xbox-controller-shock-blue.jpg` | [Listing](<https://www.gamestop.com/consoles-hardware/products/microsoft-xbox-series-x-controller/11108369.html>) · [View image](<https://media.gamestop.com/i/gamestop/11108955/Microsoft-Xbox-Series-X-Wireless-Controller-Shock-Blue>) |
 
 ## Gunpla model kits
 
@@ -508,3 +512,106 @@ The homepage uses eight original gold and crimson SVG illustrations. The ninth i
 [128]: <https://bluemistcollectibles.com/cdn/shop/files/2025-02-19_0-29-38.jpg?v=1739953797>
 [129]: <https://media.wizards.com/2025/images/daily/en_IVwqsctPAu.webp>
 [130]: <https://fls-9effcbec-52f0-4aa4-b0bb-a3b4427a0d53.laravel.cloud/img/products/019e0350-bb7d-734b-9dae-cde33f154c49/final-fantasy-fin-revival-trance-commander-deck-universes-beyond.webp>
+
+## Games, accessories and collectibles expansion
+
+These JPEGs were converted from search previews. Listing links identify the source, and the original owners retain their rights. Verify permission before publishing.
+
+| Product | File | Source |
+| --- | --- | --- |
+| Persona 3 Reload (PS5) | `persona-3-reload-ps5.jpg` | [Listing](<https://www.walmart.ca/en/ip/Persona-3-Reload-PlayStation-5/6000207040810>) · [Image](<https://i5.walmartimages.com/asr/15c12bdc-a444-41d7-95f0-14d9de5694d8.b83ad2d06b762e32db6f9861536f12ad.png?odnBg=FFFFFF&odnHeight=2000&odnWidth=2000>) |
+| Persona 4 Golden (PC) | `persona-4-golden-pc.jpg` | [Listing](<https://www.elkjop.no/product/gaming/spill/persona-4-golden-pc-windows/392649>) · [Image](<https://next-media.elkjop.com/image/dv_web_D180001002876935/392649/persona-4-golden-pc-windows.jpg?q=75&w=1200#Persona 4 Golden PC Cover Art
+
+The iconic cover art for Persona 4 Golden on PC Windows features the game’s ensemble cast in dynamic poses against a striking yellow backdrop. At the center, the bold “P4G persona4 GOLDEN” logo stands out, surrounded by the protagonist Yu Narukami and his friends Chie Satonaka, Yukiko Amagi, Yosuke Hanamura, Kanji Tatsumi, Naoto Shirogane, and Rise Kujikawa. Below them, the cheerful mascot Teddie leaps forward, adding a playful touch.
+
+This artwork captures the dual themes of everyday adolescence and supernatural mystery that define the game. Set in the rural town of Inaba, Persona 4 Golden follows a group of high school students investigating a chain of serial murders. The vibrant HD graphics and variable framerates on PC bring the characters and their world to life, while Steam achievements, trading cards, and dual-language voice options enhance the experience. With a Metacritic score of 93, this edition is celebrated as one of the finest RPGs ever made.>) |
+| Persona 5 Royal (PS5) | `persona-5-royal-ps5.jpg` | [Listing](<https://www.walmart.com/ip/5111094308>) · [Image](<https://i5.walmartimages.com/asr/baedec0f-df69-4b71-9561-9377dfa37cdb.1e33e83bcb02e2d82a86334b77f8ee50.jpeg>) |
+| Persona 3 Portable (PC) | `persona-3-portable-pc.jpg` | [Listing](<https://allegro.pl/oferta/persona-3-portable-steam-nowa-gra-pelna-wersja-pc-18134190352>) · [Image](<https://a.allegroimg.com/original/1168a7/815288884c6289111321cf2055ab/Persona-3-Portable-STEAM-NOWA-GRA-PELNA-WERSJA-PC>) |
+| Persona 5 Strikers (PS4) | `persona-5-strikers-ps4.jpg` | [Listing](<https://www.walmart.com/ip/748375126>) · [Image](<https://i5.walmartimages.com/seo/Persona-5-Strikers-for-PlayStation-4-Physical-Edition_05d1791b-e847-454d-94cd-5ec4cee680d5.ef29b06b787e3bcd326660318404ca29.jpeg>) |
+| Persona 5 Tactica (Switch) | `persona-5-tactica-switch.jpg` | [Listing](<https://gameline.ph/products/nintendo-switch-persona-5-tactica-us>) · [Image](<https://gameline.ph/cdn/shop/files/NSWEBSITE_ea781b25-7fbb-4088-bdf3-95e9ea112d60_1024x1024.png?v=1743417056>) |
+| Persona 4 Arena Ultimax (Switch) | `persona-4-arena-ultimax-switch.jpg` | [Listing](<https://www.nintendolife.com/reviews/nintendo-switch/persona-4-arena-ultimax>) · [Image](<https://images.nintendolife.com/1599ab710f4ea/persona-4-arena-ultimax-cover.cover_large.jpg>) |
+| Persona Q: Shadow of the Labyrinth (3DS) | `persona-q-shadow-of-the-labyrinth-3ds.jpg` | [Listing](<https://www.falabella.com/falabella-cl/product/148475402/Persona-Q-Shadow-Of-The-Labyrinth-Juego-Fisico-3ds/148475403>) · [Image](<https://media.falabella.com/falabellaCL/148475403_01/w%3D1500%2Ch%3D1500%2Cfit%3Dcover>) |
+| Metaphor: ReFantazio Launch Edition (PS5) | `metaphor-refantazio-launch-edition-ps5.jpg` | [Listing](<https://www.bestbuy.ca/en-ca/product/metaphor-refantazio-launch-edition-ps5/17935161>) · [Image](<https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/179/17935/17935161.jpg>) |
+| Shin Megami Tensei V: Vengeance (Switch) | `shin-megami-tensei-v-vengeance-switch.jpg` | [Listing](<https://gameline.ph/products/pre-order-nintendo-switch-shin-megami-tensei-v-vengeance-us-release-date-june-14-2024>) · [Image](<https://gameline.ph/cdn/shop/files/3215646_1024x1024.png?v=1745400689>) |
+| Hades (PC) | `hades-pc.jpg` | [Listing](<https://www.supergiantgames.com/games/hades/>) · [Image](<https://images.ctfassets.net/5owu3y35gz1g/221gU3J0H5urRoHsNbYDpf/0b197a0eabe1070d7cb4bd48747ec1af/Hades_Cover_Website.png?h=621&q=100&w=450>) |
+| Hollow Knight (PC) | `hollow-knight-pc.jpg` | [Listing](<https://www.steamgriddb.com/game/7545/grids>) · [Image](<https://cdn2.steamgriddb.com/grid/af63463ff5a5d0771094a10a7f484794.png>) |
+| Sony DualSense Edge | `sony-dualsense-edge.jpg` | [Listing](<https://www.abt.com/Sony-PlayStation-5-PS5-DualSense-Edge-White-Wireless-Controller-1000035016/p/190839.html>) · [Image](<https://content.abt.com/image.php/0c760167ebb21824e84c5a5059531286?canvas=&ck=1&height=750&image=%2Fimages%2Fproducts%2FBDP_Images%2Fsony-ps5-controller-1000035016.jpg&width=750>) |
+| Xbox Elite Wireless Controller Series 2 | `xbox-elite-wireless-controller-series-2.jpg` | [Listing](<https://www.happyconsole.com/product/1583/xbox-wireless-controller-elite-series-2>) · [Image](<https://inwfile.com/s-dl/bl3hes.jpg>) |
+| Logitech G502 HERO | `logitech-g502-hero.jpg` | [Listing](<https://www.logitech.com/en-ca/shop/o/wireless-gaming-mice-for-sho>) · [Image](<https://resource.logitech.com/b_white/content/dam/gaming/en/non-braid/hyjal-g502-hero/g502-hero-gallery-2-nb.png>) |
+| Razer BlackShark V2 X for Xbox | `razer-blackshark-v2-x-for-xbox.jpg` | [Listing](<https://www.sportsdirect.com/razer-blackshark-v2-x-headset-for-xbox---black-988547>) · [Image](<https://www.sportsdirect.com/images/imgzoom/98/98854790_xxl_a1.jpg>) |
+| Elgato Wave:3 | `elgato-wave-3.jpg` | [Listing](<https://www.pcdiga.com/perifericos/pc-audio/microfones/microfone-elgato-wave-3-preto-10mab9901-840006618072>) · [Image](<https://pcdiga-prod.eu.saleor.cloud/media/thumbnails/products/1_p025654_62f51a9b_thumbnail_1024.jpg>) |
+| 8BitDo Ultimate 2C Wireless - Mint | `8bitdo-ultimate-2c-wireless-mint.jpg` | [Listing](<https://www.pbtech.co.nz/product/JOY8BDBM4467/8Bitdo-Ultimate-2C-Windows--Android-Wireless-Contr>) · [Image](<https://www.pbtech.co.nz/imgprod/J/O/JOY8BDBM4467__1.jpg>) |
+| Persona 5 Joker Nendoroid | `persona-5-joker-nendoroid.jpg` | [Listing](<https://otakumode.com/shop/5b875090963872e74a2deb8f/Nendoroid-Persona-5-Joker-Re-run>) · [Image](<https://resize.cdn.otakumode.com/ex/1039.1039/shop/product/640d8c605ce04fc490ef5758b31867bc.jpg>) |
+| Persona 5 Morgana Nendoroid | `persona-5-morgana-nendoroid.jpg` | [Listing](<https://www.woozymoo.com/products/morgana-persona-5-nendoroid>) · [Image](<https://www.woozymoo.com/cdn/shop/products/Morgana_Persona_5_Nendoroid_793_Good_Smile_Company_4580416903936_6575_Woozy_Moo_1.jpg?v=1504336804>) |
+| Persona 4 Yu Narukami Figure | `persona-4-yu-narukami-figure.jpg` | [Listing](<https://www.megahobby.jp/products/item/914/>) · [Image](<https://www.megahobby.jp/images/item/item_0000000914_01.jpg>) |
+| Persona 3 Reload Protagonist POP UP PARADE | `persona-3-reload-protagonist-pop-up-parade.jpg` | [Listing](<https://www.entertainmentearth.com/product/persona-3-reload-protagonist-pop-up-parade-statue/utcg20108>) · [Image](<https://media.entertainmentearth.com/assets/images/ce291726324644b9b333a324e2e9896bxl.jpg>) |
+| Hollow Knight Knight Plush | `hollow-knight-knight-plush.jpg` | [Listing](<https://myacmi.shop/products/hollow-knight-knight-plush>) · [Image](<https://myacmi.shop/images/myacmi.shop/images/product/hollow-knight-knight-plush-1.jpg>) |
+| Pikachu Sitting Cuties Plush | `pikachu-sitting-cuties-plush.jpg` | [Listing](<https://www.pokemoncenter.com/product/701-03127/pikachu-sitting-cuties-plush-5-in>) · [Image](<https://www.pokemoncenter.com/products/images/P4828/701-03127/P4828_701-03127_01.jpg>) |
+
+### Console Games · second expansion
+
+| Product | File | Source |
+| --- | --- | --- |
+| Persona Q2: New Cinema Labyrinth (3DS) | `persona-q2-new-cinema-labyrinth-3ds.jpg` | [gamestop.com](<https://www.gamestop.com/video-games/3ds/products/persona-q2-new-cinema-labyrinth---nintendo-3ds/10173025.html>) · [Image](<https://media.gamestop.com/i/gamestop/10173025/Persona-Q2-New-Cinema-Labyrinth---Nintendo-3DS?fmt=auto&h=768&w=768>) |
+| Persona 5: Dancing in Starlight (PS4) | `persona-5-dancing-in-starlight-ps4.jpg` | [gamestop.com](<https://www.gamestop.com/video-games/playstation-4/products/persona-5-dancing-in-starlight---playstation-4/10166889.html>) · [Image](<https://media.gamestop.com/i/gamestop/10166889/Persona-5-Dancing-in-Starlight---PlayStation-4?fmt=auto&h=768&w=768>) |
+| Persona 3: Dancing in Moonlight (PS4) | `persona-3-dancing-in-moonlight-ps4.jpg` | [ebay.com](<https://www.ebay.com/itm/145313631214>) · [Image](<https://i.ebayimg.com/images/g/T5IAAeSwPGtpL0HE/s-l1200.jpg>) |
+| Persona 4: Dancing All Night - Disco Fever Edition (PS Vita) | `persona-4-dancing-all-night-disco-fever-edition-ps-vita.jpg` | [otakumode.com](<https://otakumode.com/shop/55b26d29a5e4edca683e6bf7/Persona-4-Dancing-All-Night-Disco-Fever-Edition-PS-Vita>) · [Image](<https://resize.cdn.otakumode.com/ex/1200.1200/shop/product/bbc9299a62404d7fa2d7d995b25dd595.jpg>) |
+| Final Fantasy VII Rebirth (PS5) | `final-fantasy-vii-rebirth-ps5.jpg` | [bestbuy.ca](<https://www.bestbuy.ca/en-ca/product/final-fantasy-vii-rebirth-ps5/17668041>) · [Image](<https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/176/17668/17668041.jpg>) |
+| Final Fantasy XVI (PS5) | `final-fantasy-xvi-ps5.jpg` | [walmart.com](<https://www.walmart.com/ip/Final-Fantasy-XVI-PlayStation-5/2941886793>) · [Image](<https://i5.walmartimages.com/seo/Final-Fantasy-XVI-PlayStation-5_72a05c3b-4b00-4f61-908c-98a7ee4621f2.3a8f22d13f1fa6e37093a8fd8400089b.jpeg>) |
+| Fire Emblem: Three Houses (Switch) | `fire-emblem-three-houses-switch.jpg` | [toyorgame.com.sg](<https://toyorgame.com.sg/products/nswfeth>) · [Image](<https://toyorgame.com.sg/cdn/shop/products/FireEmblemThreeHouses.png?v=1674005393>) |
+| Xenoblade Chronicles 3 (Switch) | `xenoblade-chronicles-3-switch.jpg` | [ebay.co.uk](<https://www.ebay.co.uk/p/19055500480>) · [Image](<https://i.ebayimg.com/images/g/~wQAAOSwLGxj9H~n/s-l1600.jpg>) |
+| The Legend of Zelda: Tears of the Kingdom (Switch) | `the-legend-of-zelda-tears-of-the-kingdom-switch.jpg` | [walmart.com](<https://www.walmart.com/ip/2738486541>) · [Image](<https://i5.walmartimages.com/asr/fe745024-4a88-4e92-8c0d-5cdd1a1326b5.4186558cbf30cf7ddaae40302ac5ce46.jpeg>) |
+| Super Mario Bros. Wonder (Switch) | `super-mario-bros-wonder-switch.jpg` | [walmart.com](<https://www.walmart.com/ip/5131923512>) · [Image](<https://i5.walmartimages.com/asr/a76246a8-4c14-40cc-ac81-ff01ea33be29.73a16b020987e32f5d419b3b223dc8d7.jpeg>) |
+
+### PC Games · second expansion
+
+| Product | File | Source |
+| --- | --- | --- |
+| NieR:Automata (PC) | `nier-automata-pc.jpg` | [medium.com](<https://medium.com/design-bootcamp/3-teeth-clenching-ux-issues-in-nier-automata-1129e20e39d9>) · [Image](<https://miro.medium.com/1%2ASQb0XMmCvbg0ZUEJynLy1A.png>) |
+| Sekiro: Shadows Die Twice (PC) | `sekiro-shadows-die-twice-pc.jpg` | [auchan.fr](<https://www.auchan.fr/sekiro-shadows-die-twice-pc/pr-C1062978>) · [Image](<https://cdn.auchan.fr/media/3d2261f3-7d7d-4a1e-a792-faf4b6d089f8_2048x2048/B2CD/?height=1200&width=1200>) |
+| Dark Souls III (PC) | `dark-souls-iii-pc.jpg` | [store.bandainamcoent.eu](<https://store.bandainamcoent.eu/es/dark-souls-iii-digital-full-game-pc-standard-edition/>) · [Image](<https://cdn11.bigcommerce.com/s-k0hjo2yyrq/images/stencil/1280x1280/products/983/1170/Dark_Souls_III_Standard_Edition_Packshot__13887.1726750573.jpg?c=1>) |
+| Hades II (PC) | `hades-ii-pc.jpg` | [opencritic.com](<https://opencritic.com/game/16683/hades-ii>) · [Image](<https://img.opencritic.com/game/16683/UCDP7LY6.jpg>) |
+| Celeste (PC) | `celeste-pc.jpg` | [pcgames.de](<https://www.pcgames.de/Celeste-Spiel-61600/Tests/Jump-und-Run-Retro-1252273/>) · [Image](<https://www.pcgames.de/screenshots/1280x/2018/03/DTRNduNVQAMdguO.jpg>) |
+| Slay the Spire (PC) | `slay-the-spire-pc.jpg` | [eshop-switch.com](<https://www.eshop-switch.com/game/11444>) · [Image](<https://cdn.vgn.cn/image/apps.17795.14612220527269160.ea029917-6726-4b37-a510-8449863efad4.b02e1597-5ccb-4d20-84de-4c53b702bcbb>) |
+
+### Gaming Accessories · second expansion
+
+| Product | File | Source |
+| --- | --- | --- |
+| Logitech G PRO X SUPERLIGHT 2 - Black | `logitech-g-pro-x-superlight-2-black.jpg` | [nfm.com](<https://www.nfm.com/logitech-pro-x-superlight-2-wireless-gaming-mouse-in-black-65440497/65440497.html>) · [Image](<https://www.nfm.com/dw/image/v2/BDFM_PRD/on/demandware.static/-/Sites-nfm-master-catalog/default/dwde94f377/images/065/44/65440497-1.jpg?sh=1000&sm=fit&sw=1000>) |
+| Razer Basilisk V3 - Black | `razer-basilisk-v3-black.jpg` | [bestbuy.com](<https://www.bestbuy.com/site/razer-basilisk-v3-optical-gaming-mouse-with-chroma-rbg-lighting-wired-black/6475703.p?skuId=6475703>) · [Image](<https://pisces.bbystatic.com/image2/BestBuy_US/images/products/ef034c60-200f-4856-80e0-9cb7dbe40c40.jpg%3BmaxHeight%3D1920%3BmaxWidth%3D900?format=webp>) |
+| SteelSeries Apex Pro Mini | `steelseries-apex-pro-mini.jpg` | [walmart.ca](<https://www.walmart.ca/en/ip/SteelSeries-Apex-Pro-Mini-60-Wired-Mechanical-OmniPoint-Adjustable-Actuation-Switch-Gaming-Keyboard-with-RGB-Backlighting-Black/1S0Y2DQ3ROKL>) · [Image](<https://i5.walmartimages.com/asr/c0a69fbe-d1cb-4c01-9b19-0ca8cb5b4864.19b9e81ddf1eca5df126ce4caae681eb.jpeg?odnBg=FFFFFF&odnHeight=2000&odnWidth=2000>) |
+| HyperX Alloy Origins 60 | `hyperx-alloy-origins-60.jpg` | [ca.hyperx.com](<https://ca.hyperx.com/products/hyperx-alloy-origins-60-mechanical-gaming-keyboard>) · [Image](<https://ca.hyperx.com/cdn/shop/files/hyperx_alloy_origins_60_us_1_top_down_renamed_6.jpg?v=1692790620>) |
+| Logitech G733 LIGHTSPEED - White | `logitech-g733-lightspeed-white.jpg` | [promart.pe](<https://www.promart.pe/auriculares-logitech-g733-lightspeed-gamer-inalambricos-lightsync-rgb-micro-blue-voce---981-000882-1000193516/p>) · [Image](<https://promart.vteximg.com.br/arquivos/ids/4559209-1000-1000/image-589cc276640a485cac69741dcb282cfb.jpg?v=637811692050900000>) |
+| Sony PULSE Elite - White | `sony-pulse-elite-white.jpg` | [gameshop.my](<https://www.gameshop.my/products/sony-pulse-elite-wireless-headset-asia>) · [Image](<https://www.gameshop.my/cdn/shop/files/Photo_a052b4a2-a465-4102-abb0-a0f5387fb237.jpg?v=1711887886>) |
+| HyperX QuadCast S - Black | `hyperx-quadcast-s-black.jpg` | [iponshop.de](<https://iponshop.de/shop/produkt/hp-hyperx-quadcast-s-rgb-schwarz/1905549>) · [Image](<https://media.icdn.hu/product/2021-03/686330/1606591_hyperx_quadcast_s.webp>) |
+| Elgato Game Capture HD60 X | `elgato-game-capture-hd60-x.jpg` | [bestbuy.ca](<https://www.bestbuy.ca/en-ca/product/elgato-hd60-x-usb-3-0-video-game-capture/16029142>) · [Image](<https://multimedia.bbycastatic.ca/multimedia/products/500x500/160/16029/16029142.jpg>) |
+| Elgato Stream Deck Mini | `elgato-stream-deck-mini.jpg` | [xcite.com](<https://www.xcite.com/elgato-stream-deck-mini-10gai9901-black/p>) · [Image](<https://cdn.media.amplience.net/i/xcite/555997-01?fmt=auto&img404=default&qlt=75&w=2048>) |
+| Logitech G29 Driving Force | `logitech-g29-driving-force.jpg` | [atacadoconnect.com](<https://atacadoconnect.com/produto/simuladores/volante-logitech-g29-driving-force-941-000111-ps3-ps4-ps5-pc-preto/758840>) · [Image](<https://cdn.atacadoconnect.com/produtos/758840/volante-logitech-g29-driving-force-941-000111-ps3-ps4-ps5-pc-preto-758840-30611.webp>) |
+| Thrustmaster TH8S Shifter Add-On | `thrustmaster-th8s-shifter-add-on.jpg` | [ebay.com](<https://www.ebay.com/itm/166302742987>) · [Image](<https://i.ebayimg.com/images/g/wgwAAOSwK-Jk7KfG/s-l1200.jpg>) |
+| Nintendo Switch Joy-Con Pair - Neon Blue and Red | `nintendo-switch-joy-con-pair-neon-blue-and-red.jpg` | [nintendo.com](<https://www.nintendo.com/es-co/gaming-systems/switch/>) · [Image](<https://assets.nintendo.com/image/upload/b_white/ar_1.0%2Cc_auto_pad%2Cg_auto%3Athirds_0%2Cb_auto%3Aborder/f_auto/q_auto/dpr_1.5/c_scale%2Cw_300/ncom/en_US/products/accessories/nintendo-switch/controllers/joy-con-controllers/joy-con-neon-red-neon-blue/104882-nintendo-switch-joy-con-red-blue-1200x675>) |
+| SanDisk 128 GB microSDXC for Nintendo Switch | `sandisk-128-gb-microsdxc-for-nintendo-switch.jpg` | [itsajten.se](<https://www.itsajten.se/produkt/SanDisk-Gaming-MicroSDXC-till-Nintendo-Switch-128GB>) · [Image](<https://www.itsajten.se/uploads/products/SanDisk-Nintendo-Switch-microSDXC-128-GB_11859_1_ffe111386a1e8317e09cf1b27b856865d6dc2ff2.jpg>) |
+| Razer Kishi V2 for Android | `razer-kishi-v2-for-android.jpg` | [walmart.com](<https://www.walmart.com/ip/810997094>) · [Image](<https://i5.walmartimages.com/seo/Razer-Kishi-V2-Mobile-Gaming-Controller-Android-Console-Quality-Gaming-Controls-Universal-Fit-Stream-PC-Xbox-PlayStation-Games-Ultra-Low-Latency-Ergo_779dd5b5-f85b-4f2e-8110-9d204d2429a6.6d1ab5ec6f4ce6ee8c96be969b8fdee4.jpeg>) |
+| Dragon Shield Matte Black Sleeves - 100 | `dragon-shield-matte-black-sleeves-100.jpg` | [gamestop.com](<https://www.gamestop.com/toys-games/trading-cards/products/dragon-shield-100-count-sleeves-matte-black/20015885-3a07e697.html>) · [Image](<https://media.gamestop.com/i/gamestop/20015885-3a07e697?fmt=auto&h=768&w=768>) |
+| Ultimate Guard Boulder 100+ Clear | `ultimate-guard-boulder-100-clear.jpg` | [oggettifantastici.com](<https://oggettifantastici.com/prodotto/ultimate-guard-boulder-100-clear-transparent/>) · [Image](<https://img.oggettifantastici.com/2024/12/x_ugd011509_d.jpg>) |
+
+### Collectibles · second expansion
+
+| Product | File | Source |
+| --- | --- | --- |
+| Persona 5 Futaba Sakura Nendoroid | `persona-5-futaba-sakura-nendoroid.jpg` | [us.zavvi.com](<https://us.zavvi.com/p/merch-figures/persona-5-nendoroid-action-figure-futaba-sakura-10cm/11843672/>) · [Image](<https://static.thcdn.com/productimg/1600/1600/11843672-5004611802243710.jpg>) |
+| Persona 5 Makoto Niijima Nendoroid - Queen | `persona-5-makoto-niijima-nendoroid-queen.jpg` | [derivefigurine.com](<https://www.derivefigurine.com/en/persona-shin-megami-tensei/6689-figure-makoto-niijima-queen-phantom-thief-nendoroid-4580590175471.html>) · [Image](<https://m.derivefigurine.com/23786-large_default/figure-makoto-niijima-queen-phantom-thief-nendoroid.jpg>) |
+| Persona 5 Ann Takamaki Nendoroid - Panther | `persona-5-ann-takamaki-nendoroid-panther.jpg` | [tradeinn.com](<https://www.tradeinn.com/techinn/en/good-smile-company-persona-5-nendoroid-action-figure-ann-takamaki%3A-phantom-thief-ver--re-run--10-cm/140190809/p>) · [Image](<https://www.tradeinn.com/f/14019/140190809/good-smile-company-persona-5-nendoroid-action-figure-ann-takamaki%3A-phantom-thief-ver--re-run--10-cm.webp>) |
+| Persona 5 Yusuke Kitagawa Nendoroid - Fox | `persona-5-yusuke-kitagawa-nendoroid-fox.jpg` | [semperfif.net](<https://www.semperfif.net/product-page/persona-5-the-animation-nendoroid-1103-yusuke-kitagawa-phantom-thief-ver-re>) · [Image](<https://static.wixstatic.com/media/256ffc_0fc1f985fd8e4bef8f87e792eea826ae~mv2.jpg/v1/fill/w_3000%2Ch_3000%2Cal_c%2Cq_90%2Cenc_avif%2Cquality_auto/256ffc_0fc1f985fd8e4bef8f87e792eea826ae~mv2.jpg>) |
+| Persona 5 Goro Akechi Nendoroid - Crow | `persona-5-goro-akechi-nendoroid-crow.jpg` | [entertainmentearth.com](<https://www.entertainmentearth.com/product/persona-5-goro-akechi-phantom-thief-version-nendoroid-action-figure-rerun/utcg17545>) · [Image](<https://media.entertainmentearth.com/assets/images/1b80ca5acdba40efa7d02a5574b5f5dbxl.jpg>) |
+| Persona 4 Teddie Nendoroid | `persona-4-teddie-nendoroid.jpg` | [otakumode.com](<https://otakumode.com/shop/56038cf80565ec194c6b799c/Nendoroid-Teddie-Persona-4>) · [Image](<https://d3ieicw58ybon5.cloudfront.net/full/shop/product/a17d4c3dec2448e2b960b2df8f557700.jpg>) |
+| Eevee Sitting Cuties Plush | `eevee-sitting-cuties-plush.jpg` | [pokemoncenter.com](<https://www.pokemoncenter.com/en-gb/product/72-10494-101/eevee-sitting-cuties-plush-6-in>) · [Image](<https://www.pokemoncenter.com/images/DAMRoot/High/10019/P11345_72-10494-101_02.jpg>) |
+| Gengar Sitting Cuties Plush | `gengar-sitting-cuties-plush.jpg` | [pokemoncenter.com](<https://www.pokemoncenter.com/product/72-10795-101/gengar-sitting-cuties-plush-6-in>) · [Image](<https://www.pokemoncenter.com/images/DAMRoot/High/10033/P11819_72-10795-101_02.jpg>) |
+| Snorlax Sitting Cuties Plush | `snorlax-sitting-cuties-plush.jpg` | [pokemoncenter.com](<https://www.pokemoncenter.com/product/701-03592/snorlax-sitting-cuties-plush-5-in>) · [Image](<https://www.pokemoncenter.com/products/images/P4831/701-03592/P4831_701-03592_02_full.jpg>) |
+| Dragonite Sitting Cuties Plush | `dragonite-sitting-cuties-plush.jpg` | [pokemoncenter.com](<https://www.pokemoncenter.com/en-gb/product/701-03591/dragonite-sitting-cuties-plush-6-in>) · [Image](<https://www.pokemoncenter.com/images/DAMRoot/High/10000/P4828_701-03591_01.jpg>) |
+| Mew Sitting Cuties Plush | `mew-sitting-cuties-plush.jpg` | [pokemoncenter.com](<https://www.pokemoncenter.com/product/72-10488-101/mew-sitting-cuties-plush-4-in>) · [Image](<https://www.pokemoncenter.com/images/DAMRoot/High/10019/P11345_72-10488-101_02.jpg>) |
+| Bulbasaur Sitting Cuties Plush | `bulbasaur-sitting-cuties-plush.jpg` | [pokemoncenter.com](<https://www.pokemoncenter.com/en-gb/product/701-03728/bulbasaur-sitting-cuties-plush-5-in>) · [Image](<https://www.pokemoncenter.com/images/DAMRoot/High/10000/P4829_701-03728_02.jpg>) |
+| Link amiibo - Tears of the Kingdom | `link-amiibo-tears-of-the-kingdom.jpg` | [play-e.com](<https://play-e.com/products/amiibo-the-legend-of-zelda-tears-of-the-kingdom-link>) · [Image](<https://play-e.com/cdn/shop/files/Background_1_52_5422872b-4f0f-4b76-b9b3-2972c1c3e459.jpg?v=1749092620>) |
+| Zelda amiibo - Tears of the Kingdom | `zelda-amiibo-tears-of-the-kingdom.jpg` | [play-e.com](<https://play-e.com/products/amiibo-zelda-tears-kingdom-zelda>) · [Image](<https://play-e.com/cdn/shop/files/Background_1_20_31_7_3.jpg?v=1698128198>) |
+| Ganondorf amiibo - Tears of the Kingdom | `ganondorf-amiibo-tears-of-the-kingdom.jpg` | [play-e.com](<https://play-e.com/products/amiibo-zelda-tears-kingdom-ganondorf>) · [Image](<https://play-e.com/cdn/shop/files/Background_1_20_31_7_4_grande.jpg?v=1698128656>) |
+| Cloud amiibo - Super Smash Bros. | `cloud-amiibo-super-smash-bros.jpg` | [sharkpowergames.com.br](<https://www.sharkpowergames.com.br/colecionaveis/figura-amiibo-super-smash-bros-cloud-nintendo>) · [Image](<https://images.tcdn.com.br/img/img_prod/1042771/figura_amiibo_super_smash_bros_cloud_nintendo_10593_1_62e206abf3efe7b651d7293760ce2645.jpg>) |

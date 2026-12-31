@@ -195,3 +195,19 @@ main#main #store-collections button:focus-visible {
         transition: none;
     }
 }
+
+/* Collectibles and the nine-category home grid */
+@container (min-width: 480px) {
+    #store-collections #collection-grid:has(> :nth-child(9):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (min-width: 1260px) {
+    #store-collections #collection-grid:has(> :nth-child(9):last-child) {grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+@container (max-width: 479px) {
+    #store-collections #collection-grid > :nth-child(9):last-child {grid-column:1/-1}
+}
+#header-user .md-collection-nav {overflow-x:auto}
+body:has(#catalog-heading[data-realm="collectibles"]) #header-user .md-collection-nav button:last-child {
+    color:#f4d392;
+    box-shadow:inset 0 -2px #c5334c;
+}

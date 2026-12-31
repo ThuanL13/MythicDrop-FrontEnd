@@ -24,7 +24,8 @@ function loadCategories(categories) {
         ["Handheld Consoles", "handheld"],
         ["Pokémon TCG", "pokemon"],
         ["Yu-Gi-Oh! TCG", "duel"],
-        ["Magic: The Gathering", "magic"]
+        ["Magic: The Gathering", "magic"],
+        ["Collectibles", "collectibles"]
     ]);
 
     categories.forEach(category => {

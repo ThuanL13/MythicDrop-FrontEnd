@@ -125,7 +125,8 @@ function updateCatalogHeading() {
         "Gunpla Model Kits": "gunpla",
         "Pokémon TCG": "pokemon",
         "Yu-Gi-Oh! TCG": "yugioh",
-        "Magic: The Gathering": "magic"
+        "Magic: The Gathering": "magic",
+        "Collectibles": "collectibles"
     };
 
     // Find the selected category using actual API data.
@@ -253,4 +254,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     storeRouter.start();
 });
+
 
