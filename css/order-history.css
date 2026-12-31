@@ -16,3 +16,30 @@
 #main .md-history article div {display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:.6rem 0}
 #main .md-history article div:last-child {border-top:1px solid #867352; margin-top:10px}
 #main .md-history button:focus-visible {outline:3px solid #f4d392; outline-offset:3px}
+
+#main .md-history article .md-receipt-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    overflow-wrap: anywhere;
+}
+#main .md-history .md-receipt-item img {
+    box-sizing: border-box;
+    width: 72px;
+    height: 72px;
+    padding: 5px;
+    object-fit: contain;
+    background: #f0e9db;
+    border: 1px solid #d0aa6b;
+    border-radius: 10px;
+}
+@media (max-width: 560px) {
+    #main .md-history article .md-receipt-item {
+        grid-template-columns: auto minmax(0, 1fr);
+        row-gap: 4px;
+    }
+    #main .md-history .md-receipt-item img {
+        grid-row: span 2;
+        width: 56px;
+        height: 56px;
+    }
+}

@@ -33,6 +33,21 @@ function renderOrderHistory(data, detail) {
         if (detail) {
             for (const item of data.items) {
                 const line = add(card, "div");
+                line.className = "md-receipt-item";
+                const image = add(line, "img");
+                image.alt = ""; // Product name is already beside the image.
+                image.width = image.height = 72;
+                const fallback = "images/products/placeholder.svg";
+                const file = item.imageUrl?.trim();
+                if (file && !/[\\/]/.test(file) && file !== "." && file !== "..") {
+                    image.onerror = () => {
+                        image.onerror = null;
+                        image.src = fallback;
+                    };
+                    image.src = "images/products/" + encodeURIComponent(file);
+                } else {
+                    image.src = fallback;
+                }
                 add(line, "span", item.name + " × " + item.quantity + " at " + money(item.unitPrice) +
                     (item.discount ? " − " + money(item.discount) : ""));
                 add(line, "strong", money(item.lineTotal));
