@@ -1,6 +1,6 @@
 // Lightweight hash routing for the existing Mythic Drop storefront.
 class StoreRouter {
-    protectedPages = ["bag", "profile", "checkout", "confirmation"];
+    protectedPages = ["bag", "profile", "checkout", "confirmation", "orders"];
     allowedPages = ["home", "products", ...this.protectedPages];
     version = 0;
     currentHash = null;
@@ -144,6 +144,17 @@ class StoreRouter {
         window.scrollTo(0, 0);
 
         try {
+            if (page === "orders") {
+                const id = params.get("id");
+                if (id !== null && !/^[1-9][0-9]{0,9}$/.test(id)) {
+                    return this.navigate("orders", {}, true);
+                }
+                const response = await axios.get(config.baseUrl + "/orders" + (id ? "/" + id : ""));
+                if (!this.isCurrent(version, token)) return;
+                renderOrderHistory(response.data, Boolean(id));
+                storefrontMotion.animatePage();
+                return;
+            }
             if (page === "profile") {
                 const [profile, template] = await Promise.all([
                     axios.get(config.baseUrl + "/profile"),

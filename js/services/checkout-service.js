@@ -394,6 +394,7 @@ class CheckoutService {
             )
         );
 
+        page.appendChild(this.button("My orders", "md-bag-primary", () => storeRouter.navigate("orders")));
         main.appendChild(page);
 
         window.scrollTo(0, 0);

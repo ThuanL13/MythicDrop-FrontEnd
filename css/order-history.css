@@ -1,0 +1,18 @@
+#main .md-history {
+    grid-column: 1/-1;
+    width: min(100%, 54rem);
+    margin-inline: auto;
+    background: #192522;
+    color: #fff3df;
+    border: 1px solid #d0aa6b;
+    border-radius: 20px;
+    padding: clamp(16px, 3vw, 36px);
+    box-shadow: inset 0 0 0 5px #18211f, inset 0 0 0 6px #826b44;
+}
+#main .md-history :is(h1,h2,strong) {color:#f4d392}
+#main .md-history h1 {font: normal 2.1rem Georgia,serif}
+#main .md-history h2 {font: bold 1.25rem Georgia,serif}
+#main .md-history article {border-top:1px solid #867352; margin-top:1rem; padding:1rem 0}
+#main .md-history article div {display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:.6rem 0}
+#main .md-history article div:last-child {border-top:1px solid #867352; margin-top:10px}
+#main .md-history button:focus-visible {outline:3px solid #f4d392; outline-offset:3px}
