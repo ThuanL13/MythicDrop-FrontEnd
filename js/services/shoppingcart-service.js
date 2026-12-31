@@ -91,7 +91,20 @@ class ShoppingCartService {
         {
             if (userService.getCurrentUser().token === token)
             {
-                this.showError(errorMessage);
+                if (userService.handleUnauthorized(error, token)) return;
+
+                const status = error.response?.status;
+                if (status === 403) {
+                    this.showError("You do not have permission to make this change.");
+                } else if (status === 404) {
+                    this.showError("The requested product or bag could not be found. Refresh the page.");
+                } else if (status === 400 || status === 409) {
+                    this.showError(errorMessage);
+                } else if (error.request && !error.response) {
+                    this.showError("Connection lost. Check your bag before trying again.");
+                } else {
+                    this.showError("Could not confirm the shopping bag contents. Refresh your bag before trying again.");
+                }
             }
         }
         finally
@@ -134,7 +147,7 @@ class ShoppingCartService {
 
         const result = await this.performRequest(
             () => axios.post(url, {}),
-            "Unable to add this product. Check stock availability."
+            "Could not add this product. Check the quantity and available stock."
         );
 
         // Only celebrate a confirmed increase in the shopping bag.

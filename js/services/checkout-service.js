@@ -296,9 +296,15 @@ class CheckoutService {
 
             order = response.data;
         } catch (error) {
+            if (userService.getCurrentUser().token !== token ||
+                userService.handleUnauthorized(error, token)) return;
+            if (error.response?.status === 403) {
+                status.textContent = "Your account does not have permission to place this order.";
+                return;
+            }
             // A network failure may leave the order outcome uncertain.
             const rejected = error.response &&
-                [400, 401, 403, 404, 409].includes(error.response.status);
+                [400, 404, 409].includes(error.response.status);
 
             status.textContent = rejected
                 ? "Order rejected. Return to your bag and check stock and shipping information."

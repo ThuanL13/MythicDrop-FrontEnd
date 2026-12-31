@@ -136,6 +136,19 @@ class UserService {
             })
     }
 
+    // A late response from an earlier session must not sign out a new user.
+    handleUnauthorized(error, requestToken)
+    {
+        if (error.response?.status !== 401) return false;
+        if (requestToken && this.currentUser.token === requestToken)
+        {
+            this.logout();
+            storefrontMotion.notify("Session ended", "Please sign in again to continue.", "error");
+            showLoginForm();
+        }
+        return true;
+    }
+
     logout()
     {
         localStorage.removeItem('user');
@@ -156,4 +169,3 @@ document.addEventListener('DOMContentLoaded', () => {
     userService = new UserService();
     userService.setHeaderLogin();
 });
-
