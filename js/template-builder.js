@@ -18,7 +18,7 @@ class TemplateBuilder
                 {
                     console.log(e);
                 }
-            })
+            }).catch(error => console.error("Template load failed", templateName, error));
     }
 
     clear(target)
@@ -42,7 +42,7 @@ class TemplateBuilder
                      if(target == "errors")
                      {
                          setTimeout(() => {
-                             parent.removeChild(element);
+                             if (element.parentNode === parent) parent.removeChild(element);
                          }, 3000);
                      }
                  }
@@ -50,7 +50,7 @@ class TemplateBuilder
                  {
                      console.log(e);
                  }
-             })
+             }).catch(error => console.error("Template load failed", templateName, error));
     }
 
     createElementFromHTML(htmlString)

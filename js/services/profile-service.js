@@ -6,11 +6,15 @@ class ProfileService
     {
         const url = `${config.baseUrl}/profile`;
 
-        axios.get(url)
+        const token = userService.getCurrentUser().token;
+        axios.get(url, {headers: userService.getHeader()})
              .then(response => {
-                 templateBuilder.build("profile", response.data, "main")
+                 if (userService.getCurrentUser().token === token && storeRouter.getRoute().page === "profile")
+                     templateBuilder.build("profile", response.data, "main")
              })
              .catch(error => {
+                 if (userService.handleUnauthorized(error, token)) return;
+                 if (userService.getCurrentUser().token !== token || storeRouter.getRoute().page !== "profile") return;
                  const data = {
                      error: "Load profile failed."
                  };
@@ -24,8 +28,10 @@ class ProfileService
 
         const url = `${config.baseUrl}/profile`;
 
-        axios.put(url, profile)
+        const token = userService.getCurrentUser().token;
+        axios.put(url, profile, {headers: userService.getHeader()})
              .then(() => {
+                 if (userService.getCurrentUser().token !== token || storeRouter.getRoute().page !== "profile") return;
                  const data = {
                      message: "The profile has been updated."
                  };
@@ -33,6 +39,8 @@ class ProfileService
                  templateBuilder.append("message", data, "errors")
              })
              .catch(error => {
+                 if (userService.handleUnauthorized(error, token)) return;
+                 if (userService.getCurrentUser().token !== token || storeRouter.getRoute().page !== "profile") return;
                  const data = {
                      error: "Save profile failed."
                  };

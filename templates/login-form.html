@@ -9,15 +9,16 @@
       </div>
       <div class="modal-body">
         <div class="form-floating mb-3">
-          <input type="text" class="form-control" id="username" placeholder="username">
+          <input type="text" class="form-control" id="username" autocomplete="username" placeholder="username">
           <label for="username">Username</label>
         </div>
         <div class="form-floating mb-3">
-          <input type="password" class="form-control" id="password" placeholder="password">
+          <input type="password" class="form-control" id="password" autocomplete="current-password" placeholder="password">
           <label for="password">Password</label>
         </div>
       </div>
       <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" onclick="showRegisterForm()">Create account</button>
         <button type="button" class="btn btn-secondary" onclick="hideModalForm()">Cancel</button>
         <button type="button" class="btn btn-primary" onclick="login()">Login</button>
       </div>

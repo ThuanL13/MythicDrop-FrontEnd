@@ -4,6 +4,37 @@ function showLoginForm()
     templateBuilder.build('login-form', {}, 'login');
 }
 
+function showRegisterForm() {
+    templateBuilder.build("register-form", {}, "login");
+}
+
+async function registerAccount(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const status = form.querySelector("#register-status");
+    const submit = form.querySelector('[type="submit"]');
+    const username = form.querySelector("#register-username").value.trim();
+    const password = form.querySelector("#register-password").value;
+    const confirm = form.querySelector("#register-confirm").value;
+    if (!username || password !== confirm || new TextEncoder().encode(password).length > 72) {
+        status.textContent = "Enter a username and matching passwords of at most 72 UTF-8 bytes.";
+        return;
+    }
+    submit.disabled = true;
+    try {
+        await userService.register(username, password, confirm);
+        if (!form.isConnected) return;
+        status.textContent = "Account created. Select Back to login to sign in.";
+        form.reset();
+    } catch (error) {
+        if (!form.isConnected) return;
+        status.textContent = error.response?.status === 409
+            ? "That username is already taken." : "Registration failed. Check your entries and try again.";
+    } finally {
+        submit.disabled = false;
+    }
+}
+
 function hideModalForm()
 {
     templateBuilder.clear('login');

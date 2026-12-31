@@ -26,18 +26,27 @@ class UserService {
             token: user.token,
             userId: user.user.id,
             username: user.user.username,
-            role: user.user.authorities[0].name
+            role: user.user.authorities?.some(a => a.name === 'ROLE_ADMIN') ? 'ROLE_ADMIN' : 'ROLE_USER'
         }
-        localStorage.setItem('user', JSON.stringify(this.currentUser));
+        sessionStorage.setItem('user', JSON.stringify(this.currentUser));
     }
 
     loadUser()
     {
-        const user = localStorage.getItem('user');
-        if(user)
-        {
-            this.currentUser = JSON.parse(user);
-            axios.defaults.headers.common = {'Authorization': `Bearer ${this.currentUser.token}`}
+        // Discard legacy persistent sessions; users sign in once after upgrade.
+        try {
+            localStorage.removeItem('user');
+            const saved = JSON.parse(sessionStorage.getItem('user') || 'null');
+            if (saved && typeof saved.token === 'string' && saved.token.length > 0 &&
+                typeof saved.username === 'string' && Number.isInteger(saved.userId)) {
+                this.currentUser = saved;
+                axios.defaults.headers.common.Authorization = `Bearer ${saved.token}`;
+            } else {
+                sessionStorage.removeItem('user');
+            }
+        } catch (error) {
+            this.currentUser = {};
+            try { sessionStorage.removeItem('user'); } catch (_) {}
         }
     }
 
@@ -62,7 +71,7 @@ class UserService {
 
     isLoggedIn()
     {
-        return this.currentUser.token !== undefined;
+        return typeof this.currentUser.token === 'string' && this.currentUser.token.length > 0;
     }
 
     getCurrentUser()
@@ -85,28 +94,11 @@ class UserService {
         });
     }
 
-    register (username, password, confirm)
+    register(username, password, confirm)
     {
-        const url = `${config.baseUrl}/register`;
-        const register = {
-            username: username,
-            password: password,
-            confirmPassword: confirm,
-            role: 'USER'
-        };
-
-        axios.post(url, register)
-             .then(response => {
-                 console.log(response.data)
-             })
-            .catch(error => {
-
-                const data = {
-                    error: "User registration failed."
-                };
-
-                templateBuilder.append("error", data, "errors")
-            });
+        return axios.post(`${config.baseUrl}/register`, {
+            username, password, confirmPassword: confirm
+        });
     }
 
     login (username, password)
@@ -122,7 +114,7 @@ class UserService {
                 this.saveUser(response.data)
                 this.setHeaderLogin();
 
-                axios.defaults.headers.common = {'Authorization': `Bearer ${this.currentUser.token}`}
+                axios.defaults.headers.common.Authorization = `Bearer ${this.currentUser.token}`;
                 productService.enableButtons();
                 cartService.loadCart();
                 storeRouter.afterLogin();
@@ -151,6 +143,7 @@ class UserService {
 
     logout()
     {
+        sessionStorage.removeItem('user');
         localStorage.removeItem('user');
         delete axios.defaults.headers.common.Authorization;
         this.currentUser = {};
